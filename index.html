@@ -35,6 +35,8 @@ button{font:inherit;cursor:pointer}
 .vm a{color:var(--acc)}
 .player{aspect-ratio:16/9;width:100%;border:0;border-radius:12px;margin:8px 0}
 .empty{color:var(--mute);font-size:.9rem}
+.livebadge{color:#d93025;font-size:.75rem;letter-spacing:.03em}
+.nothumb{display:grid;place-items:center;width:100%;height:100%;background:#222;color:#fff;font-size:.8rem}
 footer{color:var(--mute);font-size:.8rem;margin:28px 0 8px}
 </style>
 </head>
@@ -50,6 +52,8 @@ footer{color:var(--mute);font-size:.8rem;margin:28px 0 8px}
   </form>
 
   <div id="out"></div>
+
+  <div id="live"></div>
 
   <h2>Wideolar</h2>
   <div class="chips" id="chips"></div>
@@ -68,7 +72,7 @@ var activeTheme = "";
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
 function ytId(url){
-  var m = String(url||"").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+  var m = String(url||"").match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/);
   return m ? m[1] : null;
 }
 
@@ -83,20 +87,32 @@ function search(text){
   return best;
 }
 
-function videoHtml(v, i){
+function chanOk(ch){ return /^UC[A-Za-z0-9_-]{22}$/.test(ch||""); }
+
+function videoHtml(v){
   var id = ytId(v.url);
-  if(!id) return "";
-  return '<div class="vid" data-i="'+i+'">' +
-    '<button class="thumb" data-id="'+id+'" aria-label="Oýnat"><img loading="lazy" alt="" src="https://img.youtube.com/vi/'+id+'/mqdefault.jpg"><span>▶</span></button>' +
-    '<div><div class="vt">'+esc(v.title)+'</div>' +
-    '<div class="vm">'+esc(v.theme||"")+' · <a href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">YouTube-da aç</a></div></div></div>';
+  var ch = v.channel ? String(v.channel).trim() : "";
+  if(!id && !chanOk(ch)) return "";
+  var attr = id ? 'data-id="'+id+'"' : 'data-channel="'+esc(ch)+'"';
+  var thumb = id
+    ? '<img loading="lazy" alt="" src="https://img.youtube.com/vi/'+id+'/mqdefault.jpg">'
+    : '<div class="nothumb">YouTube</div>';
+  var link = id ? v.url : "https://www.youtube.com/channel/"+ch+"/live";
+  var badge = v.live ? '<span class="livebadge">● GÖNI EFIR</span><br>' : '';
+  return '<div class="vid">' +
+    '<button class="thumb" '+attr+' aria-label="Oýnat">'+thumb+'<span>▶</span></button>' +
+    '<div>'+badge+'<div class="vt">'+esc(v.title)+'</div>' +
+    '<div class="vm">'+esc(v.theme||"")+' · <a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">YouTube-da aç</a></div></div></div>';
 }
 
 function play(btn){
   var id = btn.getAttribute("data-id");
+  var ch = btn.getAttribute("data-channel");
   var f = document.createElement("iframe");
   f.className = "player";
-  f.src = "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0";
+  f.src = id
+    ? "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0"
+    : "https://www.youtube.com/embed/live_stream?channel="+encodeURIComponent(ch)+"&autoplay=1";
   f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
   f.allowFullscreen = true;
   f.title = "Wideo";
@@ -118,7 +134,7 @@ function run(){
     out.innerHTML = '<div class="card">Doly düşünmedim. Biraz giňişleýin ýazyp bilersiňizmi? Meselem: stres, alada, uky, ynam, ýalňyzlyk.</div>';
     return;
   }
-  var related = VIDEOS.filter(function(v){ return (v.theme||"").toLowerCase() === t.topic.toLowerCase(); });
+  var related = VIDEOS.filter(function(v){ return !v.live && (v.theme||"").toLowerCase() === t.topic.toLowerCase(); });
   var html = '<div class="card"><h3>📌 '+esc(t.topic)+'</h3><div>'+esc(t.advice)+'</div>';
   if(related.length){
     html += '<h3 style="margin-top:14px">Degişli wideolar</h3>' + related.map(function(v){return videoHtml(v)}).join("");
@@ -128,20 +144,28 @@ function run(){
 }
 
 function renderVideos(){
+  var liveBox = document.getElementById("live");
   var chips = document.getElementById("chips");
   var box = document.getElementById("vids");
-  if(!VIDEOS.length){
+  var lives = VIDEOS.filter(function(v){ return v.live; });
+  var normal = VIDEOS.filter(function(v){ return !v.live; });
+
+  liveBox.innerHTML = lives.length
+    ? '<h2>🔴 Göni efir</h2>' + lives.map(function(v){return videoHtml(v)}).join("")
+    : "";
+
+  if(!normal.length){
     chips.innerHTML = "";
     box.innerHTML = '<div class="empty">Heniz wideo goşulmady.</div>';
     return;
   }
   var themes = [];
-  VIDEOS.forEach(function(v){ var th=(v.theme||"").trim(); if(th && themes.indexOf(th)===-1) themes.push(th); });
+  normal.forEach(function(v){ var th=(v.theme||"").trim(); if(th && themes.indexOf(th)===-1) themes.push(th); });
   chips.innerHTML = ['Ählisi'].concat(themes).map(function(th){
     var val = th === 'Ählisi' ? '' : th;
     return '<button class="chip" data-theme="'+esc(val)+'" aria-pressed="'+(val===activeTheme)+'">'+esc(th)+'</button>';
   }).join("");
-  var list = VIDEOS.filter(function(v){ return !activeTheme || (v.theme||"").trim() === activeTheme; });
+  var list = normal.filter(function(v){ return !activeTheme || (v.theme||"").trim() === activeTheme; });
   box.innerHTML = list.map(function(v){return videoHtml(v)}).join("") || '<div class="empty">Bu tema boýunça wideo ýok.</div>';
 }
 
@@ -161,4 +185,4 @@ fetch("videos.json", {cache:"no-store"})
   .then(renderVideos);
 </script>
 </body>
-  </html>
+</html>
