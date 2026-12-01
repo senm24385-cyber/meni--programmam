@@ -84,7 +84,7 @@
       line-height: 1.5;
     }
 
-    /* HOWA BLOKY (WIDEONYŇ ÝOKARSYNDA) */
+    /* HOWA BLOKY WE 7 GÜNLÜK ÇAKLAMA */
     .weather-card {
       background: linear-gradient(135deg, #1e6f50, #2c8a64);
       color: #ffffff;
@@ -135,9 +135,57 @@
       font-weight: 600;
     }
     .weather-controls button {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
       font-weight: 600;
+    }
+    .weekly-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .weekly-title {
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+      opacity: 0.95;
+      margin-bottom: 8px;
+    }
+    .weekly-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .day-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+    .day-left {
+      display: flex;
+      flex-direction: column;
+      min-width: 95px;
+    }
+    .day-name {
+      font-weight: bold;
+    }
+    .day-date {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+    .day-cond {
+      flex: 1;
+      text-align: center;
+      opacity: 0.95;
+    }
+    .day-temps {
+      font-weight: bold;
+      white-space: nowrap;
     }
 
     .section-title {
@@ -230,7 +278,7 @@
 
     <div id="adviceResult" class="advice-result"></div>
 
-    <!-- WIDEONYŇ ÝOKARSYNDAKY HOWA MAGLUMATY -->
+    <!-- WIDEONYŇ ÝOKARSYNDAKY HOWA MAGLUMATY + 1 HEPDÄLIK ÇAKLAMA -->
     <div class="weather-card">
       <div class="weather-top">
         <div>
@@ -256,6 +304,11 @@
         </select>
         <button type="button" onclick="loadWeather()">Täzele</button>
       </div>
+
+      <div class="weekly-box">
+        <div class="weekly-title">7 GÜNLÜK HOWA ÇAKLAMASY</div>
+        <div class="weekly-list" id="weeklyForecast">Hepdälik maglumat ýüklenýär...</div>
+      </div>
     </div>
 
     <!-- GÖNI EFIR BÖLÜMI -->
@@ -275,7 +328,6 @@
   </div>
 
   <script>
-    // PEÝDALY MASLAHATLAR WE ÝARYŞLAR BAZASY
     const ADVICE_LIST = [
       {
         keys: ["futbol", "ýaryş", "oýun", "top", "turnir"],
@@ -332,25 +384,41 @@
       }
     }
 
-    // HOWA MAGLUMATY (OPEN-METEO)
     function weatherCodeToText(code) {
-      if (code === 0) return "Açyk asman";
-      if ([1, 2].includes(code)) return "Az bulutly";
-      if (code === 3) return "Bulutly";
-      if ([45, 48].includes(code)) return "Dumanly";
-      if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return "Ýagyşly";
-      if ([71, 73, 75, 77, 85, 86].includes(code)) return "Garly";
-      if ([95, 96, 99].includes(code)) return "Ýyldyrymly / tupanly";
-      return "Üýtgeýän howa";
+      if (code === 0) return "☀️ Açyk asman";
+      if ([1, 2].includes(code)) return "⛅ Az bulutly";
+      if (code === 3) return "☁️ Bulutly";
+      if ([45, 48].includes(code)) return "🌫️ Dumanly";
+      if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return "🌧️ Ýagyşly";
+      if ([71, 73, 75, 77, 85, 86].includes(code)) return "❄️ Garly";
+      if ([95, 96, 99].includes(code)) return "⛈️ Ýyldyrymly";
+      return "🌤️ Üýtgeýän";
+    }
+
+    function getTurkmenDayName(dateStr, index) {
+      if (index === 0) return "Şu gün";
+      if (index === 1) return "Ertir";
+      const days = ["Ýekşenbe", "Duşenbe", "Sişenbe", "Çarşenbe", "Penşenbe", "Anna", "Şenbe"];
+      const d = new Date(dateStr + "T12:00:00");
+      return days[d.getDay()];
+    }
+
+    function formatShortDate(dateStr) {
+      const parts = dateStr.split("-");
+      if (parts.length !== 3) return dateStr;
+      return `${parts[2]}.${parts[1]}`;
     }
 
     async function loadWeather() {
       const [lat, lon, name] = document.getElementById("citySelect").value.split(",");
+      const weeklyEl = document.getElementById("weeklyForecast");
+
       document.getElementById("weatherCity").textContent = name;
       document.getElementById("weatherDesc").textContent = "Täzelenýär...";
+      weeklyEl.textContent = "Hepdälik maglumat täzelenýär...";
 
       try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=7`;
         const res = await fetch(url);
         const data = await res.json();
         const cur = data.current;
@@ -359,12 +427,34 @@
         document.getElementById("weatherDesc").textContent = weatherCodeToText(cur.weather_code);
         document.getElementById("weatherWind").textContent = `Ýel: ${Math.round(cur.wind_speed_10m)} km/sag`;
         document.getElementById("weatherHumidity").textContent = `Çyglylyk: ${cur.relative_humidity_2m}%`;
+
+        const daily = data.daily;
+        if (daily && Array.isArray(daily.time)) {
+          weeklyEl.innerHTML = daily.time.map((dateStr, idx) => {
+            const dayName = getTurkmenDayName(dateStr, idx);
+            const shortDate = formatShortDate(dateStr);
+            const cond = weatherCodeToText(daily.weather_code[idx]);
+            const maxT = Math.round(daily.temperature_2m_max[idx]);
+            const minT = Math.round(daily.temperature_2m_min[idx]);
+
+            return `
+              <div class="day-row">
+                <div class="day-left">
+                  <span class="day-name">${dayName}</span>
+                  <span class="day-date">${shortDate}</span>
+                </div>
+                <div class="day-cond">${cond}</div>
+                <div class="day-temps">${maxT}° / ${minT}°C</div>
+              </div>
+            `;
+          }).join("");
+        }
       } catch (e) {
-        document.getElementById("weatherDesc").textContent = "Howa maglumatyny alyp bolmady (interneti barlaň)";
+        document.getElementById("weatherDesc").textContent = "Howa maglumatyny alyp bolmady";
+        weeklyEl.textContent = "7 günlük çaklamany alyp bolmady (interneti barlaň).";
       }
     }
 
-    // YOUTUBE WIDEOLARY WE GÖNI EFIR
     let allVideos = [];
     let selectedTheme = "Ählisi";
 
