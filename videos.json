@@ -1,12 +1,13 @@
 [
   {
-    "title": "Wideonyň ady",
-    "theme": "stres",
-    "url": "https://youtu.be/OTrkJMbvRD4?si=wAUFJEYTG04MHty_"
+    "title": "Futbol ýaryşy — göni ýaýlym",
+    "theme": "Futbol",
+    "url": "https://youtu.be/OTrkJMbvRD4?si=wAUFJEYTG04MHty_",
+    "live": true
   },
   {
-    "title": "Howa we tebigat wideosy",
-    "theme": "howa",
+    "title": "Peýdaly maslahatlar we täzelikler",
+    "theme": "Maslahatlar",
     "url": "https://youtu.be/OTrkJMbvRD4?si=wAUFJEYTG04MHty_"
   }
 ]
