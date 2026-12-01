@@ -3,98 +3,250 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Peýdaly maslahatlar, ýaryşlar we howa</title>
+  <title>Peýdaly maslahatlar we ýaryşlar</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f7f5;
-      color: #1f2933;
-      margin: 0;
-      padding: 16px;
+    * {
+      box-sizing: border-box;
     }
-    .box {
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f3f6f2;
+      color: #1c2822;
+      margin: 0;
+      padding: 14px;
+    }
+    .container {
       max-width: 720px;
       margin: 0 auto;
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
     }
-    .weather-card {
-      background: linear-gradient(135deg, #1e6f50, #2e8b57);
-      color: #ffffff;
+    h1 {
+      font-size: 26px;
+      margin: 6px 0 6px;
+      color: #16241d;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: #4f6157;
+      margin: 0 0 14px;
+      line-height: 1.4;
+    }
+    .info-banner {
+      background: #e7f4ec;
+      border: 1px solid #c5e3d0;
+      color: #184d32;
+      padding: 12px 14px;
       border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 18px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .search-box input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #d5dfd9;
+      background: #ffffff;
+      font-size: 15px;
+      outline: none;
+    }
+    .search-box button {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      background: #23684a;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .advice-result {
+      display: none;
+      background: #ffffff;
+      border-left: 4px solid #23684a;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .advice-result h4 {
+      margin: 0 0 6px;
+      color: #1d5c40;
+      font-size: 16px;
+    }
+    .advice-result p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* HOWA BLOKY (WIDEONYŇ ÝOKARSYNDA) */
+    .weather-card {
+      background: linear-gradient(135deg, #1e6f50, #2c8a64);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      box-shadow: 0 4px 12px rgba(30, 111, 80, 0.18);
     }
     .weather-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
-    .temp {
-      font-size: 34px;
+    .weather-city {
+      font-size: 18px;
       font-weight: bold;
     }
-    .details {
-      margin-top: 10px;
-      font-size: 14px;
+    .weather-temp {
+      font-size: 30px;
+      font-weight: bold;
+    }
+    .weather-meta {
+      font-size: 13px;
       opacity: 0.95;
+      margin-top: 4px;
       display: flex;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    select, button {
-      padding: 8px 12px;
+    .weather-controls {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .weather-controls select,
+    .weather-controls button {
+      padding: 7px 11px;
       border-radius: 8px;
       border: none;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .weather-controls select {
+      background: #ffffff;
+      color: #1c2822;
+      font-weight: 600;
+    }
+    .weather-controls button {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: bold;
+      margin: 16px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #e53935;
+      display: inline-block;
+    }
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .chip {
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid #d5dfd9;
+      background: #ffffff;
+      color: #24332c;
       font-size: 14px;
       cursor: pointer;
     }
-    select {
+    .chip.active {
+      background: #23684a;
+      color: #ffffff;
+      border-color: #23684a;
+      font-weight: bold;
+    }
+    .video-card {
       background: #ffffff;
-      color: #1f2933;
-    }
-    button {
-      background: #e6f4ea;
-      color: #14532d;
-      font-weight: bold;
-    }
-    .video-item {
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
-    a {
-      color: #1e6f50;
-      text-decoration: none;
+    .video-embed {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      border-radius: 10px;
+      background: #000;
+      margin-bottom: 8px;
+    }
+    .video-title {
+      font-size: 16px;
       font-weight: bold;
+      margin: 4px 0;
+    }
+    .video-sub {
+      font-size: 13px;
+      color: #55665d;
+    }
+    .video-sub a {
+      color: #23684a;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .footer-note {
+      font-size: 12px;
+      color: #66756d;
+      margin-top: 18px;
+      line-height: 1.4;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <!-- HOWA MAGLUMATY BLOKY -->
+  <div class="container">
+    <h1>Peýdaly maslahatlar we ýaryşlar</h1>
+    <p class="subtitle">Gündelik peýdaly maslahatlar, futbol we dürli ýaryşlar barada maglumatlary gözläň.</p>
+
+    <div class="info-banner">
+      🏆 Täze ýaryşlar, sport synlary we gündelik durmuş üçin gysga peýdaly maslahatlar bir ýerde.
+    </div>
+
+    <!-- GÖZLEG MEÝDANY -->
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Meselem: futbol, ýaryş, wagt, saglyk..." onkeyup="if(event.key==='Enter') searchAdvice()" />
+      <button type="button" onclick="searchAdvice()">Tap</button>
+    </div>
+
+    <div id="adviceResult" class="advice-result"></div>
+
+    <!-- WIDEONYŇ ÝOKARSYNDAKY HOWA MAGLUMATY -->
     <div class="weather-card">
       <div class="weather-top">
         <div>
-          <div style="font-size: 14px; opacity: 0.9;">Howa maglumaty</div>
-          <div id="cityLabel" style="font-size: 20px; font-weight: bold;">Mary</div>
+          <div style="font-size: 12px; opacity: 0.9;">HOWA MAGLUMATY</div>
+          <div class="weather-city" id="weatherCity">Mary</div>
+          <div id="weatherDesc" style="font-size: 14px; margin-top: 2px;">Ýüklenýär...</div>
         </div>
-        <div class="temp" id="tempValue">--°C</div>
+        <div class="weather-temp" id="weatherTemp">--°C</div>
       </div>
 
-      <div id="weatherDesc" style="margin-top: 6px; font-size: 15px;">Ýüklenýär...</div>
-
-      <div class="details">
-        <span id="windValue">Ýel: -- km/sag</span>
-        <span id="humidityValue">Çyglylyk: --%</span>
+      <div class="weather-meta">
+        <span id="weatherWind">Ýel: -- km/sag</span>
+        <span id="weatherHumidity">Çyglylyk: --%</span>
       </div>
 
-      <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+      <div class="weather-controls">
         <select id="citySelect" onchange="loadWeather()">
           <option value="37.5938,61.8303,Mary">Mary</option>
           <option value="37.9601,58.3261,Aşgabat">Aşgabat</option>
@@ -106,13 +258,82 @@
       </div>
     </div>
 
-    <!-- WIDEOLAR SANAWY -->
-    <h3>Wideolar</h3>
+    <!-- GÖNI EFIR BÖLÜMI -->
+    <div id="liveSection" style="display: none;">
+      <div class="section-title"><span class="live-dot"></span> Göni efir</div>
+      <div id="liveList"></div>
+    </div>
+
+    <!-- WIDEOLAR BÖLÜMI -->
+    <div class="section-title">Wideolar</div>
+    <div class="chips" id="themeChips"></div>
     <div id="videosList">Wideolar ýüklenýär...</div>
+
+    <p class="footer-note">
+      Wideolar YouTube-dan, olaryň awtorlaryna degişli. Bu programma olary saklamaýar, diňe salgysyny görkezýär.
+    </p>
   </div>
 
   <script>
-    function getWeatherText(code) {
+    // PEÝDALY MASLAHATLAR WE ÝARYŞLAR BAZASY
+    const ADVICE_LIST = [
+      {
+        keys: ["futbol", "ýaryş", "oýun", "top", "turnir"],
+        title: "Futbol we ýaryşlara taýýarlyk",
+        text: "Ýaryşdan öň 10-15 minut ýeňil maşk (razminka) ediň, suw balansyny saklaň we oýun tertibini öňünden barlaň."
+      },
+      {
+        keys: ["ýaryş", "bäsleşik", "kubok", "netije", "çempionat"],
+        title: "Ýaryş düzgünleri we gatnaşyk",
+        text: "Ýaryşlara gatnaşmak üçin başlanýan wagtyndan azyndan 15 minut öň taýýar boluň. Täze ýaryş bildirişleri Wideolar bölüminde paýlaşylýar."
+      },
+      {
+        keys: ["wagt", "meýilnama", "iş", "tertipli"],
+        title: "Wagty dogry dolandyrmak",
+        text: "Günüň iň möhüm 3 işini ir säher ýazyp alyň we her birine 25 minut üns berip işläň, soň 5 minut dynç alyň."
+      },
+      {
+        keys: ["saglyk", "suw", "hereket", "sport", "güýç"],
+        title: "Gündelik saglyk maslahaty",
+        text: "Günde ýeterlik arassa suw içiň, azyndan 20-30 minut pyýada ýöräň we ekranyň öňünde uzak oturanyňyzda gözüňizi dynç aldyryň."
+      },
+      {
+        keys: ["okuw", "dil", "bilim", "kitap", "öwrenmek"],
+        title: "Täze bilim we dil öwrenmek",
+        text: "Her gün bary-ýogy 15 minut täze sözleri gaýtalamak we gysga tekstleri okamak uly netije berýär."
+      },
+      {
+        keys: ["howa", "yssy", "sowuk", "ýagyş"],
+        title: "Howa görä taýýarlyk",
+        text: "Daşary çykmazdan öň ýokardaky howa görkezijisine seredip, şemala we temperatura laýyk geýiniň."
+      }
+    ];
+
+    function searchAdvice() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const box = document.getElementById("adviceResult");
+
+      if (!q) {
+        box.style.display = "none";
+        return;
+      }
+
+      const found = ADVICE_LIST.find(item =>
+        item.keys.some(k => q.includes(k) || k.includes(q)) ||
+        item.title.toLowerCase().includes(q) ||
+        item.text.toLowerCase().includes(q)
+      );
+
+      box.style.display = "block";
+      if (found) {
+        box.innerHTML = `<h4>${found.title}</h4><p>${found.text}</p>`;
+      } else {
+        box.innerHTML = `<h4>Maslahat</h4><p>"${q}" boýunça ýörite ýazgy tapylmady. Aşakdaky temalar boýunça wideolara göz aýlap bilersiňiz.</p>`;
+      }
+    }
+
+    // HOWA MAGLUMATY (OPEN-METEO)
+    function weatherCodeToText(code) {
       if (code === 0) return "Açyk asman";
       if ([1, 2].includes(code)) return "Az bulutly";
       if (code === 3) return "Bulutly";
@@ -125,7 +346,7 @@
 
     async function loadWeather() {
       const [lat, lon, name] = document.getElementById("citySelect").value.split(",");
-      document.getElementById("cityLabel").textContent = name;
+      document.getElementById("weatherCity").textContent = name;
       document.getElementById("weatherDesc").textContent = "Täzelenýär...";
 
       try {
@@ -134,34 +355,95 @@
         const data = await res.json();
         const cur = data.current;
 
-        document.getElementById("tempValue").textContent = `${Math.round(cur.temperature_2m)}°C`;
-        document.getElementById("weatherDesc").textContent = getWeatherText(cur.weather_code);
-        document.getElementById("windValue").textContent = `Ýel: ${Math.round(cur.wind_speed_10m)} km/sag`;
-        document.getElementById("humidityValue").textContent = `Çyglylyk: ${cur.relative_humidity_2m}%`;
+        document.getElementById("weatherTemp").textContent = `${Math.round(cur.temperature_2m)}°C`;
+        document.getElementById("weatherDesc").textContent = weatherCodeToText(cur.weather_code);
+        document.getElementById("weatherWind").textContent = `Ýel: ${Math.round(cur.wind_speed_10m)} km/sag`;
+        document.getElementById("weatherHumidity").textContent = `Çyglylyk: ${cur.relative_humidity_2m}%`;
       } catch (e) {
-        document.getElementById("weatherDesc").textContent = "Howa maglumatyny alyp bolmady (interneti barlaň).";
+        document.getElementById("weatherDesc").textContent = "Howa maglumatyny alyp bolmady (interneti barlaň)";
       }
     }
 
+    // YOUTUBE WIDEOLARY WE GÖNI EFIR
+    let allVideos = [];
+    let selectedTheme = "Ählisi";
+
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const regExp = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/))([a-zA-Z0-9_-]{11})/;
+      const match = url.match(regExp);
+      return match ? match[1] : null;
+    }
+
+    function renderVideoCard(v, isLive = false) {
+      const id = extractYouTubeId(v.url);
+      const embedHtml = id
+        ? `<iframe class="video-embed" src="https://www.youtube-nocookie.com/embed/${id}" allowfullscreen loading="lazy"></iframe>`
+        : "";
+
+      return `
+        <div class="video-card">
+          ${embedHtml}
+          <div class="video-title">${isLive ? "🔴 " : ""}${v.title || "Wideo"}</div>
+          <div class="video-sub">
+            ${v.theme || "Umumy"} • <a href="${v.url}" target="_blank" rel="noopener noreferrer">YouTube-da aç</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderThemes() {
+      const themes = ["Ählisi", ...new Set(allVideos.map(v => v.theme).filter(Boolean))];
+      const chipsEl = document.getElementById("themeChips");
+      chipsEl.innerHTML = themes.map(t => `
+        <button type="button" class="chip ${t === selectedTheme ? "active" : ""}" onclick="selectTheme('${t.replace(/'/g, "\\'")}')">
+          ${t}
+        </button>
+      `).join("");
+    }
+
+    function selectTheme(theme) {
+      selectedTheme = theme;
+      renderThemes();
+      renderVideos();
+    }
+
+    function renderVideos() {
+      const listEl = document.getElementById("videosList");
+      const filtered = selectedTheme === "Ählisi"
+        ? allVideos
+        : allVideos.filter(v => v.theme === selectedTheme);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = "<p>Bu bölümde entek wideo ýok.</p>";
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(v => renderVideoCard(v, false)).join("");
+    }
+
     async function loadVideos() {
-      const container = document.getElementById("videosList");
       try {
         const res = await fetch("videos.json?_=" + Date.now());
-        const list = await res.json();
-        if (!Array.isArray(list) || list.length === 0) {
-          container.textContent = "Wideo ýok.";
-          return;
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error("Format ýalňyş");
+
+        const liveVideos = data.filter(v => v.live === true);
+        allVideos = data.filter(v => !v.live);
+
+        const liveSection = document.getElementById("liveSection");
+        const liveList = document.getElementById("liveList");
+        if (liveVideos.length > 0) {
+          liveSection.style.display = "block";
+          liveList.innerHTML = liveVideos.map(v => renderVideoCard(v, true)).join("");
+        } else {
+          liveSection.style.display = "none";
         }
-        container.innerHTML = list.map(item => `
-          <div class="video-item">
-            <div><strong>${item.title || "Wideo"}</strong> (${item.theme || "umumy"})</div>
-            <div style="margin-top: 6px;">
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer">YouTube-da açmak →</a>
-            </div>
-          </div>
-        `).join("");
+
+        renderThemes();
+        renderVideos();
       } catch (e) {
-        container.textContent = "videos.json okalyp bilinmedi.";
+        document.getElementById("videosList").innerHTML = "<p>videos.json faýlyny okap bolmady.</p>";
       }
     }
 
