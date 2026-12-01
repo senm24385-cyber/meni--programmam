@@ -1,188 +1,172 @@
 <!DOCTYPE html>
 <html lang="tk">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2f6f5e">
-<title>Duýgy kömekçisi</title>
-<style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2a27;--mute:#5d6b66;--acc:#2f6f5e;--acc-ink:#fff;--line:#e2ded3;--warn:#fff4e0;--warn-ink:#6b4a00;--danger:#fde8e6;--danger-ink:#7a1c14}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a18;--card:#1d2522;--ink:#e8eeeb;--mute:#9db0a9;--acc:#58b39b;--acc-ink:#0d1512;--line:#2b3631;--warn:#2d2410;--warn-ink:#f0d9a0;--danger:#3a1b18;--danger-ink:#ffd0cb}}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-.wrap{max-width:640px;margin:0 auto;padding:16px}
-h1{font-size:1.4rem;margin:8px 0 4px}
-h2{font-size:1.1rem;margin:24px 0 8px}
-.sub{color:var(--mute);margin:0 0 12px}
-.note{background:var(--warn);color:var(--warn-ink);border-radius:12px;padding:10px 12px;font-size:.9rem;margin:12px 0}
-.crisis{background:var(--danger);color:var(--danger-ink);border-radius:12px;padding:14px;margin:12px 0}
-.row{display:flex;gap:8px}
-input[type=search]{flex:1;min-width:0;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-button{font:inherit;cursor:pointer}
-.btn{padding:12px 16px;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
-.card h3{margin:0 0 6px;font-size:1rem;text-transform:capitalize}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.9rem}
-.chip[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-.vid{display:flex;gap:12px;align-items:center;margin:10px 0}
-.thumb{position:relative;flex:0 0 120px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:0;padding:0}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.6rem;background:rgba(0,0,0,.25)}
-.vt{font-weight:600;font-size:.95rem}
-.vm{color:var(--mute);font-size:.8rem;text-transform:capitalize}
-.vm a{color:var(--acc)}
-.player{aspect-ratio:16/9;width:100%;border:0;border-radius:12px;margin:8px 0}
-.empty{color:var(--mute);font-size:.9rem}
-.livebadge{color:#d93025;font-size:.75rem;letter-spacing:.03em}
-.nothumb{display:grid;place-items:center;width:100%;height:100%;background:#222;color:#fff;font-size:.8rem}
-footer{color:var(--mute);font-size:.8rem;margin:28px 0 8px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peýdaly maslahatlar, ýaryşlar we howa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7f5;
+      color: #1f2933;
+      margin: 0;
+      padding: 16px;
+    }
+    .box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+    .weather-card {
+      background: linear-gradient(135deg, #1e6f50, #2e8b57);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .weather-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .temp {
+      font-size: 34px;
+      font-weight: bold;
+    }
+    .details {
+      margin-top: 10px;
+      font-size: 14px;
+      opacity: 0.95;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    select, button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    select {
+      background: #ffffff;
+      color: #1f2933;
+    }
+    button {
+      background: #e6f4ea;
+      color: #14532d;
+      font-weight: bold;
+    }
+    .video-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    a {
+      color: #1e6f50;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Duýgy kömekçisi</h1>
-  <p class="sub">Özüňizi nähili duýýandygyňyzy ýazyň: stres, alada, uky, ýalňyzlyk…</p>
-  <div class="note">⚠️ Men psixolog däl. Bu diňe umumy maslahat, diagnoz däl. Agyr ýagdaýda hünärmene ýüz tutuň.</div>
+  <div class="box">
+    <!-- HOWA MAGLUMATY BLOKY -->
+    <div class="weather-card">
+      <div class="weather-top">
+        <div>
+          <div style="font-size: 14px; opacity: 0.9;">Howa maglumaty</div>
+          <div id="cityLabel" style="font-size: 20px; font-weight: bold;">Mary</div>
+        </div>
+        <div class="temp" id="tempValue">--°C</div>
+      </div>
 
-  <form class="row" id="f" onsubmit="return false">
-    <input type="search" id="q" placeholder="Meselem: stres" autocomplete="off" aria-label="Gözleg">
-    <button class="btn" id="go" type="button">Tap</button>
-  </form>
+      <div id="weatherDesc" style="margin-top: 6px; font-size: 15px;">Ýüklenýär...</div>
 
-  <div id="out"></div>
+      <div class="details">
+        <span id="windValue">Ýel: -- km/sag</span>
+        <span id="humidityValue">Çyglylyk: --%</span>
+      </div>
 
-  <div id="live"></div>
+      <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <select id="citySelect" onchange="loadWeather()">
+          <option value="37.5938,61.8303,Mary">Mary</option>
+          <option value="37.9601,58.3261,Aşgabat">Aşgabat</option>
+          <option value="39.0738,63.5786,Türkmenabat">Türkmenabat</option>
+          <option value="41.8369,59.9666,Daşoguz">Daşoguz</option>
+          <option value="39.5108,54.3671,Balkanabat">Balkanabat</option>
+        </select>
+        <button type="button" onclick="loadWeather()">Täzele</button>
+      </div>
+    </div>
 
-  <h2>Wideolar</h2>
-  <div class="chips" id="chips"></div>
-  <div id="vids"></div>
+    <!-- WIDEOLAR SANAWY -->
+    <h3>Wideolar</h3>
+    <div id="videosList">Wideolar ýüklenýär...</div>
+  </div>
 
-  <footer>Wideolar YouTube-dan, olaryň awtorlaryna degişli. Bu programma olary saklamaýar, diňe salgysyny görkezýär.</footer>
-</div>
+  <script>
+    function getWeatherText(code) {
+      if (code === 0) return "Açyk asman";
+      if ([1, 2].includes(code)) return "Az bulutly";
+      if (code === 3) return "Bulutly";
+      if ([45, 48].includes(code)) return "Dumanly";
+      if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return "Ýagyşly";
+      if ([71, 73, 75, 77, 85, 86].includes(code)) return "Garly";
+      if ([95, 96, 99].includes(code)) return "Ýyldyrymly / tupanly";
+      return "Üýtgeýän howa";
+    }
 
-<script>
-var TIPS = [{"topic": "salam", "keywords": ["salam", "salawmaleýkim", "hoş", "ertiriň haýyrly", "gijäň haýyrly"], "advice": "Salam! Özüňizi nähili duýýarsyňyz? Stres, alada, uky ýa-da başga zat barada ýazyp bilersiňiz."}, {"topic": "sag bol", "keywords": ["sag bol", "sagbol", "minnetdar", "sag boluň", "rahmet"], "advice": "Gadyry ýok! Başga zat barada gürleşmek isleseňiz, ýazyň."}, {"topic": "stres", "keywords": ["stres", "gaharly", "tolgunýaryn", "tolgunma", "agyr", "ýadadym", "ýadaw"], "advice": "Stres wagtynda 4-7-8 dem alyş usulyny synap görüň: 4 sekunt dem alyň, 7 sekunt saklaň, 8 sekunt çykaryň. 5 gezek gaýtalaň. Soň aladaňyzy kagyza ýazyp, 'nämäni üýtgedip bilerin?' diýip bahalandyryň."}, {"topic": "alada", "keywords": ["alada", "aladalanýaryn", "gorkýaryn", "gorky", "howsala", "tukat"], "advice": "Alada gelende 5-4-3-2-1 usulyny ulanyň: 5 zady görüň, 4 zada degiň, 3 sesi diňläň, 2 ysy duýuň, 1 tagamy duýuň. Bu sizi häzirki pursada gaýtarýar."}, {"topic": "panika", "keywords": ["panika", "ýüregim", "ýüregim ýaman", "dem alyp bilemok", "demim gysýar", "titreýärin"], "advice": "Panika wagtynda ol 10-20 minutda geçýär we howply däl. Haýal dem alyň: 4 sekunt dem alyň, 6 sekunt çykaryň. Aýaklaryňyzy ýere basyp duýuň. Eger ýürek agyrysy bar bolsa ýa-da ýygy gaýtalanýan bolsa, lukmana görkeziň."}, {"topic": "geljek aladasy", "keywords": ["geljek", "nähili bolar", "näme bolar", "näbileli", "näbelli"], "advice": "Geljek barada alada bolanyňyzda, 'bu meniň elimdäki zatmy?' diýip soraň. Eliňizdäkä ünsi jemläp, 1 kiçi ädim saýlaň. Elimizde bolmadyk zatlar barada alada köp wagt almaýar."}, {"topic": "synagdan gorky", "keywords": ["synag", "eksamen", "imtahan", "synagdan gorkýaryn", "test"], "advice": "Synagdan öň ukyňyza üns beriň, tutuş gijäni oturmaň. Soragy okamazdan öň 3 gezek çuň dem alyň. Bilýän soraglaryňyzdan başlaň, bu ynamyňyzy artdyrýar."}, {"topic": "çykyş gorky", "keywords": ["çykyş", "köpçülik", "diňleýjiler", "utanýaryn", "ýüzbe-ýüz", "ýaňy"], "advice": "Köpçülik öňünde çykyşdan öň sesli 3-5 gezek türgenleşiň. Gaharlanmak adaty, ol energiýanyň alamaty. Diňleýjilere däl, ýakyn bir adama gürleýän ýaly çykyş ediň."}, {"topic": "utanjaňlyk", "keywords": ["utanjaň", "utanýaryn", "jemgyýetde", "gürläp bilemok", "çekinýärin"], "advice": "Utanjaňlyk bilen göreşmek üçin ownuk ädimlerden başlaň: bir adama salam bermek, bir sorag bermek. Her gün 1 kiçi ädim ýeterlik. Ýalňyşlykdan gorkmaň, adamlar siziň pikirleriňize garaňyzdan az üns berýär."}, {"topic": "gaharlanmak", "keywords": ["gahar", "gaharym", "gaharlandym", "gaharlanýaryn", "ýaman gören", "gaharym gelýär"], "advice": "Gaharlananyňyzda jogap bermezden öň 10-a çenli sanaň ýa-da ýerinden turup ýöräň. Gahar geçenden soň oňa sebäp bolan zady sakgyn aýdyp bilersiňiz."}, {"topic": "gynanç", "keywords": ["gynanç", "gynandym", "aglaýaryn", "aglamak", "gussa", "gamgyn", "keýpsiz"], "advice": "Gynanç duýgusy adaty zat, ony basyp goýmaň. Duýgyňyzy ýakyn adama aýdyň ýa-da gündelik ýazyň. Eger 2 hepdeden gowrak dowam etse ýa-da gündelik işiňize päsgel berse, hünärmene ýüz tutuň."}, {"topic": "ýitirmek", "keywords": ["ýitirdim", "ýogaldy", "aradan çykdy", "wepat", "aýryldyk", "öldi"], "advice": "Ýitgi bilen ýüzbe-ýüz bolanyňyzda wagt gerek. Özüňizi 'güýçli bolmaga' mejbur etmäň. Ýakyn adamyňyz bilen gürleşiň we özüňize ideg ediň: iýmit, uky, arkaýynlyk."}, {"topic": "ýalňyzlyk", "keywords": ["ýalňyz", "ýalňyzlyk", "hiç kim", "dostum ýok", "tanyşym ýok", "taşlanan"], "advice": "Ýalňyzlyk duýgusy kän adamda bolýar. Bu gün bir adama gysga habar ýazyň ýa-da çykyp gysga ýöräň. Kiçi sosial gatnaşyk hem duýgyňyzy gowulandyrýar."}, {"topic": "utanç we günäkärlik", "keywords": ["günäkär", "utanç", "utanýaryn", "ýalňyşlyk etdim", "peşman", "ökünýärin"], "advice": "Ýalňyşlyk ähli adamda bolýar. Özüňize 'meniň dostum şeýle etse, oňa näme diýerdim?' diýip soraň. Düzedip boljak zat bar bolsa, ony ediň we öwrenen sapagyňyzy ýazyň."}, {"topic": "owadanlyk we ynam", "keywords": ["ynam", "ynamym", "özüme ynanamok", "ýeterlik däl", "ýaramaz", "gowy däl", "hiç zat bilemok"], "advice": "Her agşam şu gün eden 3 sany gowy işiňizi ýazyň, hatda kiçi bolsa-da. Özüňizi başgalar bilen deňeşdirmän, öňki özüňiz bilen deňeşdiriň."}, {"topic": "negatiw pikirler", "keywords": ["negatiw", "erbet pikir", "pikirlenýärin", "ýaman pikir", "hemişe şeýle", "hiç haçan"], "advice": "Negatiw pikir gelende özüňizden soraň: 'Bu pikiri tassyklaýan faktlar barmy? Garşy faktlar näme?' 'Hiç haçan' we 'hemişe' sözlerini 'käwagt' bilen çalşyp görüň. Bu KPT (kognitiw-häzirlik terapiýasy) usulynyň esasy."}, {"topic": "minnetdarlyk", "keywords": ["minnetdarlyk", "şükür", "gowy zat", "şatlyk"], "advice": "Her gün 3 zat üçin minnetdarlygyňyzy ýazyň, meselem: gowy hawa, bir dostuň jaňy. Gündelik 2-3 hepde dowam etseňiz, keýpiňiziň gowulanýandygyny duýarsyňyz."}, {"topic": "uky", "keywords": ["uky", "ukym", "ukusyz", "uklamok", "uklap", "bezgek"], "advice": "Ukyňyzy gowulandyrmak üçin: her gün şol bir wagtda ýatyň, ýatmazdan 1 sagat öň telefony goýuň, agşam kofe içmäň, otagy salkyn we garaňky saklaň."}, {"topic": "ýadawlyk", "keywords": ["ýadawlyk", "güýjüm ýok", "halys", "tükendim", "energiýa", "ýadap"], "advice": "Ýadawlykda ilki ukyňyza, suwa we iýmite üns beriň. Günde 15-20 minut daşarda ýöremek energiýany artdyrýar. Eger ýadawlyk uzak dowam etse, lukmana görkeziň."}, {"topic": "ertir turmak", "keywords": ["ertir", "turup bilemok", "ýatakdan", "turmak kyn", "ertirine"], "advice": "Irden turmak üçin ertir ilkinji işiňizi kiçi we ýakymly edip kesgitläň (çaý, gysga ýöreýiş). Gije wagtynda ýatmak we ertir şol bir wagtda turmak bedeniň sagatyny sazlaýar."}, {"topic": "motiwasiýa", "keywords": ["motiwasiýa", "islegim ýok", "erindim", "ýalta", "başlap bilemok", "başlamak"], "advice": "Uly işi 5 minutlyk kiçi ädime bölüň. 'Diňe 5 minut edýärin' diýip başlaň. Başlamak iň kyn bölegi, soňra adatça dowam edýär."}, {"topic": "yza goýmak", "keywords": ["yza goýýaryn", "soňa goýýaryn", "wagtynda edemok", "gijä galdym", "prokrastinasiýa"], "advice": "Yza goýmagyň sebäbi köplenç işiň uludygyndan ýa-da gorkudan. Işi iň kiçi ädimine bölüň we ilkinji ädimi 5 minutda ediň. Möhleti kiçi böleklere bölüp, her biri üçin wagt goýuň."}, {"topic": "adat", "keywords": ["adat", "adatym", "taşlamak", "başlamak isleýärin", "yzygiderli"], "advice": "Täze adaty kiçiden başlaň, meselem günde 2 minut. Ony eýýäm bar bolan adat bilen baglaň: 'çaý içenimden soň 2 minut kitap okaýaryn'."}, {"topic": "hereket", "keywords": ["hereket", "sport", "ýöremek", "mugt", "eşik", "bedenim"], "advice": "Hepdede 3-4 gezek 20-30 minut ýeňil hereket (ýöremek, ylgamak) keýpi we ukyny gowulandyrýar. Başlamak üçin her gün 10 minutlyk ýöreýşden başlaň."}, {"topic": "gatnaşyk", "keywords": ["gatnaşyk", "söýgi", "aýal", "ärim", "gyzym", "oglum", "dawa", "jenjel", "söýgülim"], "advice": "Jedelde 'sen hemişe...' ýerine 'men özümi ... duýýaryn' diýip başlaň. Garşydaşyňyzy diňläp, aýdylanlary gaýtalap, düşünendigiňizi görkeziň."}, {"topic": "maşgala", "keywords": ["maşgala", "ata-eneler", "ejem", "kakam", "gelnejem", "gaýynenem", "garyndaş"], "advice": "Maşgalada dawa-jenjel bolanda, ilki özüňizi köşeşdiriň, soň sakgyn gürleşiň. Hormat bilen çäk goýmak ýaramazlyk däl, bu gatnaşygy goramaga kömek edýär."}, {"topic": "dost", "keywords": ["dost", "dostum", "dostlar", "gatnaşygy üzdi", "dost gözleýärin"], "advice": "Dostluk gurmak üçin ortak gyzyklanmalary bolan adamlar bilen duşuşyň (kurs, topar, meýilnama). Birinji ädimi özüňiz ädiň: gysga habar ýa-da çaýa çagyryş."}, {"topic": "çäk goýmak", "keywords": ["çäk", "ret edip bilemok", "hawa diýýärin", "ýok diýip bilemok", "peýdalanýarlar"], "advice": "'Ýok' diýmek ýaramazlyk däl. Gysga we sypaýy ret edip bilersiňiz: 'Şu gün bolmaz, sag bol'. Ret edeniňizden soň günäkärlik duýgusy gelse, ol wagtlaýyn, geçer."}, {"topic": "okuw", "keywords": ["okuw", "dersim", "okaýan", "ýatdan", "ýadymda", "mekdep", "uniwersitet"], "advice": "Ders öwrenmek üçin Pomodoro usulyny ulanyň: 25 minut işläň, 5 minut dynç alyň. Okanyňyzy öz sözleriňiz bilen gaýtalap aýtmak ýat saklamagy gowulandyrýar."}, {"topic": "iş stresi", "keywords": ["işde", "işim", "başlyk", "kärdeşim", "işden", "karýera", "işe"], "advice": "Iş stresi üçin gün içinde gysga arakesmeler giriziň we iş wagtyny şahsy wagtdan aýyryň. Kyn ýagdaýda anyk meseläni we çözgüt teklibini taýýarlap gürleşiň."}, {"topic": "hyjuw", "keywords": ["hyjuw", "hyjuwym", "gyssagly", "wagtym ýok", "işim köp", "ýetişemok"], "advice": "Işleriňizi 'möhüm' we 'gyssagly' diýip iki topara bölüň. Gün üçin iň köp 3 esasy iş saýlaň. Galanlaryny soňa goýmak ýa-da başgalara bermek bolar."}, {"topic": "perfeksionizm", "keywords": ["ideal", "kämil", "ýalňyş etmekden", "ýeterlik gowy däl", "perfeksionist"], "advice": "Kämil bolmaga çalyşmak köplenç işi başlamaga päsgel berýär. 'Ýeterlik gowy' derejäni kesgitläp, şol ýere ýetseňiz bes ediň. Ilki erbet taslamany ýazyň, soň ony gowulandyryp bilersiňiz."}, {"topic": "işsizlik we pul", "keywords": ["işsiz", "iş tapamok", "pul", "karz", "maddy", "haýyr"], "advice": "Maliýe aladasynda ilki aýlyk girdeji bilen çykdajylary kagyza ýazyň. Anyk san görenden soň alada azalýar. Karz bar bolsa, iň möhümini saýlap, töleg meýilnamasyny düzüň."}, {"topic": "telefon we sosial media", "keywords": ["sosial", "instagram", "telegram", "telefon", "internet", "tiktok", "ekran", "görnüş"], "advice": "Sosial media bilen deňeşdirmek keýpi peseldip biler. Her gün telefon üçin wagt çäkläň, ýatmazdan öň 1 sagat ulanmaň, bildirişleri çäkläň. Özüňiz bilen göni gatnaşygy hem ýatdan çykarmaň."}, {"topic": "dynç alyş", "keywords": ["dynç", "dynç alyş", "hobbi", "gyzyklanma", "wagt", "boş wagt"], "advice": "Dynç almak zerurlyk, lüks däl. Her gün diňe özüňiz üçin 15-30 minut goýuň: kitap, hobbi, ýöremek. Kiçi şatlyklar stresiň öňüni alýar."}, {"topic": "meditasiýa", "keywords": ["meditasiýa", "köşeşmek", "rahatlaşmak", "dem", "arkaýyn"], "advice": "Gündelik 5 minut oturyp, diňe dem alşyňyza üns beriň. Pikir başga ýere gitse, ony ýumşak yzyna getiriň. Bu ýönekeý türgenleşik stresi azaldýar."}, {"topic": "ýaş we geçiş", "keywords": ["ýaş", "ýaşlyk", "ulalýaryn", "geçiş", "durmuş", "maksat", "manysy"], "advice": "Durmuşda geçiş döwürleri adaty ýagdaý. Uzak maksady kiçi böleklere bölüp, bu aý üçin 1-2 anyk ädim saýlaň. Maksadyňyzy ýazmak ony anyklaşdyrýar."}];
-var CRISIS = ["ölesim","ölmek isleýärin","ýaşamak islemok","ýaşasym gelenok","janyma gyýjak","özümi öldür","özümi ýaralamak","intihar"];
-var CRISIS_TEXT = "Sizi eşidýärin we ýagdaýyňyz meniň üçin möhüm. 💛 Şu wagt ýalňyz galmaň. Ýakyn adamyňyza (dosta, maşgala agzasyna) şu gün jaň ediň ýa-da ýanyna baryň. Howp bar bolsa, tiz kömek gullugyna jaň ediň ýa-da iň ýakyn lukmançylyk edarasyna ýüz tutuň. Bu programma hünärmeniň ornuny tutmaýar.";
-var VIDEOS = [];
-var activeTheme = "";
+    async function loadWeather() {
+      const [lat, lon, name] = document.getElementById("citySelect").value.split(",");
+      document.getElementById("cityLabel").textContent = name;
+      document.getElementById("weatherDesc").textContent = "Täzelenýär...";
 
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const cur = data.current;
 
-function ytId(url){
-  var m = String(url||"").match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/);
-  return m ? m[1] : null;
-}
+        document.getElementById("tempValue").textContent = `${Math.round(cur.temperature_2m)}°C`;
+        document.getElementById("weatherDesc").textContent = getWeatherText(cur.weather_code);
+        document.getElementById("windValue").textContent = `Ýel: ${Math.round(cur.wind_speed_10m)} km/sag`;
+        document.getElementById("humidityValue").textContent = `Çyglylyk: ${cur.relative_humidity_2m}%`;
+      } catch (e) {
+        document.getElementById("weatherDesc").textContent = "Howa maglumatyny alyp bolmady (interneti barlaň).";
+      }
+    }
 
-function search(text){
-  text = text.toLowerCase();
-  var best = null, bestScore = 0;
-  TIPS.forEach(function(t){
-    var score = 0;
-    t.keywords.forEach(function(k){ if(k && text.indexOf(k) !== -1) score++; });
-    if(score > bestScore){ best = t; bestScore = score; }
-  });
-  return best;
-}
+    async function loadVideos() {
+      const container = document.getElementById("videosList");
+      try {
+        const res = await fetch("videos.json?_=" + Date.now());
+        const list = await res.json();
+        if (!Array.isArray(list) || list.length === 0) {
+          container.textContent = "Wideo ýok.";
+          return;
+        }
+        container.innerHTML = list.map(item => `
+          <div class="video-item">
+            <div><strong>${item.title || "Wideo"}</strong> (${item.theme || "umumy"})</div>
+            <div style="margin-top: 6px;">
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer">YouTube-da açmak →</a>
+            </div>
+          </div>
+        `).join("");
+      } catch (e) {
+        container.textContent = "videos.json okalyp bilinmedi.";
+      }
+    }
 
-function chanOk(ch){ return /^UC[A-Za-z0-9_-]{22}$/.test(ch||""); }
-
-function videoHtml(v){
-  var id = ytId(v.url);
-  var ch = v.channel ? String(v.channel).trim() : "";
-  if(!id && !chanOk(ch)) return "";
-  var attr = id ? 'data-id="'+id+'"' : 'data-channel="'+esc(ch)+'"';
-  var thumb = id
-    ? '<img loading="lazy" alt="" src="https://img.youtube.com/vi/'+id+'/mqdefault.jpg">'
-    : '<div class="nothumb">YouTube</div>';
-  var link = id ? v.url : "https://www.youtube.com/channel/"+ch+"/live";
-  var badge = v.live ? '<span class="livebadge">● GÖNI EFIR</span><br>' : '';
-  return '<div class="vid">' +
-    '<button class="thumb" '+attr+' aria-label="Oýnat">'+thumb+'<span>▶</span></button>' +
-    '<div>'+badge+'<div class="vt">'+esc(v.title)+'</div>' +
-    '<div class="vm">'+esc(v.theme||"")+' · <a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">YouTube-da aç</a></div></div></div>';
-}
-
-function play(btn){
-  var id = btn.getAttribute("data-id");
-  var ch = btn.getAttribute("data-channel");
-  var f = document.createElement("iframe");
-  f.className = "player";
-  f.src = id
-    ? "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0"
-    : "https://www.youtube.com/embed/live_stream?channel="+encodeURIComponent(ch)+"&autoplay=1";
-  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-  f.allowFullscreen = true;
-  f.title = "Wideo";
-  var vid = btn.parentNode;
-  vid.parentNode.replaceChild(f, vid);
-}
-
-function run(){
-  var text = document.getElementById("q").value.trim();
-  var out = document.getElementById("out");
-  if(!text){ out.innerHTML = ""; return; }
-  var low = text.toLowerCase();
-  if(CRISIS.some(function(w){ return low.indexOf(w) !== -1; })){
-    out.innerHTML = '<div class="crisis">'+esc(CRISIS_TEXT)+'</div>';
-    return;
-  }
-  var t = search(low);
-  if(!t){
-    out.innerHTML = '<div class="card">Doly düşünmedim. Biraz giňişleýin ýazyp bilersiňizmi? Meselem: stres, alada, uky, ynam, ýalňyzlyk.</div>';
-    return;
-  }
-  var related = VIDEOS.filter(function(v){ return !v.live && (v.theme||"").toLowerCase() === t.topic.toLowerCase(); });
-  var html = '<div class="card"><h3>📌 '+esc(t.topic)+'</h3><div>'+esc(t.advice)+'</div>';
-  if(related.length){
-    html += '<h3 style="margin-top:14px">Degişli wideolar</h3>' + related.map(function(v){return videoHtml(v)}).join("");
-  }
-  html += '</div>';
-  out.innerHTML = html;
-}
-
-function renderVideos(){
-  var liveBox = document.getElementById("live");
-  var chips = document.getElementById("chips");
-  var box = document.getElementById("vids");
-  var lives = VIDEOS.filter(function(v){ return v.live; });
-  var normal = VIDEOS.filter(function(v){ return !v.live; });
-
-  liveBox.innerHTML = lives.length
-    ? '<h2>🔴 Göni efir</h2>' + lives.map(function(v){return videoHtml(v)}).join("")
-    : "";
-
-  if(!normal.length){
-    chips.innerHTML = "";
-    box.innerHTML = '<div class="empty">Heniz wideo goşulmady.</div>';
-    return;
-  }
-  var themes = [];
-  normal.forEach(function(v){ var th=(v.theme||"").trim(); if(th && themes.indexOf(th)===-1) themes.push(th); });
-  chips.innerHTML = ['Ählisi'].concat(themes).map(function(th){
-    var val = th === 'Ählisi' ? '' : th;
-    return '<button class="chip" data-theme="'+esc(val)+'" aria-pressed="'+(val===activeTheme)+'">'+esc(th)+'</button>';
-  }).join("");
-  var list = normal.filter(function(v){ return !activeTheme || (v.theme||"").trim() === activeTheme; });
-  box.innerHTML = list.map(function(v){return videoHtml(v)}).join("") || '<div class="empty">Bu tema boýunça wideo ýok.</div>';
-}
-
-document.addEventListener("click", function(e){
-  var th = e.target.closest(".thumb");
-  if(th){ play(th); return; }
-  var ch = e.target.closest(".chip");
-  if(ch){ activeTheme = ch.getAttribute("data-theme"); renderVideos(); }
-});
-document.getElementById("go").addEventListener("click", run);
-document.getElementById("q").addEventListener("keydown", function(e){ if(e.key==="Enter") run(); });
-
-fetch("videos.json", {cache:"no-store"})
-  .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-  .then(function(d){ VIDEOS = Array.isArray(d) ? d : []; })
-  .catch(function(){ VIDEOS = []; })
-  .then(renderVideos);
-</script>
+    loadWeather();
+    loadVideos();
+  </script>
 </body>
 </html>
