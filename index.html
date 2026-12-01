@@ -71,7 +71,7 @@
       border-radius: 12px;
       padding: 14px;
       margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
     .advice-result h4 {
       margin: 0 0 6px;
@@ -229,7 +229,7 @@
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
     .video-embed {
       width: 100%;
@@ -270,15 +270,16 @@
       🏆 Täze ýaryşlar, sport synlary we gündelik durmuş üçin gysga peýdaly maslahatlar bir ýerde.
     </div>
 
-    <!-- GÖZLEG MEÝDANY -->
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Meselem: futbol, ýaryş, wagt, saglyk..." onkeyup="if(event.key==='Enter') searchAdvice()" />
-      <button type="button" onclick="searchAdvice()">Tap</button>
+      <input type="text" id="searchInput" placeholder="Meselem: futbol, ýaryş, wagt, saglyk..." />
+      <button type="button" id="searchBtn">Tap</button>
     </div>
 
-    <div id="adviceResult" class="advice-result"></div>
+    <div id="adviceResult" class="advice-result">
+      <h4 id="adviceTitle"></h4>
+      <p id="adviceText"></p>
+    </div>
 
-    <!-- WIDEONYŇ ÝOKARSYNDAKY HOWA MAGLUMATY + 1 HEPDÄLIK ÇAKLAMA -->
     <div class="weather-card">
       <div class="weather-top">
         <div>
@@ -295,14 +296,14 @@
       </div>
 
       <div class="weather-controls">
-        <select id="citySelect" onchange="loadWeather()">
+        <select id="citySelect">
           <option value="37.5938,61.8303,Mary">Mary</option>
           <option value="37.9601,58.3261,Aşgabat">Aşgabat</option>
           <option value="39.0738,63.5786,Türkmenabat">Türkmenabat</option>
           <option value="41.8369,59.9666,Daşoguz">Daşoguz</option>
           <option value="39.5108,54.3671,Balkanabat">Balkanabat</option>
         </select>
-        <button type="button" onclick="loadWeather()">Täzele</button>
+        <button type="button" id="refreshWeatherBtn">Täzele</button>
       </div>
 
       <div class="weekly-box">
@@ -311,13 +312,11 @@
       </div>
     </div>
 
-    <!-- GÖNI EFIR BÖLÜMI -->
     <div id="liveSection" style="display: none;">
       <div class="section-title"><span class="live-dot"></span> Göni efir</div>
       <div id="liveList"></div>
     </div>
 
-    <!-- WIDEOLAR BÖLÜMI -->
     <div class="section-title">Wideolar</div>
     <div class="chips" id="themeChips"></div>
     <div id="videosList">Wideolar ýüklenýär...</div>
@@ -330,24 +329,24 @@
   <script>
     const ADVICE_LIST = [
       {
-        keys: ["futbol", "ýaryş", "oýun", "top", "turnir"],
-        title: "Futbol we ýaryşlara taýýarlyk",
-        text: "Ýaryşdan öň 10-15 minut ýeňil maşk (razminka) ediň, suw balansyny saklaň we oýun tertibini öňünden barlaň."
+        keys: ["futbol", "oýun", "top", "meýdança", "türgenleşik"],
+        title: "Futbol we türgenleşige taýýarlyk",
+        text: "Oýundan öň 10–15 minut ýeňil maşk ediň, suw balansyny saklaň we aýakgapdyr egin-eşigiňizi howa görä saýlaň."
       },
       {
-        keys: ["ýaryş", "bäsleşik", "kubok", "netije", "çempionat"],
+        keys: ["ýaryş", "bäsleşik", "kubok", "netije", "çempionat", "turnir"],
         title: "Ýaryş düzgünleri we gatnaşyk",
         text: "Ýaryşlara gatnaşmak üçin başlanýan wagtyndan azyndan 15 minut öň taýýar boluň. Täze ýaryş bildirişleri Wideolar bölüminde paýlaşylýar."
       },
       {
-        keys: ["wagt", "meýilnama", "iş", "tertipli"],
+        keys: ["wagt", "meýilnama", "iş", "tertipli", "gün"],
         title: "Wagty dogry dolandyrmak",
-        text: "Günüň iň möhüm 3 işini ir säher ýazyp alyň we her birine 25 minut üns berip işläň, soň 5 minut dynç alyň."
+        text: "Günüň iň möhüm 3 işini ýazyp alyň we her birine 25 minut üns berip işläň, soň 5 minut dynç alyň."
       },
       {
         keys: ["saglyk", "suw", "hereket", "sport", "güýç"],
         title: "Gündelik saglyk maslahaty",
-        text: "Günde ýeterlik arassa suw içiň, azyndan 20-30 minut pyýada ýöräň we ekranyň öňünde uzak oturanyňyzda gözüňizi dynç aldyryň."
+        text: "Günde ýeterlik arassa suw içiň, azyndan 20–30 minut pyýada ýöräň we ekranyň öňünde uzak oturanyňyzda gözüňizi dynç aldyryň."
       },
       {
         keys: ["okuw", "dil", "bilim", "kitap", "öwrenmek"],
@@ -355,32 +354,52 @@
         text: "Her gün bary-ýogy 15 minut täze sözleri gaýtalamak we gysga tekstleri okamak uly netije berýär."
       },
       {
-        keys: ["howa", "yssy", "sowuk", "ýagyş"],
+        keys: ["howa", "yssy", "sowuk", "ýagyş", "ýel"],
         title: "Howa görä taýýarlyk",
-        text: "Daşary çykmazdan öň ýokardaky howa görkezijisine seredip, şemala we temperatura laýyk geýiniň."
+        text: "Daşary çykmazdan öň ýokardaky howa görkezijisine we 7 günlük çaklama seredip, şemala we temperatura laýyk geýiniň."
       }
     ];
 
+    function scoreAdvice(item, query) {
+      const words = query.split(/\s+/).filter(Boolean);
+      let score = 0;
+      for (const w of words) {
+        if (item.title.toLowerCase().includes(w)) score += 3;
+        if (item.text.toLowerCase().includes(w)) score += 1;
+        if (item.keys.some(k => k.includes(w) || w.includes(k))) score += 4;
+      }
+      return score;
+    }
+
     function searchAdvice() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const input = document.getElementById("searchInput");
       const box = document.getElementById("adviceResult");
+      const titleEl = document.getElementById("adviceTitle");
+      const textEl = document.getElementById("adviceText");
+      const q = input.value.trim().toLowerCase();
 
       if (!q) {
         box.style.display = "none";
         return;
       }
 
-      const found = ADVICE_LIST.find(item =>
-        item.keys.some(k => q.includes(k) || k.includes(q)) ||
-        item.title.toLowerCase().includes(q) ||
-        item.text.toLowerCase().includes(q)
-      );
+      let best = null;
+      let bestScore = 0;
+      for (const item of ADVICE_LIST) {
+        const s = scoreAdvice(item, q);
+        if (s > bestScore) {
+          bestScore = s;
+          best = item;
+        }
+      }
 
       box.style.display = "block";
-      if (found) {
-        box.innerHTML = `<h4>${found.title}</h4><p>${found.text}</p>`;
+      if (best && bestScore > 0) {
+        titleEl.textContent = best.title;
+        textEl.textContent = best.text;
       } else {
-        box.innerHTML = `<h4>Maslahat</h4><p>"${q}" boýunça ýörite ýazgy tapylmady. Aşakdaky temalar boýunça wideolara göz aýlap bilersiňiz.</p>`;
+        titleEl.textContent = "Maslahat";
+        textEl.textContent = `"${input.value.trim()}" boýunça ýörite ýazgy tapylmady. Aşakdaky temalar boýunça wideolara göz aýlap bilersiňiz.`;
       }
     }
 
@@ -409,47 +428,76 @@
       return `${parts[2]}.${parts[1]}`;
     }
 
+    function renderWeatherData(data, cityName) {
+      const cur = data.current;
+      const weeklyEl = document.getElementById("weeklyForecast");
+
+      document.getElementById("weatherCity").textContent = cityName;
+      document.getElementById("weatherTemp").textContent = `${Math.round(cur.temperature_2m)}°C`;
+      document.getElementById("weatherDesc").textContent = weatherCodeToText(cur.weather_code);
+      document.getElementById("weatherWind").textContent = `Ýel: ${Math.round(cur.wind_speed_10m)} km/sag`;
+      document.getElementById("weatherHumidity").textContent = `Çyglylyk: ${cur.relative_humidity_2m}%`;
+
+      const daily = data.daily;
+      if (daily && Array.isArray(daily.time)) {
+        weeklyEl.innerHTML = "";
+        daily.time.forEach((dateStr, idx) => {
+          const row = document.createElement("div");
+          row.className = "day-row";
+
+          const left = document.createElement("div");
+          left.className = "day-left";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "day-name";
+          nameSpan.textContent = getTurkmenDayName(dateStr, idx);
+
+          const dateSpan = document.createElement("span");
+          dateSpan.className = "day-date";
+          dateSpan.textContent = formatShortDate(dateStr);
+
+          left.append(nameSpan, dateSpan);
+
+          const condDiv = document.createElement("div");
+          condDiv.className = "day-cond";
+          condDiv.textContent = weatherCodeToText(daily.weather_code[idx]);
+
+          const tempsDiv = document.createElement("div");
+          tempsDiv.className = "day-temps";
+          tempsDiv.textContent = `${Math.round(daily.temperature_2m_max[idx])}° / ${Math.round(daily.temperature_2m_min[idx])}°C`;
+
+          row.append(left, condDiv, tempsDiv);
+          weeklyEl.appendChild(row);
+        });
+      }
+    }
+
     async function loadWeather() {
       const [lat, lon, name] = document.getElementById("citySelect").value.split(",");
+      const cacheKey = `weather_cache_${name}`;
       const weeklyEl = document.getElementById("weeklyForecast");
 
       document.getElementById("weatherCity").textContent = name;
       document.getElementById("weatherDesc").textContent = "Täzelenýär...";
-      weeklyEl.textContent = "Hepdälik maglumat täzelenýär...";
 
       try {
         const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=7`;
         const res = await fetch(url);
+        if (!res.ok) throw new Error("Network error");
         const data = await res.json();
-        const cur = data.current;
+        if (!data.current || !data.daily) throw new Error("Bad payload");
 
-        document.getElementById("weatherTemp").textContent = `${Math.round(cur.temperature_2m)}°C`;
-        document.getElementById("weatherDesc").textContent = weatherCodeToText(cur.weather_code);
-        document.getElementById("weatherWind").textContent = `Ýel: ${Math.round(cur.wind_speed_10m)} km/sag`;
-        document.getElementById("weatherHumidity").textContent = `Çyglylyk: ${cur.relative_humidity_2m}%`;
-
-        const daily = data.daily;
-        if (daily && Array.isArray(daily.time)) {
-          weeklyEl.innerHTML = daily.time.map((dateStr, idx) => {
-            const dayName = getTurkmenDayName(dateStr, idx);
-            const shortDate = formatShortDate(dateStr);
-            const cond = weatherCodeToText(daily.weather_code[idx]);
-            const maxT = Math.round(daily.temperature_2m_max[idx]);
-            const minT = Math.round(daily.temperature_2m_min[idx]);
-
-            return `
-              <div class="day-row">
-                <div class="day-left">
-                  <span class="day-name">${dayName}</span>
-                  <span class="day-date">${shortDate}</span>
-                </div>
-                <div class="day-cond">${cond}</div>
-                <div class="day-temps">${maxT}° / ${minT}°C</div>
-              </div>
-            `;
-          }).join("");
-        }
+        localStorage.setItem(cacheKey, JSON.stringify(data));
+        renderWeatherData(data, name);
       } catch (e) {
+        const saved = localStorage.getItem(cacheKey);
+        if (saved) {
+          try {
+            renderWeatherData(JSON.parse(saved), name);
+            document.getElementById("weatherDesc").textContent += " (ýatdaky maglumat)";
+            return;
+          } catch (_) {}
+        }
         document.getElementById("weatherDesc").textContent = "Howa maglumatyny alyp bolmady";
         weeklyEl.textContent = "7 günlük çaklamany alyp bolmady (interneti barlaň).";
       }
@@ -461,41 +509,62 @@
     function extractYouTubeId(url) {
       if (!url) return null;
       const regExp = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/))([a-zA-Z0-9_-]{11})/;
-      const match = url.match(regExp);
+      const match = String(url).match(regExp);
       return match ? match[1] : null;
     }
 
-    function renderVideoCard(v, isLive = false) {
-      const id = extractYouTubeId(v.url);
-      const embedHtml = id
-        ? `<iframe class="video-embed" src="https://www.youtube-nocookie.com/embed/${id}" allowfullscreen loading="lazy"></iframe>`
-        : "";
+    function createVideoCard(v, isLive = false) {
+      const card = document.createElement("div");
+      card.className = "video-card";
 
-      return `
-        <div class="video-card">
-          ${embedHtml}
-          <div class="video-title">${isLive ? "🔴 " : ""}${v.title || "Wideo"}</div>
-          <div class="video-sub">
-            ${v.theme || "Umumy"} • <a href="${v.url}" target="_blank" rel="noopener noreferrer">YouTube-da aç</a>
-          </div>
-        </div>
-      `;
+      const id = extractYouTubeId(v.url);
+      if (id) {
+        const iframe = document.createElement("iframe");
+        iframe.className = "video-embed";
+        iframe.src = `https://www.youtube-nocookie.com/embed/${id}`;
+        iframe.allowFullscreen = true;
+        iframe.loading = "lazy";
+        card.appendChild(iframe);
+      }
+
+      const title = document.createElement("div");
+      title.className = "video-title";
+      title.textContent = (isLive ? "🔴 " : "") + (v.title || "Wideo");
+
+      const sub = document.createElement("div");
+      sub.className = "video-sub";
+      sub.append(`${v.theme || "Umumy"} • `);
+
+      if (v.url && /^https?:\/\//i.test(v.url)) {
+        const link = document.createElement("a");
+        link.href = v.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "YouTube-da aç";
+        sub.appendChild(link);
+      }
+
+      card.append(title, sub);
+      return card;
     }
 
     function renderThemes() {
       const themes = ["Ählisi", ...new Set(allVideos.map(v => v.theme).filter(Boolean))];
       const chipsEl = document.getElementById("themeChips");
-      chipsEl.innerHTML = themes.map(t => `
-        <button type="button" class="chip ${t === selectedTheme ? "active" : ""}" onclick="selectTheme('${t.replace(/'/g, "\\'")}')">
-          ${t}
-        </button>
-      `).join("");
-    }
+      chipsEl.innerHTML = "";
 
-    function selectTheme(theme) {
-      selectedTheme = theme;
-      renderThemes();
-      renderVideos();
+      themes.forEach(t => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (t === selectedTheme ? " active" : "");
+        btn.textContent = t;
+        btn.addEventListener("click", () => {
+          selectedTheme = t;
+          renderThemes();
+          renderVideos();
+        });
+        chipsEl.appendChild(btn);
+      });
     }
 
     function renderVideos() {
@@ -504,17 +573,22 @@
         ? allVideos
         : allVideos.filter(v => v.theme === selectedTheme);
 
+      listEl.innerHTML = "";
       if (filtered.length === 0) {
-        listEl.innerHTML = "<p>Bu bölümde entek wideo ýok.</p>";
+        const p = document.createElement("p");
+        p.textContent = "Bu bölümde entek wideo ýok.";
+        listEl.appendChild(p);
         return;
       }
 
-      listEl.innerHTML = filtered.map(v => renderVideoCard(v, false)).join("");
+      filtered.forEach(v => listEl.appendChild(createVideoCard(v, false)));
     }
 
     async function loadVideos() {
+      const listEl = document.getElementById("videosList");
       try {
         const res = await fetch("videos.json?_=" + Date.now());
+        if (!res.ok) throw new Error("Fetch error");
         const data = await res.json();
         if (!Array.isArray(data)) throw new Error("Format ýalňyş");
 
@@ -523,9 +597,11 @@
 
         const liveSection = document.getElementById("liveSection");
         const liveList = document.getElementById("liveList");
+        liveList.innerHTML = "";
+
         if (liveVideos.length > 0) {
           liveSection.style.display = "block";
-          liveList.innerHTML = liveVideos.map(v => renderVideoCard(v, true)).join("");
+          liveVideos.forEach(v => liveList.appendChild(createVideoCard(v, true)));
         } else {
           liveSection.style.display = "none";
         }
@@ -533,9 +609,16 @@
         renderThemes();
         renderVideos();
       } catch (e) {
-        document.getElementById("videosList").innerHTML = "<p>videos.json faýlyny okap bolmady.</p>";
+        listEl.textContent = "videos.json faýlyny okap bolmady.";
       }
     }
+
+    document.getElementById("searchBtn").addEventListener("click", searchAdvice);
+    document.getElementById("searchInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") searchAdvice();
+    });
+    document.getElementById("citySelect").addEventListener("change", loadWeather);
+    document.getElementById("refreshWeatherBtn").addEventListener("click", loadWeather);
 
     loadWeather();
     loadVideos();
