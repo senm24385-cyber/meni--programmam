@@ -3,623 +3,676 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Peýdaly maslahatlar we ýaryşlar</title>
+  <title>Peýdaly maslahatlar, ýaryşlar we howa</title>
   <style>
     * {
       box-sizing: border-box;
     }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: #f3f6f2;
-      color: #1c2822;
-      margin: 0;
-      padding: 14px;
+    :root {
+      --bg: #f4f6f5;
+      --card: #ffffff;
+      --text: #18221d;
+      --muted: #5c6d64;
+      --accent: #1e6f50;
+      --accent-soft: #e6f3ec;
+      --border: #dfe7e2;
     }
-    .container {
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 74px;
+    }
+    .app-wrap {
       max-width: 720px;
       margin: 0 auto;
-    }
-    h1 {
-      font-size: 26px;
-      margin: 6px 0 6px;
-      color: #16241d;
-    }
-    .subtitle {
-      font-size: 15px;
-      color: #4f6157;
-      margin: 0 0 14px;
-      line-height: 1.4;
-    }
-    .info-banner {
-      background: #e7f4ec;
-      border: 1px solid #c5e3d0;
-      color: #184d32;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 14px;
-      margin-bottom: 14px;
-      line-height: 1.4;
-    }
-    .search-box {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .search-box input {
-      flex: 1;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid #d5dfd9;
-      background: #ffffff;
-      font-size: 15px;
-      outline: none;
-    }
-    .search-box button {
-      padding: 12px 18px;
-      border-radius: 12px;
-      border: none;
-      background: #23684a;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .advice-result {
-      display: none;
-      background: #ffffff;
-      border-left: 4px solid #23684a;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
-    .advice-result h4 {
-      margin: 0 0 6px;
-      color: #1d5c40;
-      font-size: 16px;
-    }
-    .advice-result p {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.5;
+      padding: 12px 12px 20px;
     }
 
-    /* HOWA BLOKY WE 7 GÜNLÜK ÇAKLAMA */
-    .weather-card {
-      background: linear-gradient(135deg, #1e6f50, #2c8a64);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin: 14px 0 18px;
-      box-shadow: 0 4px 12px rgba(30, 111, 80, 0.18);
+    /* 1. HOWA BLOKLARY (ŞU GÜNKİ WE HEPDÄLIK) */
+    .weather-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .weather-top {
+    .today-bar {
+      background: linear-gradient(135deg, #1e6f50, #2b8a65);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      box-shadow: 0 3px 10px rgba(30, 111, 80, 0.16);
     }
-    .weather-city {
-      font-size: 18px;
+    .today-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.9;
+    }
+    .today-main {
+      font-size: 16px;
       font-weight: bold;
+      margin-top: 2px;
     }
-    .weather-temp {
-      font-size: 30px;
+    .today-sub {
+      font-size: 12px;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+    .today-temp {
+      font-size: 28px;
       font-weight: bold;
+      white-space: nowrap;
     }
-    .weather-meta {
-      font-size: 13px;
-      opacity: 0.95;
-      margin-top: 4px;
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
+    .weekly-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
     }
-    .weather-controls {
-      margin-top: 10px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .weather-controls select,
-    .weather-controls button {
-      padding: 7px 11px;
-      border-radius: 8px;
+    .weekly-toggle {
+      width: 100%;
+      background: #ffffff;
       border: none;
-      font-size: 13px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
       cursor: pointer;
     }
-    .weather-controls select {
-      background: #ffffff;
-      color: #1c2822;
-      font-weight: 600;
+    .weekly-panel {
+      display: none;
+      padding: 0 12px 12px;
+      border-top: 1px solid var(--border);
     }
-    .weather-controls button {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      font-weight: 600;
+    .weekly-panel.open {
+      display: block;
     }
-    .weekly-box {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.25);
+    .city-row {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0;
     }
-    .weekly-title {
+    .city-row select,
+    .city-row button {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
       font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 0.4px;
-      opacity: 0.95;
-      margin-bottom: 8px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
     }
-    .weekly-list {
+    .city-row button {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .week-days {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .day-row {
+    .week-day {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.12);
+      background: #f8faf9;
       padding: 8px 10px;
-      border-radius: 9px;
+      border-radius: 8px;
       font-size: 13px;
     }
-    .day-left {
-      display: flex;
-      flex-direction: column;
-      min-width: 95px;
-    }
-    .day-name {
-      font-weight: bold;
-    }
-    .day-date {
-      font-size: 11px;
-      opacity: 0.85;
-    }
-    .day-cond {
-      flex: 1;
-      text-align: center;
-      opacity: 0.95;
-    }
-    .day-temps {
-      font-weight: bold;
-      white-space: nowrap;
-    }
 
-    .section-title {
-      font-size: 19px;
-      font-weight: bold;
-      margin: 16px 0 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .live-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #e53935;
-      display: inline-block;
-    }
-    .chips {
+    /* 2. TEMA DÜWMELERI */
+    .chips-row {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
     }
-    .chip {
-      padding: 7px 14px;
-      border-radius: 20px;
-      border: 1px solid #d5dfd9;
-      background: #ffffff;
-      color: #24332c;
-      font-size: 14px;
+    .chips-row::-webkit-scrollbar {
+      display: none;
+    }
+    .chip-btn {
+      flex: 0 0 auto;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
     }
-    .chip.active {
-      background: #23684a;
+    .chip-btn.active {
+      background: var(--accent);
       color: #ffffff;
-      border-color: #23684a;
-      font-weight: bold;
+      border-color: var(--accent);
     }
-    .video-card {
-      background: #ffffff;
-      border-radius: 12px;
+
+    /* 3. ULY GÖNI EFIR / WIDEO MEÝDANY */
+    .stage-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
-    .video-embed {
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #c62828;
+      margin-bottom: 8px;
+    }
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #e53935;
+    }
+    .player-frame {
       width: 100%;
       aspect-ratio: 16 / 9;
       border: none;
       border-radius: 10px;
-      background: #000;
-      margin-bottom: 8px;
+      background: #101412;
     }
-    .video-title {
+    .stage-title {
       font-size: 16px;
-      font-weight: bold;
-      margin: 4px 0;
+      font-weight: 700;
+      margin: 10px 0 4px;
     }
-    .video-sub {
+    .stage-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       font-size: 13px;
-      color: #55665d;
+      color: var(--muted);
+      flex-wrap: wrap;
     }
-    .video-sub a {
-      color: #23684a;
-      font-weight: bold;
+    .yt-link {
+      color: var(--accent);
+      font-weight: 700;
       text-decoration: none;
     }
-    .footer-note {
+
+    /* KARTALAR (GÖZLEG, MASLAHATLAR, ÝARYŞLAR, PROFIL) */
+    .tab-view {
+      display: none;
+    }
+    .tab-view.active {
+      display: block;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .video-mini {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      cursor: pointer;
+    }
+    .video-mini-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .video-mini-sub {
       font-size: 12px;
-      color: #66756d;
-      margin-top: 18px;
-      line-height: 1.4;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .search-bar input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: #fff;
+    }
+    .search-bar button {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 4. AŞAKKY 5 BELGILI NAWIGASIÝA PANELI */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 58px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 50;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .nav-icon {
+      font-size: 18px;
+      line-height: 1;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Peýdaly maslahatlar we ýaryşlar</h1>
-    <p class="subtitle">Gündelik peýdaly maslahatlar, futbol we dürli ýaryşlar barada maglumatlary gözläň.</p>
-
-    <div class="info-banner">
-      🏆 Täze ýaryşlar, sport synlary we gündelik durmuş üçin gysga peýdaly maslahatlar bir ýerde.
-    </div>
-
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Meselem: futbol, ýaryş, wagt, saglyk..." />
-      <button type="button" id="searchBtn">Tap</button>
-    </div>
-
-    <div id="adviceResult" class="advice-result">
-      <h4 id="adviceTitle"></h4>
-      <p id="adviceText"></p>
-    </div>
-
-    <div class="weather-card">
-      <div class="weather-top">
+  <div class="app-wrap">
+    <!-- ÝOKARKY HOWA BLOKLARY -->
+    <div class="weather-stack">
+      <div class="today-bar">
         <div>
-          <div style="font-size: 12px; opacity: 0.9;">HOWA MAGLUMATY</div>
-          <div class="weather-city" id="weatherCity">Mary</div>
-          <div id="weatherDesc" style="font-size: 14px; margin-top: 2px;">Ýüklenýär...</div>
+          <div class="today-label">Şu günki howa maglumaty</div>
+          <div class="today-main" id="todayCityDesc">Mary • Ýüklenýär...</div>
+          <div class="today-sub" id="todayExtra">Ýel: -- km/sag • Çyglylyk: --%</div>
         </div>
-        <div class="weather-temp" id="weatherTemp">--°C</div>
+        <div class="today-temp" id="todayTemp">--°C</div>
       </div>
 
-      <div class="weather-meta">
-        <span id="weatherWind">Ýel: -- km/sag</span>
-        <span id="weatherHumidity">Çyglylyk: --%</span>
-      </div>
-
-      <div class="weather-controls">
-        <select id="citySelect">
-          <option value="37.5938,61.8303,Mary">Mary</option>
-          <option value="37.9601,58.3261,Aşgabat">Aşgabat</option>
-          <option value="39.0738,63.5786,Türkmenabat">Türkmenabat</option>
-          <option value="41.8369,59.9666,Daşoguz">Daşoguz</option>
-          <option value="39.5108,54.3671,Balkanabat">Balkanabat</option>
-        </select>
-        <button type="button" id="refreshWeatherBtn">Täzele</button>
-      </div>
-
-      <div class="weekly-box">
-        <div class="weekly-title">7 GÜNLÜK HOWA ÇAKLAMASY</div>
-        <div class="weekly-list" id="weeklyForecast">Hepdälik maglumat ýüklenýär...</div>
+      <div class="weekly-bar">
+        <button type="button" class="weekly-toggle" id="weeklyToggleBtn">
+          <span>Hepdäniň howa maglumaty (7 gün)</span>
+          <span id="weeklyArrow">▼</span>
+        </button>
+        <div class="weekly-panel open" id="weeklyPanel">
+          <div class="city-row">
+            <select id="citySelect">
+              <option value="37.5938,61.8303,Mary">Mary</option>
+              <option value="37.9601,58.3261,Aşgabat">Aşgabat</option>
+              <option value="39.0738,63.5786,Türkmenabat">Türkmenabat</option>
+              <option value="41.8369,59.9666,Daşoguz">Daşoguz</option>
+              <option value="39.5108,54.3671,Balkanabat">Balkanabat</option>
+            </select>
+            <button type="button" id="refreshWeatherBtn">Täzele</button>
+          </div>
+          <div class="week-days" id="weekDaysList">Hepdälik maglumat ýüklenýär...</div>
+        </div>
       </div>
     </div>
 
-    <div id="liveSection" style="display: none;">
-      <div class="section-title"><span class="live-dot"></span> Göni efir</div>
-      <div id="liveList"></div>
-    </div>
+    <!-- TEMA DÜWMELERI -->
+    <div class="chips-row" id="chipsRow"></div>
 
-    <div class="section-title">Wideolar</div>
-    <div class="chips" id="themeChips"></div>
-    <div id="videosList">Wideolar ýüklenýär...</div>
+    <!-- 1-NJI BÖLÜM: BAŞ SAHYPA (GÖNI WIDEO / YOUTUBE) -->
+    <section class="tab-view active" id="view-home">
+      <div class="stage-card">
+        <div class="stage-badge">
+          <span class="live-dot"></span>
+          <span id="stageLabel">GÖNI WIDEO / YOUTUBE</span>
+        </div>
+        <iframe
+          id="mainPlayer"
+          class="player-frame"
+          src=""
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+        <div class="stage-title" id="stageTitle">Wideo ýüklenýär...</div>
+        <div class="stage-meta">
+          <span id="stageTheme">Tema</span>
+          <a id="stageExternalLink" class="yt-link" href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube-da aç →</a>
+        </div>
+      </div>
 
-    <p class="footer-note">
-      Wideolar YouTube-dan, olaryň awtorlaryna degişli. Bu programma olary saklamaýar, diňe salgysyny görkezýär.
-    </p>
+      <div id="playlistContainer"></div>
+    </section>
+
+    <!-- 2-NJI BÖLÜM: GÖZLEG, MASLAHATLAR WE ÝARYŞLAR -->
+    <section class="tab-view" id="view-search">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Ýaryş, futbol, maslahat ýa-da wideo gözläň..." />
+        <button type="button" id="searchBtn">Gözle</button>
+      </div>
+      <div id="searchResults"></div>
+    </section>
+
+    <!-- 3-NJI BÖLÜM: GOŞMAK / BELLIK -->
+    <section class="tab-view" id="view-add">
+      <div class="card">
+        <h3 style="margin: 0 0 8px;">Täze wideo ýa-da ýaryş ýazgysy</h3>
+        <p style="margin: 0 0 10px; font-size: 13px; color: var(--muted);">
+          GitHub-daky <code>videos.json</code> faýlyna goşmak üçin taýyn JSON setirini dörediň:
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <input id="newTitle" type="text" placeholder="Ady (meselem: Futbol ýaryşy)" style="padding: 9px; border-radius: 8px; border: 1px solid var(--border);" />
+          <input id="newTheme" type="text" placeholder="Temasy (meselem: Futbol)" style="padding: 9px; border-radius: 8px; border: 1px solid var(--border);" />
+          <input id="newUrl" type="text" placeholder="YouTube salgysy (https://youtu.be/...)" style="padding: 9px; border-radius: 8px; border: 1px solid var(--border);" />
+          <label style="font-size: 13px; display: flex; align-items: center; gap: 6px;">
+            <input type="checkbox" id="newLive" checked /> Göni efir ("live": true)
+          </label>
+          <button type="button" id="genJsonBtn" style="padding: 10px; border-radius: 8px; border: none; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer;">
+            JSON kody taýýarla
+          </button>
+        </div>
+        <pre id="jsonOutput" style="background: #f4f6f5; padding: 10px; border-radius: 8px; font-size: 12px; overflow-x: auto; margin-top: 10px;"></pre>
+      </div>
+    </section>
+
+    <!-- 4-NJI BÖLÜM: MASLAHATLAR / HABARLAR -->
+    <section class="tab-view" id="view-chat">
+      <div id="tipsList"></div>
+    </section>
+
+    <!-- 5-NJI BÖLÜM: PROFIL / SAZLAMALAR -->
+    <section class="tab-view" id="view-profile">
+      <div class="card">
+        <h3 style="margin: 0 0 6px;">Programma maglumaty</h3>
+        <p style="margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5;">
+          Howa maglumaty Open-Meteo arkaly alynýar. Wideolar we göni ýaýlymlar <code>videos.json</code> faýlyndaky YouTube salgylary esasynda görkezilýär.
+        </p>
+      </div>
+    </section>
   </div>
 
+  <!-- AŞAKKY 5 BELGILI PANEL -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-tab="view-home">
+      <span class="nav-icon">⌂</span>
+      <span>Esasy</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="view-search">
+      <span class="nav-icon">⌕</span>
+      <span>Gözleg</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="view-add">
+      <span class="nav-icon">+</span>
+      <span>Goşmak</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="view-chat">
+      <span class="nav-icon">✉</span>
+      <span>Maslahat</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="view-profile">
+      <span class="nav-icon">◔</span>
+      <span>Profil</span>
+    </button>
+  </nav>
+
   <script>
-    const ADVICE_LIST = [
-      {
-        keys: ["futbol", "oýun", "top", "meýdança", "türgenleşik"],
-        title: "Futbol we türgenleşige taýýarlyk",
-        text: "Oýundan öň 10–15 minut ýeňil maşk ediň, suw balansyny saklaň we aýakgapdyr egin-eşigiňizi howa görä saýlaň."
-      },
-      {
-        keys: ["ýaryş", "bäsleşik", "kubok", "netije", "çempionat", "turnir"],
-        title: "Ýaryş düzgünleri we gatnaşyk",
-        text: "Ýaryşlara gatnaşmak üçin başlanýan wagtyndan azyndan 15 minut öň taýýar boluň. Täze ýaryş bildirişleri Wideolar bölüminde paýlaşylýar."
-      },
-      {
-        keys: ["wagt", "meýilnama", "iş", "tertipli", "gün"],
-        title: "Wagty dogry dolandyrmak",
-        text: "Günüň iň möhüm 3 işini ýazyp alyň we her birine 25 minut üns berip işläň, soň 5 minut dynç alyň."
-      },
-      {
-        keys: ["saglyk", "suw", "hereket", "sport", "güýç"],
-        title: "Gündelik saglyk maslahaty",
-        text: "Günde ýeterlik arassa suw içiň, azyndan 20–30 minut pyýada ýöräň we ekranyň öňünde uzak oturanyňyzda gözüňizi dynç aldyryň."
-      },
-      {
-        keys: ["okuw", "dil", "bilim", "kitap", "öwrenmek"],
-        title: "Täze bilim we dil öwrenmek",
-        text: "Her gün bary-ýogy 15 minut täze sözleri gaýtalamak we gysga tekstleri okamak uly netije berýär."
-      },
-      {
-        keys: ["howa", "yssy", "sowuk", "ýagyş", "ýel"],
-        title: "Howa görä taýýarlyk",
-        text: "Daşary çykmazdan öň ýokardaky howa görkezijisine we 7 günlük çaklama seredip, şemala we temperatura laýyk geýiniň."
-      }
+    const TIPS = [
+      { title: "Futbol we ýaryşlar", text: "Ýaryşdan öň 10–15 minut ýeňil maşk ediň, suw içiň we duşuşygyň wagtyny öňünden anyklaň." },
+      { title: "Gündelik maslahat", text: "Günüň esasy 3 işini belläň we her birine bölünip berlen wagtyň çäginde üns beriň." },
+      { title: "Howa we geýim", text: "Ýokardaky şu günki we hepdälik howa maglumatyna görä şemala we temperatura laýyk taýýarlanyň." }
     ];
 
-    function scoreAdvice(item, query) {
-      const words = query.split(/\s+/).filter(Boolean);
-      let score = 0;
-      for (const w of words) {
-        if (item.title.toLowerCase().includes(w)) score += 3;
-        if (item.text.toLowerCase().includes(w)) score += 1;
-        if (item.keys.some(k => k.includes(w) || w.includes(k))) score += 4;
-      }
-      return score;
+    function weatherText(code) {
+      if (code === 0) return "Açyk asman";
+      if ([1, 2].includes(code)) return "Az bulutly";
+      if (code === 3) return "Bulutly";
+      if ([45, 48].includes(code)) return "Dumanly";
+      if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return "Ýagyşly";
+      if ([71, 73, 75, 77, 85, 86].includes(code)) return "Garly";
+      if ([95, 96, 99].includes(code)) return "Ýyldyrymly";
+      return "Üýtgeýän";
     }
 
-    function searchAdvice() {
-      const input = document.getElementById("searchInput");
-      const box = document.getElementById("adviceResult");
-      const titleEl = document.getElementById("adviceTitle");
-      const textEl = document.getElementById("adviceText");
-      const q = input.value.trim().toLowerCase();
-
-      if (!q) {
-        box.style.display = "none";
-        return;
-      }
-
-      let best = null;
-      let bestScore = 0;
-      for (const item of ADVICE_LIST) {
-        const s = scoreAdvice(item, q);
-        if (s > bestScore) {
-          bestScore = s;
-          best = item;
-        }
-      }
-
-      box.style.display = "block";
-      if (best && bestScore > 0) {
-        titleEl.textContent = best.title;
-        textEl.textContent = best.text;
-      } else {
-        titleEl.textContent = "Maslahat";
-        textEl.textContent = `"${input.value.trim()}" boýunça ýörite ýazgy tapylmady. Aşakdaky temalar boýunça wideolara göz aýlap bilersiňiz.`;
-      }
-    }
-
-    function weatherCodeToText(code) {
-      if (code === 0) return "☀️ Açyk asman";
-      if ([1, 2].includes(code)) return "⛅ Az bulutly";
-      if (code === 3) return "☁️ Bulutly";
-      if ([45, 48].includes(code)) return "🌫️ Dumanly";
-      if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return "🌧️ Ýagyşly";
-      if ([71, 73, 75, 77, 85, 86].includes(code)) return "❄️ Garly";
-      if ([95, 96, 99].includes(code)) return "⛈️ Ýyldyrymly";
-      return "🌤️ Üýtgeýän";
-    }
-
-    function getTurkmenDayName(dateStr, index) {
-      if (index === 0) return "Şu gün";
-      if (index === 1) return "Ertir";
-      const days = ["Ýekşenbe", "Duşenbe", "Sişenbe", "Çarşenbe", "Penşenbe", "Anna", "Şenbe"];
+    function dayNameTk(dateStr, idx) {
+      if (idx === 0) return "Şu gün";
+      if (idx === 1) return "Ertir";
       const d = new Date(dateStr + "T12:00:00");
-      return days[d.getDay()];
+      return ["Ýekşenbe", "Duşenbe", "Sişenbe", "Çarşenbe", "Penşenbe", "Anna", "Şenbe"][d.getDay()];
     }
 
-    function formatShortDate(dateStr) {
-      const parts = dateStr.split("-");
-      if (parts.length !== 3) return dateStr;
-      return `${parts[2]}.${parts[1]}`;
+    function shortDate(dateStr) {
+      const p = dateStr.split("-");
+      return p.length === 3 ? `${p[2]}.${p[1]}` : dateStr;
     }
 
-    function renderWeatherData(data, cityName) {
+    function renderWeather(data, cityName) {
       const cur = data.current;
-      const weeklyEl = document.getElementById("weeklyForecast");
+      document.getElementById("todayCityDesc").textContent = `${cityName} • ${weatherText(cur.weather_code)}`;
+      document.getElementById("todayExtra").textContent = `Ýel: ${Math.round(cur.wind_speed_10m)} km/sag • Çyglylyk: ${cur.relative_humidity_2m}%`;
+      document.getElementById("todayTemp").textContent = `${Math.round(cur.temperature_2m)}°C`;
 
-      document.getElementById("weatherCity").textContent = cityName;
-      document.getElementById("weatherTemp").textContent = `${Math.round(cur.temperature_2m)}°C`;
-      document.getElementById("weatherDesc").textContent = weatherCodeToText(cur.weather_code);
-      document.getElementById("weatherWind").textContent = `Ýel: ${Math.round(cur.wind_speed_10m)} km/sag`;
-      document.getElementById("weatherHumidity").textContent = `Çyglylyk: ${cur.relative_humidity_2m}%`;
-
-      const daily = data.daily;
-      if (daily && Array.isArray(daily.time)) {
-        weeklyEl.innerHTML = "";
-        daily.time.forEach((dateStr, idx) => {
+      const list = document.getElementById("weekDaysList");
+      list.innerHTML = "";
+      if (data.daily && Array.isArray(data.daily.time)) {
+        data.daily.time.forEach((dt, i) => {
           const row = document.createElement("div");
-          row.className = "day-row";
-
-          const left = document.createElement("div");
-          left.className = "day-left";
-
-          const nameSpan = document.createElement("span");
-          nameSpan.className = "day-name";
-          nameSpan.textContent = getTurkmenDayName(dateStr, idx);
-
-          const dateSpan = document.createElement("span");
-          dateSpan.className = "day-date";
-          dateSpan.textContent = formatShortDate(dateStr);
-
-          left.append(nameSpan, dateSpan);
-
-          const condDiv = document.createElement("div");
-          condDiv.className = "day-cond";
-          condDiv.textContent = weatherCodeToText(daily.weather_code[idx]);
-
-          const tempsDiv = document.createElement("div");
-          tempsDiv.className = "day-temps";
-          tempsDiv.textContent = `${Math.round(daily.temperature_2m_max[idx])}° / ${Math.round(daily.temperature_2m_min[idx])}°C`;
-
-          row.append(left, condDiv, tempsDiv);
-          weeklyEl.appendChild(row);
+          row.className = "week-day";
+          row.innerHTML = `
+            <div><strong>${dayNameTk(dt, i)}</strong> <span style="color:#66756d;font-size:12px;">(${shortDate(dt)})</span></div>
+            <div>${weatherText(data.daily.weather_code[i])}</div>
+            <div><strong>${Math.round(data.daily.temperature_2m_max[i])}° / ${Math.round(data.daily.temperature_2m_min[i])}°C</strong></div>
+          `;
+          list.appendChild(row);
         });
       }
     }
 
     async function loadWeather() {
-      const [lat, lon, name] = document.getElementById("citySelect").value.split(",");
-      const cacheKey = `weather_cache_${name}`;
-      const weeklyEl = document.getElementById("weeklyForecast");
-
-      document.getElementById("weatherCity").textContent = name;
-      document.getElementById("weatherDesc").textContent = "Täzelenýär...";
-
+      const [lat, lon, city] = document.getElementById("citySelect").value.split(",");
+      const key = "weather_v2_" + city;
+      document.getElementById("todayCityDesc").textContent = `${city} • Täzelenýär...`;
       try {
         const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=7`;
         const res = await fetch(url);
-        if (!res.ok) throw new Error("Network error");
+        if (!res.ok) throw new Error("Weather fetch failed");
         const data = await res.json();
-        if (!data.current || !data.daily) throw new Error("Bad payload");
-
-        localStorage.setItem(cacheKey, JSON.stringify(data));
-        renderWeatherData(data, name);
+        localStorage.setItem(key, JSON.stringify(data));
+        renderWeather(data, city);
       } catch (e) {
-        const saved = localStorage.getItem(cacheKey);
-        if (saved) {
-          try {
-            renderWeatherData(JSON.parse(saved), name);
-            document.getElementById("weatherDesc").textContent += " (ýatdaky maglumat)";
-            return;
-          } catch (_) {}
+        const cached = localStorage.getItem(key);
+        if (cached) {
+          renderWeather(JSON.parse(cached), city);
+        } else {
+          document.getElementById("todayCityDesc").textContent = `${city} • Interneti barlaň`;
+          document.getElementById("weekDaysList").textContent = "Hepdälik howa maglumaty alynmady.";
         }
-        document.getElementById("weatherDesc").textContent = "Howa maglumatyny alyp bolmady";
-        weeklyEl.textContent = "7 günlük çaklamany alyp bolmady (interneti barlaň).";
       }
     }
 
-    let allVideos = [];
-    let selectedTheme = "Ählisi";
+    let videos = [];
+    let currentTheme = "Ählisi";
 
-    function extractYouTubeId(url) {
+    function ytId(url) {
       if (!url) return null;
-      const regExp = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/))([a-zA-Z0-9_-]{11})/;
-      const match = String(url).match(regExp);
-      return match ? match[1] : null;
+      const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
     }
 
-    function createVideoCard(v, isLive = false) {
-      const card = document.createElement("div");
-      card.className = "video-card";
-
-      const id = extractYouTubeId(v.url);
-      if (id) {
-        const iframe = document.createElement("iframe");
-        iframe.className = "video-embed";
-        iframe.src = `https://www.youtube-nocookie.com/embed/${id}`;
-        iframe.allowFullscreen = true;
-        iframe.loading = "lazy";
-        card.appendChild(iframe);
-      }
-
-      const title = document.createElement("div");
-      title.className = "video-title";
-      title.textContent = (isLive ? "🔴 " : "") + (v.title || "Wideo");
-
-      const sub = document.createElement("div");
-      sub.className = "video-sub";
-      sub.append(`${v.theme || "Umumy"} • `);
-
+    function playVideoInStage(v) {
+      const id = ytId(v.url);
+      const player = document.getElementById("mainPlayer");
+      document.getElementById("stageLabel").textContent = v.live ? "GÖNI EFIR / YOUTUBE" : "WIDEO / YOUTUBE";
+      document.getElementById("stageTitle").textContent = v.title || "Wideo";
+      document.getElementById("stageTheme").textContent = "Tema: " + (v.theme || "Umumy");
+      const ext = document.getElementById("stageExternalLink");
       if (v.url && /^https?:\/\//i.test(v.url)) {
-        const link = document.createElement("a");
-        link.href = v.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "YouTube-da aç";
-        sub.appendChild(link);
+        ext.href = v.url;
+        ext.style.display = "inline";
+      } else {
+        ext.style.display = "none";
       }
-
-      card.append(title, sub);
-      return card;
+      player.src = id ? `https://www.youtube-nocookie.com/embed/${id}?rel=0` : "";
     }
 
-    function renderThemes() {
-      const themes = ["Ählisi", ...new Set(allVideos.map(v => v.theme).filter(Boolean))];
-      const chipsEl = document.getElementById("themeChips");
-      chipsEl.innerHTML = "";
-
-      themes.forEach(t => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "chip" + (t === selectedTheme ? " active" : "");
-        btn.textContent = t;
-        btn.addEventListener("click", () => {
-          selectedTheme = t;
-          renderThemes();
-          renderVideos();
+    function renderChips() {
+      const row = document.getElementById("chipsRow");
+      const themes = ["Ählisi", "Futbol", "Ýaryşlar", "Maslahatlar", ...new Set(videos.map(v => v.theme).filter(Boolean))];
+      const unique = [...new Set(themes)];
+      row.innerHTML = "";
+      unique.forEach(t => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip-btn" + (t === currentTheme ? " active" : "");
+        b.textContent = t;
+        b.addEventListener("click", () => {
+          currentTheme = t;
+          renderChips();
+          renderPlaylist();
         });
-        chipsEl.appendChild(btn);
+        row.appendChild(b);
       });
     }
 
-    function renderVideos() {
-      const listEl = document.getElementById("videosList");
-      const filtered = selectedTheme === "Ählisi"
-        ? allVideos
-        : allVideos.filter(v => v.theme === selectedTheme);
+    function renderPlaylist() {
+      const box = document.getElementById("playlistContainer");
+      const filtered = currentTheme === "Ählisi"
+        ? videos
+        : videos.filter(v => (v.theme || "").toLowerCase() === currentTheme.toLowerCase());
 
-      listEl.innerHTML = "";
-      if (filtered.length === 0) {
-        const p = document.createElement("p");
-        p.textContent = "Bu bölümde entek wideo ýok.";
-        listEl.appendChild(p);
-        return;
+      if (filtered.length > 0) {
+        playVideoInStage(filtered[0]);
+      } else {
+        document.getElementById("stageTitle").textContent = `"${currentTheme}" boýunça wideo ýok`;
+        document.getElementById("mainPlayer").src = "";
       }
 
-      filtered.forEach(v => listEl.appendChild(createVideoCard(v, false)));
+      box.innerHTML = "";
+      filtered.forEach(v => {
+        const card = document.createElement("div");
+        card.className = "card video-mini";
+        card.innerHTML = `
+          <div>
+            <div class="video-mini-title">${v.live ? "🔴 " : "▶ "}${v.title || "Wideo"}</div>
+            <div class="video-mini-sub">${v.theme || "Umumy"}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          playVideoInStage(v);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        box.appendChild(card);
+      });
     }
 
     async function loadVideos() {
-      const listEl = document.getElementById("videosList");
       try {
         const res = await fetch("videos.json?_=" + Date.now());
-        if (!res.ok) throw new Error("Fetch error");
         const data = await res.json();
-        if (!Array.isArray(data)) throw new Error("Format ýalňyş");
-
-        const liveVideos = data.filter(v => v.live === true);
-        allVideos = data.filter(v => !v.live);
-
-        const liveSection = document.getElementById("liveSection");
-        const liveList = document.getElementById("liveList");
-        liveList.innerHTML = "";
-
-        if (liveVideos.length > 0) {
-          liveSection.style.display = "block";
-          liveVideos.forEach(v => liveList.appendChild(createVideoCard(v, true)));
-        } else {
-          liveSection.style.display = "none";
-        }
-
-        renderThemes();
-        renderVideos();
+        if (!Array.isArray(data)) throw new Error("Invalid JSON");
+        videos = data;
       } catch (e) {
-        listEl.textContent = "videos.json faýlyny okap bolmady.";
+        videos = [];
+      }
+      renderChips();
+      renderPlaylist();
+    }
+
+    function runSearch() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const out = document.getElementById("searchResults");
+      out.innerHTML = "";
+
+      const matchedVideos = videos.filter(v =>
+        !q || (v.title || "").toLowerCase().includes(q) || (v.theme || "").toLowerCase().includes(q)
+      );
+      const matchedTips = TIPS.filter(t =>
+        !q || t.title.toLowerCase().includes(q) || t.text.toLowerCase().includes(q)
+      );
+
+      matchedTips.forEach(t => {
+        const d = document.createElement("div");
+        d.className = "card";
+        d.innerHTML = `<strong>${t.title}</strong><p style="margin:4px 0 0;font-size:13px;color:#4f6157;">${t.text}</p>`;
+        out.appendChild(d);
+      });
+
+      matchedVideos.forEach(v => {
+        const d = document.createElement("div");
+        d.className = "card video-mini";
+        d.innerHTML = `<div><div class="video-mini-title">${v.title}</div><div class="video-mini-sub">${v.theme || "Umumy"}</div></div>`;
+        d.addEventListener("click", () => {
+          document.querySelector('[data-tab="view-home"]').click();
+          playVideoInStage(v);
+        });
+        out.appendChild(d);
+      });
+
+      if (!matchedVideos.length && !matchedTips.length) {
+        out.innerHTML = `<div class="card">Gözlege laýyk netije tapylmady.</div>`;
       }
     }
 
-    document.getElementById("searchBtn").addEventListener("click", searchAdvice);
-    document.getElementById("searchInput").addEventListener("keydown", e => {
-      if (e.key === "Enter") searchAdvice();
+    function renderTipsTab() {
+      const box = document.getElementById("tipsList");
+      box.innerHTML = "";
+      TIPS.forEach(t => {
+        const d = document.createElement("div");
+        d.className = "card";
+        d.innerHTML = `<strong>${t.title}</strong><p style="margin:6px 0 0;font-size:13px;color:#4f6157;">${t.text}</p>`;
+        box.appendChild(d);
+      });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+        document.getElementById(target).classList.add("active");
+        if (target === "view-search") runSearch();
+      });
     });
+
+    document.getElementById("weeklyToggleBtn").addEventListener("click", () => {
+      const panel = document.getElementById("weeklyPanel");
+      const open = panel.classList.toggle("open");
+      document.getElementById("weeklyArrow").textContent = open ? "▼" : "▲";
+    });
+
     document.getElementById("citySelect").addEventListener("change", loadWeather);
     document.getElementById("refreshWeatherBtn").addEventListener("click", loadWeather);
+    document.getElementById("searchBtn").addEventListener("click", runSearch);
+    document.getElementById("searchInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") runSearch();
+    });
 
+    document.getElementById("genJsonBtn").addEventListener("click", () => {
+      const obj = {
+        title: document.getElementById("newTitle").value.trim() || "Täze wideo",
+        theme: document.getElementById("newTheme").value.trim() || "Futbol",
+        url: document.getElementById("newUrl").value.trim() || "https://youtu.be/OTrkJMbvRD4",
+        live: document.getElementById("newLive").checked
+      };
+      document.getElementById("jsonOutput").textContent = JSON.stringify(obj, null, 2) + ",";
+    });
+
+    renderTipsTab();
     loadWeather();
     loadVideos();
   </script>
