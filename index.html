@@ -5,338 +5,137 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Peýdaly maslahatlar, ýaryşlar we howa</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
     :root {
-      --bg: #f4f6f5;
-      --card: #ffffff;
-      --text: #18221d;
-      --muted: #5c6d64;
-      --accent: #1e6f50;
-      --accent-soft: #e6f3ec;
+      --bg: #f4f6f5; --card: #ffffff; --text: #18221d;
+      --muted: #5c6d64; --accent: #1e6f50; --accent-soft: #e6f3ec;
       --border: #dfe7e2;
     }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 72px;
+      background: var(--bg); color: var(--text); padding-bottom: 72px;
     }
-    .app-wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 10px 12px 18px;
-    }
-
-    /* 1. YKÇAM HOWA BLOKY */
+    .app-wrap { max-width: 720px; margin: 0 auto; padding: 10px 12px 18px; }
     .weather-box {
       background: linear-gradient(135deg, #1b6548, #277d5c);
-      color: #ffffff;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      box-shadow: 0 3px 10px rgba(27, 101, 72, 0.16);
+      color: #ffffff; border-radius: 12px; padding: 10px 12px;
+      margin-bottom: 10px; box-shadow: 0 3px 10px rgba(27, 101, 72, 0.16);
     }
     .weather-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 8px;
     }
-    .weather-city-line {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .weather-city-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .weather-city-line select {
-      background: rgba(255, 255, 255, 0.95);
-      color: #16241d;
-      border: none;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      background: rgba(255, 255, 255, 0.95); color: #16241d;
+      border: none; border-radius: 6px; padding: 4px 8px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .weather-refresh {
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      background: rgba(255, 255, 255, 0.2); color: #ffffff;
+      border: none; border-radius: 6px; padding: 4px 8px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .weather-now {
-      font-size: 22px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .weather-sub {
-      font-size: 12px;
-      opacity: 0.92;
-      margin-top: 2px;
-    }
-
-    /* KESELIGINE HEPDÄLIK HOWA KARTÇKALARY */
+    .weather-now { font-size: 22px; font-weight: 800; white-space: nowrap; }
+    .weather-sub { font-size: 12px; opacity: 0.92; margin-top: 2px; }
     .week-strip {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
+      display: flex; gap: 6px; overflow-x: auto;
+      padding-bottom: 2px; scrollbar-width: none;
     }
-    .week-strip::-webkit-scrollbar {
-      display: none;
-    }
+    .week-strip::-webkit-scrollbar { display: none; }
     .day-pill {
-      flex: 0 0 64px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 9px;
-      padding: 6px 4px;
-      text-align: center;
-      font-size: 11px;
-      line-height: 1.25;
+      flex: 0 0 64px; background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 9px;
+      padding: 6px 4px; text-align: center; font-size: 11px; line-height: 1.25;
     }
     .day-pill.today {
-      background: rgba(255, 255, 255, 0.28);
-      border-color: #ffffff;
-      font-weight: 700;
+      background: rgba(255, 255, 255, 0.28); border-color: #ffffff; font-weight: 700;
     }
-    .day-pill-name {
-      font-weight: 700;
-      font-size: 11px;
-    }
-    .day-pill-icon {
-      font-size: 14px;
-      margin: 2px 0;
-    }
-    .day-pill-temp {
-      font-size: 11px;
-      white-space: nowrap;
-    }
-
-    /* 2. TEMA DÜWMELERI */
+    .day-pill-name { font-weight: 700; font-size: 11px; }
+    .day-pill-icon { font-size: 14px; margin: 2px 0; }
+    .day-pill-temp { font-size: 11px; white-space: nowrap; }
     .chips-row {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding: 2px 2px 10px;
-      scrollbar-width: none;
+      display: flex; gap: 7px; overflow-x: auto;
+      padding: 2px 2px 10px; scrollbar-width: none;
     }
-    .chips-row::-webkit-scrollbar {
-      display: none;
-    }
+    .chips-row::-webkit-scrollbar { display: none; }
     .chip-btn {
-      flex: 0 0 auto;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      flex: 0 0 auto; padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-size: 13px; font-weight: 600; cursor: pointer;
     }
-    .chip-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-
-    /* 3. ULY GÖNI EFIR / WIDEO MEÝDANY */
+    .chip-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
     .stage-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
     .stage-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #c62828;
-      margin-bottom: 8px;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 700; color: #c62828; margin-bottom: 8px;
     }
-    .live-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #e53935;
-    }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #e53935; }
     .player-frame {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: none;
-      border-radius: 10px;
-      background: #101412;
+      width: 100%; aspect-ratio: 16 / 9; border: none;
+      border-radius: 10px; background: #101412;
     }
-    .stage-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 10px 0 4px;
-    }
+    .stage-title { font-size: 16px; font-weight: 700; margin: 10px 0 4px; }
     .stage-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--muted);
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; font-size: 13px; color: var(--muted); flex-wrap: wrap;
     }
-    .yt-link {
-      color: var(--accent);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    /* BÖLÜMLER WE KARTALAR */
-    .tab-view {
-      display: none;
-    }
-    .tab-view.active {
-      display: block;
-    }
+    .yt-link { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-bottom: 10px;
     }
-    .video-mini {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-    .video-mini-title {
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .video-mini-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .video-mini { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
+    .video-mini-title { font-size: 14px; font-weight: 700; }
+    .video-mini-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .del-btn {
-      background: #fdecec;
-      color: #b71c1c;
-      border: none;
-      border-radius: 7px;
-      padding: 5px 9px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      background: #fdecec; color: #b71c1c; border: none;
+      border-radius: 7px; padding: 5px 9px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .search-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .search-bar { display: flex; gap: 8px; margin-bottom: 12px; }
     .search-bar input {
-      flex: 1;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-size: 14px;
-      background: #fff;
+      flex: 1; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); font-size: 14px; background: #fff;
     }
     .search-bar button {
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: none;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 10px 14px; border-radius: 10px; border: none;
+      background: var(--accent); color: #fff; font-weight: 700; cursor: pointer;
     }
     .field {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 14px;
-      margin-bottom: 8px;
-      background: #fff;
+      width: 100%; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid var(--border); font-size: 14px; margin-bottom: 8px; background: #fff;
     }
     .btn-primary {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: none;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: none;
+      background: var(--accent); color: #ffffff; font-size: 14px; font-weight: 700; cursor: pointer;
     }
     .btn-secondary {
-      padding: 8px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .status-msg {
-      font-size: 13px;
-      margin-top: 8px;
-      font-weight: 600;
-    }
-
-    /* 4. AŞAKKY 5 BELGILI NAWIGASIÝA PANELI */
+    .status-msg { font-size: 13px; margin-top: 8px; font-weight: 600; }
     .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 58px;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      z-index: 50;
+      position: fixed; left: 0; right: 0; bottom: 0; height: 58px;
+      background: #ffffff; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 50;
     }
     .nav-btn {
-      background: transparent;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      color: var(--muted);
-      font-size: 11px;
-      cursor: pointer;
+      background: transparent; border: none; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2px;
+      color: var(--muted); font-size: 11px; cursor: pointer;
     }
-    .nav-btn.active {
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .nav-icon {
-      font-size: 18px;
-      line-height: 1;
-    }
+    .nav-btn.active { color: var(--accent); font-weight: 700; }
+    .nav-icon { font-size: 18px; line-height: 1; }
   </style>
 </head>
 <body>
   <div class="app-wrap">
-    <!-- YKÇAM HOWA BLOKY + KESELIGINE HEPDÄLIK ÇAKLAMA -->
     <div class="weather-box">
       <div class="weather-top">
         <div>
@@ -355,39 +154,24 @@
         </div>
         <div class="weather-now" id="weatherTempLabel">--°C</div>
       </div>
-
       <div class="week-strip" id="weekStrip"></div>
     </div>
 
-    <!-- TEMA DÜWMELERI -->
     <div class="chips-row" id="chipsRow"></div>
 
-    <!-- 1-NJI BÖLÜM: ESASY (GÖNI EFIR / WIDEO) -->
     <section class="tab-view active" id="view-home">
       <div class="stage-card">
-        <div class="stage-badge">
-          <span class="live-dot"></span>
-          <span id="stageLabel">GÖNI EFIR / WIDEO</span>
-        </div>
-        <iframe
-          id="mainPlayer"
-          class="player-frame"
-          src=""
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-          loading="lazy"
-        ></iframe>
+        <div class="stage-badge"><span class="live-dot"></span><span id="stageLabel">GÖNI EFIR / WIDEO</span></div>
+        <iframe id="mainPlayer" class="player-frame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
         <div class="stage-title" id="stageTitle">Wideo ýüklenýär...</div>
         <div class="stage-meta">
           <span id="stageTheme">Tema</span>
           <a id="stageExternalLink" class="yt-link" href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube-da aç →</a>
         </div>
       </div>
-
       <div id="playlistContainer"></div>
     </section>
 
-    <!-- 2-NJI BÖLÜM: GÖZLEG -->
     <section class="tab-view" id="view-search">
       <div class="search-bar">
         <input type="text" id="searchInput" placeholder="Ýaryş, futbol, maslahat ýa-da wideo gözläň..." />
@@ -395,9 +179,7 @@
       </div>
       <div id="searchResults"></div>
     </section>
-
-    <!-- 3-NJI BÖLÜM: GOŞMAK (DIŇE ADMIN ÜÇIN GIZLIN GÖRÜNÝÄR) -->
-    <section class="tab-view" id="view-add">
+        <section class="tab-view" id="view-add">
       <div class="card" id="adminLockedBox">
         <h3 style="margin: 0 0 6px;">Admin rugsady gerek</h3>
         <p style="margin: 0 0 10px; font-size: 13px; color: var(--muted);">
@@ -413,48 +195,33 @@
           <h3 style="margin: 0;">Täze wideo goşmak (Admin)</h3>
           <button type="button" class="btn-secondary" id="lockAdminBtn">Çyk</button>
         </div>
-
         <input id="newTitle" type="text" class="field" placeholder="Wideonyň ady (meselem: Futbol ýaryşy)" />
         <input id="newTheme" type="text" class="field" placeholder="Temasy (meselem: Futbol, Ýaryşlar, Maslahatlar)" />
         <input id="newUrl" type="text" class="field" placeholder="YouTube ssylkasy (https://youtu.be/... ýa-da /live/...)" />
-
         <label style="font-size: 13px; display: flex; align-items: center; gap: 6px; margin-bottom: 10px;">
           <input type="checkbox" id="newLive" /> Göni efir hökmünde belle ("live": true)
         </label>
-
         <button type="button" class="btn-primary" id="addVideoDirectBtn">Göni sahypa goş</button>
         <div id="addStatusMsg" class="status-msg" style="color: var(--accent);"></div>
-
         <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);">
-          <div style="font-size: 12px; color: var(--muted); margin-bottom: 6px;">
-            GitHub-daky <code>videos.json</code> faýlyna hem hemişelik goşmak üçin JSON:
-          </div>
+          <div style="font-size: 12px; color: var(--muted); margin-bottom: 6px;">Taýyn JSON ýazgysy:</div>
           <pre id="jsonPreview" style="background: #f4f6f5; padding: 8px; border-radius: 8px; font-size: 11px; overflow-x: auto; margin: 0;"></pre>
         </div>
       </div>
     </section>
 
-    <!-- 4-NJI BÖLÜM: MASLAHATLAR -->
-    <section class="tab-view" id="view-chat">
-      <div id="tipsList"></div>
-    </section>
+    <section class="tab-view" id="view-chat"><div id="tipsList"></div></section>
 
-    <!-- 5-NJI BÖLÜM: PROFIL WE GIZLIN ADMIN PANEL -->
     <section class="tab-view" id="view-profile">
       <div class="card">
         <h3 style="margin: 0 0 6px;">Peýdaly maslahatlar we ýaryşlar</h3>
         <p style="margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5;">
           Gündelik peýdaly maslahatlar, ýaryş wideolary we howa maglumaty bir ýerde.
         </p>
-        <button
-          type="button"
-          id="secretAdminTrigger"
-          style="margin-top: 10px; background: transparent; border: none; color: #8fa096; font-size: 11px; padding: 2px 0; cursor: pointer;"
-        >
+        <button type="button" id="secretAdminTrigger" style="margin-top: 10px; background: transparent; border: none; color: #8fa096; font-size: 11px; padding: 2px 0; cursor: pointer;">
           Ulgam maglumaty v1.2
         </button>
       </div>
-
       <div class="card" id="secretAdminPanel" style="display: none;">
         <h4 style="margin: 0 0 8px; color: var(--accent);">Gizlin Admin Panel</h4>
         <div id="adminAuthForm">
@@ -463,12 +230,10 @@
           <div id="secretAuthMsg" class="status-msg" style="color: #b71c1c;"></div>
         </div>
         <div id="adminControlsActive" style="display: none;">
-          <p style="margin: 0 0 8px; font-size: 13px; color: var(--accent); font-weight: 600;">
-            ✓ Admin hökmünde girdiňiz. Wideo goşmak we pozmak hukugy açyk.
-          </p>
+          <p style="margin: 0 0 8px; font-size: 13px; color: var(--accent); font-weight: 600;">✓ Admin hökmünde girdiňiz.</p>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn-secondary" id="goToAddTabBtn">Wideo goşmak bölümine geç</button>
-            <button type="button" class="btn-secondary" id="resetDefaultVideosBtn">Başlangyç sanawy dikelt</button>
+            <button type="button" class="btn-secondary" id="goToAddTabBtn">Wideo goşmak</button>
+            <button type="button" class="btn-secondary" id="resetDefaultVideosBtn">Başlangyç sanaw</button>
             <button type="button" class="del-btn" id="secretLogoutBtn">Çyk</button>
           </div>
         </div>
@@ -476,39 +241,22 @@
     </section>
   </div>
 
-  <!-- AŞAKKY 5 BELGILI PANEL -->
   <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" data-tab="view-home">
-      <span class="nav-icon">⌂</span>
-      <span>Esasy</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="view-search">
-      <span class="nav-icon">⌕</span>
-      <span>Gözleg</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="view-add">
-      <span class="nav-icon">+</span>
-      <span>Goşmak</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="view-chat">
-      <span class="nav-icon">✉</span>
-      <span>Maslahat</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="view-profile">
-      <span class="nav-icon">◔</span>
-      <span>Profil</span>
-    </button>
+    <button type="button" class="nav-btn active" data-tab="view-home"><span class="nav-icon">⌂</span><span>Esasy</span></button>
+    <button type="button" class="nav-btn" data-tab="view-search"><span class="nav-icon">⌕</span><span>Gözleg</span></button>
+    <button type="button" class="nav-btn" data-tab="view-add"><span class="nav-icon">+</span><span>Goşmak</span></button>
+    <button type="button" class="nav-btn" data-tab="view-chat"><span class="nav-icon">✉</span><span>Maslahat</span></button>
+    <button type="button" class="nav-btn" data-tab="view-profile"><span class="nav-icon">◔</span><span>Profil</span></button>
   </nav>
 
   <script>
     const ADMIN_PASS = "2026";
     const STORAGE_VIDEOS_KEY = "custom_videos_v1";
     const STORAGE_ADMIN_KEY = "is_admin_logged_v1";
-
     const TIPS = [
-      { title: "Futbol we ýaryşlara taýýarlyk", text: "Ýaryşdan öň 10–15 minut ýeňil maşk ediň, suw balansyny saklaň we oýun wagtyny öňünden anyklaň." },
-      { title: "Gündelik peýdaly maslahat", text: "Günüň esasy 3 işini ýazyň we her birine bölünip berlen wagtyň çäginde üns beriň." },
-      { title: "Howa görä taýýarlyk", text: "Ýokardaky keseligine howa zolagyna seredip, şu günki we hepdälik üýtgeşmelere laýyk geýiniň." }
+      { title: "Futbol we ýaryşlara taýýarlyk", text: "Ýaryşdan öň 10–15 minut ýeňil maşk ediň, suw içiň we oýun tertibini öňünden barlaň." },
+      { title: "Gündelik peýdaly maslahat", text: "Günüň esasy 3 işini belläň we her birine bölünip berlen wagtyň çäginde üns beriň." },
+      { title: "Howa görä taýýarlyk", text: "Ýokardaky keseligine howa zolagyna seredip, şemala we temperatura laýyk geýiniň." }
     ];
 
     let isAdmin = sessionStorage.getItem(STORAGE_ADMIN_KEY) === "1";
@@ -537,7 +285,6 @@
       syncAdminUI();
     }
 
-    /* HOWA MAGLUMATY (YKÇAM + KESELIGINE HEPDÄLIK) */
     function weatherIcon(code) {
       if (code === 0) return "☀️";
       if ([1, 2].includes(code)) return "⛅";
@@ -579,12 +326,10 @@
         data.daily.time.forEach((dt, idx) => {
           const pill = document.createElement("div");
           pill.className = "day-pill" + (idx === 0 ? " today" : "");
-          const maxT = Math.round(data.daily.temperature_2m_max[idx]);
-          const minT = Math.round(data.daily.temperature_2m_min[idx]);
           pill.innerHTML = `
             <div class="day-pill-name">${shortDayTk(dt, idx)}</div>
             <div class="day-pill-icon">${weatherIcon(data.daily.weather_code[idx])}</div>
-            <div class="day-pill-temp">${maxT}°/${minT}°</div>
+            <div class="day-pill-temp">${Math.round(data.daily.temperature_2m_max[idx])}°/${Math.round(data.daily.temperature_2m_min[idx])}°</div>
           `;
           strip.appendChild(pill);
         });
@@ -604,18 +349,246 @@
         renderWeather(data, city);
       } catch (e) {
         const saved = localStorage.getItem(cacheKey);
-        if (saved) {
-          renderWeather(JSON.parse(saved), city);
-        } else {
-          document.getElementById("weatherDescLabel").textContent = `${city} • Interneti barlaň`;
-        }
+        if (saved) renderWeather(JSON.parse(saved), city);
+        else document.getElementById("weatherDescLabel").textContent = `${city} • Interneti barlaň`;
       }
     }
 
-    /* WIDEOLAR WE GÖNI EFIR */
     let videos = [];
     let currentTheme = "Ählisi";
 
     function ytId(url) {
       if (!url) return null;
-      const
+      const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function saveVideosLocal() {
+      localStorage.setItem(STORAGE_VIDEOS_KEY, JSON.stringify(videos));
+    }
+
+    function playVideoInStage(v) {
+      const id = ytId(v.url);
+      const player = document.getElementById("mainPlayer");
+      document.getElementById("stageLabel").textContent = v.live ? "GÖNI EFIR / YOUTUBE" : "WIDEO / YOUTUBE";
+      document.getElementById("stageTitle").textContent = v.title || "Wideo";
+      document.getElementById("stageTheme").textContent = "Tema: " + (v.theme || "Umumy");
+      const ext = document.getElementById("stageExternalLink");
+      if (v.url && /^https?:\/\//i.test(v.url)) {
+        ext.href = v.url;
+        ext.style.display = "inline";
+      } else {
+        ext.style.display = "none";
+      }
+      player.src = id ? `https://www.youtube-nocookie.com/embed/${id}?rel=0` : "";
+    }
+
+    function renderChips() {
+      const row = document.getElementById("chipsRow");
+      const themes = [...new Set(["Ählisi", "Futbol", "Ýaryşlar", "Maslahatlar", ...videos.map(v => v.theme).filter(Boolean)])];
+      row.innerHTML = "";
+      themes.forEach(t => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip-btn" + (t === currentTheme ? " active" : "");
+        b.textContent = t;
+        b.addEventListener("click", () => {
+          currentTheme = t;
+          renderChips();
+          renderPlaylist();
+        });
+        row.appendChild(b);
+      });
+    }
+
+    function renderPlaylist() {
+      const box = document.getElementById("playlistContainer");
+      const filtered = currentTheme === "Ählisi"
+        ? videos
+        : videos.filter(v => (v.theme || "").toLowerCase() === currentTheme.toLowerCase());
+
+      if (filtered.length > 0) playVideoInStage(filtered[0]);
+      else {
+        document.getElementById("stageTitle").textContent = `"${currentTheme}" boýunça wideo ýok`;
+        document.getElementById("mainPlayer").src = "";
+      }
+
+      box.innerHTML = "";
+      filtered.forEach((v) => {
+        const realIdx = videos.indexOf(v);
+        const card = document.createElement("div");
+        card.className = "card video-mini";
+        const left = document.createElement("div");
+        left.style.flex = "1";
+        left.innerHTML = `<div class="video-mini-title">${v.live ? "🔴 " : "▶ "}${v.title || "Wideo"}</div><div class="video-mini-sub">${v.theme || "Umumy"}</div>`;
+        left.addEventListener("click", () => {
+          playVideoInStage(v);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        card.appendChild(left);
+
+        if (isAdmin && realIdx !== -1) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "del-btn";
+          delBtn.textContent = "Poz";
+          delBtn.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            videos.splice(realIdx, 1);
+            saveVideosLocal();
+            renderChips();
+            renderPlaylist();
+          });
+          card.appendChild(delBtn);
+        }
+        box.appendChild(card);
+      });
+    }
+
+    async function loadVideos() {
+      const localSaved = localStorage.getItem(STORAGE_VIDEOS_KEY);
+      if (localSaved) {
+        try {
+          const parsed = JSON.parse(localSaved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            videos = parsed;
+            renderChips();
+            renderPlaylist();
+            return;
+          }
+        } catch (_) {}
+      }
+      try {
+        const res = await fetch("videos.json?_=" + Date.now());
+        const data = await res.json();
+        videos = Array.isArray(data) ? data : [];
+      } catch (e) {
+        videos = [];
+      }
+      renderChips();
+      renderPlaylist();
+    }
+
+    function runSearch() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const out = document.getElementById("searchResults");
+      out.innerHTML = "";
+      const matchedTips = TIPS.filter(t => !q || t.title.toLowerCase().includes(q) || t.text.toLowerCase().includes(q));
+      const matchedVideos = videos.filter(v => !q || (v.title || "").toLowerCase().includes(q) || (v.theme || "").toLowerCase().includes(q));
+
+      matchedTips.forEach(t => {
+        const d = document.createElement("div");
+        d.className = "card";
+        d.innerHTML = `<strong>${t.title}</strong><p style="margin:4px 0 0;font-size:13px;color:#4f6157;">${t.text}</p>`;
+        out.appendChild(d);
+      });
+      matchedVideos.forEach(v => {
+        const d = document.createElement("div");
+        d.className = "card video-mini";
+        d.innerHTML = `<div><div class="video-mini-title">${v.live ? "🔴 " : "▶ "}${v.title}</div><div class="video-mini-sub">${v.theme || "Umumy"}</div></div>`;
+        d.addEventListener("click", () => {
+          document.querySelector('[data-tab="view-home"]').click();
+          playVideoInStage(v);
+        });
+        out.appendChild(d);
+      });
+      if (!matchedTips.length && !matchedVideos.length) {
+        out.innerHTML = `<div class="card">Gözlege laýyk netije tapylmady.</div>`;
+      }
+    }
+
+    function renderTipsTab() {
+      const box = document.getElementById("tipsList");
+      box.innerHTML = "";
+      TIPS.forEach(t => {
+        const d = document.createElement("div");
+        d.className = "card";
+        d.innerHTML = `<strong>${t.title}</strong><p style="margin:6px 0 0;font-size:13px;color:#4f6157;">${t.text}</p>`;
+        box.appendChild(d);
+      });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+        document.getElementById(target).classList.add("active");
+        if (target === "view-search") runSearch();
+        if (target === "view-add") syncAdminUI();
+      });
+    });
+
+    let secretTapCount = 0;
+    document.getElementById("secretAdminTrigger").addEventListener("click", () => {
+      secretTapCount += 1;
+      if (secretTapCount >= 5) document.getElementById("secretAdminPanel").style.display = "block";
+    });
+
+    document.getElementById("secretLoginBtn").addEventListener("click", () => {
+      const val = document.getElementById("secretPassInput").value;
+      const msg = document.getElementById("secretAuthMsg");
+      if (tryLogin(val)) { msg.textContent = ""; document.getElementById("secretPassInput").value = ""; }
+      else msg.textContent = "Parol nädogry!";
+    });
+
+    document.getElementById("inlineUnlockBtn").addEventListener("click", () => {
+      const val = document.getElementById("inlinePassInput").value;
+      const msg = document.getElementById("inlinePassMsg");
+      if (tryLogin(val)) { msg.textContent = ""; document.getElementById("inlinePassInput").value = ""; }
+      else msg.textContent = "Parol nädogry!";
+    });
+
+    document.getElementById("lockAdminBtn").addEventListener("click", logoutAdmin);
+    document.getElementById("secretLogoutBtn").addEventListener("click", logoutAdmin);
+    document.getElementById("goToAddTabBtn").addEventListener("click", () => document.querySelector('[data-tab="view-add"]').click());
+
+    document.getElementById("addVideoDirectBtn").addEventListener("click", () => {
+      const msg = document.getElementById("addStatusMsg");
+      if (!isAdmin) {
+        msg.style.color = "#b71c1c";
+        msg.textContent = "Ilki admin paroly bilen giriň.";
+        return;
+      }
+      const title = document.getElementById("newTitle").value.trim();
+      const theme = document.getElementById("newTheme").value.trim() || "Futbol";
+      const url = document.getElementById("newUrl").value.trim();
+      const live = document.getElementById("newLive").checked;
+
+      if (!title || !ytId(url)) {
+        msg.style.color = "#b71c1c";
+        msg.textContent = "Adyňyzy we dogry YouTube ssylkasyny ýazyň.";
+        return;
+      }
+      const newItem = { title, theme, url, live };
+      if (live) videos.unshift(newItem);
+      else videos.push(newItem);
+      saveVideosLocal();
+      renderChips();
+      renderPlaylist();
+      document.getElementById("jsonPreview").textContent = JSON.stringify(newItem, null, 2);
+      document.getElementById("newTitle").value = "";
+      document.getElementById("newUrl").value = "";
+      msg.style.color = "#1e6f50";
+      msg.textContent = "✓ Wideo goşuldy!";
+    });
+
+    document.getElementById("resetDefaultVideosBtn").addEventListener("click", async () => {
+      localStorage.removeItem(STORAGE_VIDEOS_KEY);
+      await loadVideos();
+    });
+
+    document.getElementById("citySelect").addEventListener("change", loadWeather);
+    document.getElementById("refreshWeatherBtn").addEventListener("click", loadWeather);
+    document.getElementById("searchBtn").addEventListener("click", runSearch);
+    document.getElementById("searchInput").addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
+
+    renderTipsTab();
+    syncAdminUI();
+    loadWeather();
+    loadVideos();
+  </script>
+</body>
+      </html>
+  
