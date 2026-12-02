@@ -1,13 +1,3 @@
-[
-  {
-    "title": "Futbol ýaryşy — göni ýaýlym",
-    "theme": "Futbol",
-    "url": "https://youtu.be/ZZXjX0okA1U?si=yZYMCWTl1JgKOxCc",
-    "live": true
-  },
-  {
-    "title": "Peýdaly maslahatlar we täzelikler",
-    "theme": "Maslahatlar",
-    "url": "https://github.com/senm24385-cyber/meni--programmam/edit/main/videos.json"
-  }
+[{"title": "Wideonyň ady", "theme": "stres", "url": "https://youtu.be/ZZXjX0okA1U?si=yZYMCWTl1JgKOxCc"},
+  {"title": "Başga wideo", "theme": "uky", "url": "https://youtu.be/ZZXjX0okA1U?si=yZYMCWTl1JgKOxCc"}
 ]
