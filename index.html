@@ -595,6 +595,37 @@
     syncAdminUI();
     loadWeather();
     loadVideos();
+        async function loadChannels() {
+      const box = document.getElementById("channelsList");
+      if (!box) return;
+      try {
+        const res = await fetch("channels.json?_=" + Date.now());
+        if (!res.ok) throw new Error("Not found");
+        const list = await res.json();
+        if (!Array.isArray(list) || list.length === 0) {
+          box.innerHTML = `<div class="card">Entek kanal goşulmadyk.</div>`;
+          return;
+        }
+        box.innerHTML = "";
+        list.forEach(ch => {
+          const card = document.createElement("div");
+          card.className = "card video-mini";
+          const safeUrl = /^https?:\/\//i.test(ch.url || "") ? ch.url : "#";
+          card.innerHTML = `
+            <div>
+              <div class="video-mini-title">📺 ${ch.name || "Kanal"}</div>
+              <div class="video-mini-sub">${ch.theme || "Umumy"}${ch.desc ? " • " + ch.desc : ""}</div>
+            </div>
+            <a class="yt-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer">Aç →</a>
+          `;
+          box.appendChild(card);
+        });
+      } catch (e) {
+        box.innerHTML = `<div class="card">channels.json faýly tapylmady ýa-da ýalňyş ýazyldy.</div>`;
+      }
+    }
+
+    loadChannels();
   </script>
 </body>
       </html>
