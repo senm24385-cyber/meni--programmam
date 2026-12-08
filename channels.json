@@ -1,0 +1,20 @@
+[
+  {
+    "name": "FIFA",
+    "theme": "Futbol",
+    "url": "https://www.youtube.com/@FIFA",
+    "desc": "Futbol ýaryşlary we synlar"
+  },
+  {
+    "name": "WWE",
+    "theme": "Gyzykly",
+    "url": "https://www.youtube.com/@WWE",
+    "desc": "Göreş we şou wideolary"
+  },
+  {
+    "name": "Euronews",
+    "theme": "Maslahatlar",
+    "url": "https://www.youtube.com/@euronews",
+    "desc": "Halkara habarlar"
+  }
+]
