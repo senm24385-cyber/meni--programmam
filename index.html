@@ -66,6 +66,12 @@
       font-size: 13px; font-weight: 600; cursor: pointer;
     }
     .chip-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+        .chip-btn.deal-chip {
+      border-color: #ef9a9a;
+      color: #c62828;
+      background: #fff5f5;
+      font-weight: 700;
+        }
     .stage-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 12px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -504,14 +510,29 @@
       }
     }
 
-    function renderTipsTab() {
-      const box = document.getElementById("tipsList");
-      box.innerHTML = "";
-      TIPS.forEach(t => {
-        const d = document.createElement("div");
-        d.className = "card";
-        d.innerHTML = `<strong>${t.title}</strong><p style="margin:6px 0 0;font-size:13px;color:#4f6157;">${t.text}</p>`;
-        box.appendChild(d);
+       function renderChips() {
+      const row = document.getElementById("chipsRow");
+      const baseThemes = ["Ählisi", "Arzan", "Futbol", "Ýaryşlar", "Maslahatlar"];
+      const dynamicThemes = videos.map(v => v.theme).filter(Boolean);
+      const themes = [...new Set([...baseThemes, ...dynamicThemes])];
+
+      row.innerHTML = "";
+      themes.forEach(t => {
+        const b = document.createElement("button");
+        b.type = "button";
+        const isDeal = t.toLowerCase() === "arzan";
+        b.className = "chip-btn" + (isDeal ? " deal-chip" : "") + (t === currentTheme && !isDeal ? " active" : "");
+        b.textContent = isDeal ? "🔥 Arzan" : t;
+        b.addEventListener("click", () => {
+          if (isDeal) {
+            location.href = "shop.html";
+            return;
+          }
+          currentTheme = t;
+          renderChips();
+          renderPlaylist();
+        });
+        row.appendChild(b);
       });
     }
 
