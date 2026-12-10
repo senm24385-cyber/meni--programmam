@@ -1,0 +1,46 @@
+[
+  {
+    "id": "p1",
+    "title": "Alma gyzyl Eýran",
+    "category": "Miweler",
+    "price": 14.5,
+    "oldPrice": 18,
+    "discountPercent": 19,
+    "isDeal": true,
+    "unit": "1 kg • TMT",
+    "image": "https://images.unsplash.com/photo-1567306226416-28f0eb2c62c1?w=500"
+  },
+  {
+    "id": "p2",
+    "title": "Ananas (Hytaý) 1 sany",
+    "category": "Miweler",
+    "price": 36,
+    "oldPrice": 0,
+    "discountPercent": 0,
+    "isDeal": false,
+    "unit": "1 sany • TMT",
+    "image": "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=500"
+  },
+  {
+    "id": "p3",
+    "title": "Käşir täze hasyl",
+    "category": "Göknar",
+    "price": 6.5,
+    "oldPrice": 9.2,
+    "discountPercent": 29,
+    "isDeal": true,
+    "unit": "1 kg • TMT",
+    "image": "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=500"
+  },
+  {
+    "id": "p4",
+    "title": "Hyýar täze",
+    "category": "Göknar",
+    "price": 8,
+    "oldPrice": 10,
+    "discountPercent": 20,
+    "isDeal": true,
+    "unit": "1 kg • TMT",
+    "image": "https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?w=500"
+  }
+]
