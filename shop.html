@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Söwda we Arzanlaşyklar</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --green: #2e7d32;
+      --green-dark: #1f5c23;
+      --red: #c62828;
+      --bg: #f5f7f6;
+      --card: #ffffff;
+      --text: #1c2420;
+      --muted: #68756e;
+      --border: #e3eae6;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 72px;
+    }
+
+    .top-header {
+      background: var(--green);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .back-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 22px;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .search-box {
+      flex: 1;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .filter-icon-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .cat-tabs {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 8px;
+    }
+    .cat-tabs::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      flex: 0 0 auto;
+      padding: 11px 14px;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+    }
+    .cat-tab.active {
+      color: var(--green);
+    }
+    .cat-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 0;
+      height: 2.5px;
+      background: var(--green);
+      border-radius: 2px;
+    }
+    .cat-tab.deal-tab {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 10px;
+    }
+
+    .deal-banner {
+      display: none;
+      background: linear-gradient(135deg, #b71c1c, #e53935);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(183, 28, 28, 0.2);
+    }
+    .deal-banner.show { display: block; }
+    .deal-banner-title { font-size: 16px; font-weight: 800; margin-bottom: 3px; }
+    .deal-banner-sub { font-size: 12px; opacity: 0.95; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+    .ribbon-discount {
+      position: absolute;
+      top: 12px;
+      left: -28px;
+      width: 105px;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      padding: 3px 0;
+      transform: rotate(-38deg);
+      z-index: 4;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+    .fav-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 4;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #e6ece8;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      font-size: 16px;
+      color: #4b5952;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fav-btn.active {
+      color: var(--red);
+      border-color: #ffcdd2;
+    }
+    .product-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      padding: 6px;
+    }
+    .product-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .product-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .product-unit {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .product-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: auto;
+    }
+    .price-main {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .price-old {
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-left: 4px;
+      font-weight: 500;
+    }
+    .plus-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cart-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .cart-panel.show { display: block; }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .order-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 58px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 40;
+    }
+    .b-btn {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      position: relative;
+    }
+    .b-btn.active {
+      color: var(--green);
+      font-weight: 700;
+    }
+    .cart-badge {
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      margin-left: 3px;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <button type="button" class="back-btn" onclick="location.href='index.html'" title="Esasy sahypa">‹</button>
+    <div class="search-box">
+      <span>⌕</span>
+      <input type="text" id="shopSearchInput" placeholder="Gözle Harytlary" />
+    </div>
+    <button type="button" class="filter-icon-btn" id="sortPriceBtn" title="Baha boýunça tertiple">☰</button>
+  </header>
+
+  <div class="cat-tabs" id="catTabs">
+    <button type="button" class="cat-tab deal-tab" data-cat="Arzan">🔥 Arzan</button>
+    <button type="button" class="cat-tab active" data-cat="Ählisi">Ählisi</button>
+    <button type="button" class="cat-tab" data-cat="Miweler">Miweler</button>
+    <button type="button" class="cat-tab" data-cat="Göknar">Göknar</button>
+    <button type="button" class="cat-tab" data-cat="Halanlarym">Halanlarym</button>
+  </div>
+
+  <main class="container">
+    <div class="deal-banner" id="dealBanner">
+      <div class="deal-banner-title">🔥 ARZANLAŞYK BÖLÜMI</div>
+      <div class="deal-banner-sub">Ýörite arzanlanan harytlar — amatly bahalar we çäklendirilen mukdar!</div>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+
+    <div class="cart-panel" id="cartPanel">
+      <h3 style="margin: 0 0 10px;">Sebediňiz</h3>
+      <div id="cartItemsBox"></div>
+      <div style="margin-top: 10px; font-size: 16px; font-weight: 800;" id="cartTotalBox">Jemi: 0 TMT</div>
+      <button type="button" class="order-btn" id="checkoutBtn">Sargydy taýýarla (Tekst)</button>
+      <pre id="orderSummaryText" style="display:none; background:#f4f6f5; padding:10px; border-radius:8px; margin-top:10px; font-size:12px; white-space:pre-wrap;"></pre>
+    </div>
+  </main>
+    <nav class="bottom-bar">
+    <button type="button" class="b-btn" onclick="location.href='index.html'">
+      <span>⌂</span>
+      <span>Baş sahypa</span>
+    </button>
+    <button type="button" class="b-btn active" id="navProductsBtn">
+      <span>⊞</span>
+      <span>Harytlar</span>
+    </button>
+    <button type="button" class="b-btn" id="navCartBtn">
+      <span>🛍 <span class="cart-badge" id="cartCountBadge">0</span></span>
+      <span>Sebet</span>
+    </button>
+    <button type="button" class="b-btn" id="navFavBtn">
+      <span>♡</span>
+      <span>Halanlar</span>
+    </button>
+  </nav>
+
+  <script>
+    const FALLBACK_PRODUCTS = [
+      { id: "p1", title: "Alma gyzyl Eýran", category: "Miweler", price: 14.5, oldPrice: 18, discountPercent: 19, isDeal: true, unit: "1 kg • TMT", image: "https://images.unsplash.com/photo-1567306226416-28f0eb2c62c1?w=500" },
+      { id: "p2", title: "Ananas (Hytaý) 1 sany", category: "Miweler", price: 36, oldPrice: 0, discountPercent: 0, isDeal: false, unit: "1 sany • TMT", image: "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=500" },
+      { id: "p3", title: "Käşir täze hasyl", category: "Göknar", price: 6.5, oldPrice: 9.2, discountPercent: 29, isDeal: true, unit: "1 kg • TMT", image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=500" },
+      { id: "p4", title: "Hyýar täze", category: "Göknar", price: 8, oldPrice: 10, discountPercent: 20, isDeal: true, unit: "1 kg • TMT", image: "https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?w=500" }
+    ];
+
+    let products = [];
+    let activeCat = "Ählisi";
+    let sortAsc = true;
+    let favorites = JSON.parse(localStorage.getItem("shop_favs_v1") || "[]");
+    let cart = JSON.parse(localStorage.getItem("shop_cart_v1") || "{}");
+
+    function saveState() {
+      localStorage.setItem("shop_favs_v1", JSON.stringify(favorites));
+      localStorage.setItem("shop_cart_v1", JSON.stringify(cart));
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const totalQty = Object.values(cart).reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById("cartCountBadge").textContent = totalQty;
+    }
+
+    function addToCart(p) {
+      if (!cart[p.id]) {
+        cart[p.id] = { id: p.id, title: p.title, price: Number(p.price) || 0, qty: 0 };
+      }
+      cart[p.id].qty += 1;
+      saveState();
+      renderCart();
+    }
+
+    function toggleFav(id) {
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(x => x !== id);
+      } else {
+        favorites.push(id);
+      }
+      saveState();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("shopSearchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productsGrid");
+      const banner = document.getElementById("dealBanner");
+
+      banner.classList.toggle("show", activeCat === "Arzan");
+
+      let list = products.filter(p => {
+        const matchSearch = !q || (p.title || "").toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q);
+        if (!matchSearch) return false;
+        if (activeCat === "Ählisi") return true;
+        if (activeCat === "Arzan") return Boolean(p.isDeal) || Number(p.discountPercent) > 0 || (p.category || "").toLowerCase() === "arzan";
+        if (activeCat === "Halanlarym") return favorites.includes(p.id);
+        return (p.category || "").toLowerCase() === activeCat.toLowerCase();
+      });
+
+      list.sort((a, b) => sortAsc ? Number(a.price) - Number(b.price) : Number(b.price) - Number(a.price));
+
+      grid.innerHTML = "";
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column: 1 / -1; background:#fff; padding:16px; border-radius:12px; text-align:center;">Bu bölümde haryt tapylmady.</div>`;
+        return;
+      }
+
+      list.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        const disc = Number(p.discountPercent) || 0;
+        const ribbonHtml = disc > 0 ? `<div class="ribbon-discount">-${disc}%</div>` : "";
+        const isFav = favorites.includes(p.id);
+        const oldPriceHtml = Number(p.oldPrice) > Number(p.price) ? `<span class="price-old">${p.oldPrice} TMT</span>` : "";
+
+        card.innerHTML = `
+          ${ribbonHtml}
+          <button type="button" class="fav-btn ${isFav ? "active" : ""}" aria-label="Halanlar">${isFav ? "♥" : "♡"}</button>
+          <div class="product-img-wrap">
+            <img src="${p.image || ""}" alt="${p.title || "Haryt"}" loading="lazy" />
+          </div>
+          <div class="product-title">${p.title || "Haryt"}</div>
+          <div class="product-unit">${p.unit || "TMT"}</div>
+          <div class="product-bottom">
+            <div><span class="price-main">${p.price} TMT</span>${oldPriceHtml}</div>
+            <button type="button" class="plus-btn" title="Sebede goş">+</button>
+          </div>
+        `;
+
+        card.querySelector(".fav-btn").addEventListener("click", () => toggleFav(p.id));
+        card.querySelector(".plus-btn").addEventListener("click", () => addToCart(p));
+        grid.appendChild(card);
+      });
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cartItemsBox");
+      const totalBox = document.getElementById("cartTotalBox");
+      const items = Object.values(cart);
+      box.innerHTML = "";
+      let sum = 0;
+
+      if (!items.length) {
+        box.innerHTML = `<div style="color:var(--muted); font-size:13px;">Sebet boş.</div>`;
+        totalBox.textContent = "Jemi: 0 TMT";
+        return;
+      }
+
+      items.forEach(item => {
+        const lineSum = item.price * item.qty;
+        sum += lineSum;
+        const row = document.createElement("div");
+        row.className = "cart-row";
+        row.innerHTML = `
+          <div><strong>${item.title}</strong><br><small>${item.qty} sany × ${item.price} TMT</small></div>
+          <div><strong>${lineSum} TMT</strong></div>
+        `;
+        box.appendChild(row);
+      });
+
+      totalBox.textContent = `Jemi: ${sum.toFixed(2)} TMT`;
+    }
+
+    async function initShop() {
+      try {
+        const res = await fetch("products.json?_=" + Date.now());
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        products = Array.isArray(data) && data.length ? data : FALLBACK_PRODUCTS;
+      } catch (_) {
+        products = FALLBACK_PRODUCTS;
+      }
+      updateCartBadge();
+      renderProducts();
+      renderCart();
+    }
+
+    document.querySelectorAll(".cat-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.getAttribute("data-cat");
+        document.getElementById("cartPanel").classList.remove("show");
+        document.getElementById("productsGrid").style.display = "grid";
+        renderProducts();
+      });
+    });
+
+    document.getElementById("shopSearchInput").addEventListener("input", renderProducts);
+    document.getElementById("sortPriceBtn").addEventListener("click", () => {
+      sortAsc = !sortAsc;
+      renderProducts();
+    });
+
+    document.getElementById("navCartBtn").addEventListener("click", () => {
+      document.getElementById("productsGrid").style.display = "none";
+      document.getElementById("dealBanner").classList.remove("show");
+      document.getElementById("cartPanel").classList.add("show");
+      renderCart();
+    });
+
+    document.getElementById("navProductsBtn").addEventListener("click", () => {
+      document.getElementById("cartPanel").classList.remove("show");
+      document.getElementById("productsGrid").style.display = "grid";
+      renderProducts();
+    });
+
+    document.getElementById("navFavBtn").addEventListener("click", () => {
+      activeCat = "Halanlarym";
+      document.getElementById("cartPanel").classList.remove("show");
+      document.getElementById("productsGrid").style.display = "grid";
+      renderProducts();
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const items = Object.values(cart);
+      if (!items.length) return;
+      let lines = ["Täze sargyt:", ""];
+      let sum = 0;
+      items.forEach(i => {
+        const s = i.price * i.qty;
+        sum += s;
+        lines.push(`• ${i.title} — ${i.qty} sany (${s.toFixed(2)} TMT)`);
+      });
+      lines.push("", `Jemi: ${sum.toFixed(2)} TMT`);
+      const pre = document.getElementById("orderSummaryText");
+      pre.style.display = "block";
+      pre.textContent = lines.join("\n");
+    });
+
+    initShop();
+  </script>
+</body>
+</html>
+
+    
