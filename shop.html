@@ -318,13 +318,7 @@
     <button type="button" class="filter-icon-btn" id="sortPriceBtn" title="Baha boýunça tertiple">☰</button>
   </header>
 
-  <div class="cat-tabs" id="catTabs">
-    <button type="button" class="cat-tab deal-tab" data-cat="Arzan">🔥 Arzan</button>
-    <button type="button" class="cat-tab active" data-cat="Ählisi">Ählisi</button>
-    <button type="button" class="cat-tab" data-cat="Miweler">Miweler</button>
-    <button type="button" class="cat-tab" data-cat="Göknar">Göknar</button>
-    <button type="button" class="cat-tab" data-cat="Halanlarym">Halanlarym</button>
-  </div>
+  <div class="cat-tabs" id="catTabs"></div>
 
   <main class="container">
     <div class="deal-banner" id="dealBanner">
@@ -342,6 +336,7 @@
       <pre id="orderSummaryText" style="display:none; background:#f4f6f5; padding:10px; border-radius:8px; margin-top:10px; font-size:12px; white-space:pre-wrap;"></pre>
     </div>
   </main>
+
     <nav class="bottom-bar">
     <button type="button" class="b-btn" onclick="location.href='index.html'">
       <span>⌂</span>
@@ -369,11 +364,53 @@
       { id: "p4", title: "Hyýar täze", category: "Göknar", price: 8, oldPrice: 10, discountPercent: 20, isDeal: true, unit: "1 kg • TMT", image: "https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?w=500" }
     ];
 
+    const DEFAULT_CATEGORIES = ["Arzan", "Ählisi", "Miweler", "Nar", "Göknar", "Halanlarym"];
+
     let products = [];
+    let categories = [...DEFAULT_CATEGORIES];
     let activeCat = "Ählisi";
     let sortAsc = true;
     let favorites = JSON.parse(localStorage.getItem("shop_favs_v1") || "[]");
     let cart = JSON.parse(localStorage.getItem("shop_cart_v1") || "{}");
+
+    function renderCatTabs() {
+      const tabsEl = document.getElementById("catTabs");
+      if (!tabsEl) return;
+      tabsEl.innerHTML = "";
+
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isDeal = cat.toLowerCase() === "arzan";
+        const isFavTab = cat.toLowerCase() === "halanlarym";
+        btn.className = "cat-tab" + (isDeal ? " deal-tab" : "") + (cat === activeCat ? " active" : "");
+        btn.textContent = isDeal ? "🔥 Arzan" : (isFavTab ? "♥ Halanlarym" : cat);
+
+        btn.addEventListener("click", () => {
+          activeCat = cat;
+          renderCatTabs();
+          document.getElementById("cartPanel").classList.remove("show");
+          document.getElementById("productsGrid").style.display = "grid";
+          renderProducts();
+        });
+
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    async function loadCategories() {
+      try {
+        const res = await fetch("categories.json?_=" + Date.now());
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        if (Array.isArray(data) && data.length) {
+          categories = data.map(String).filter(Boolean);
+        }
+      } catch (_) {
+        categories = [...DEFAULT_CATEGORIES];
+      }
+      renderCatTabs();
+    }
 
     function saveState() {
       localStorage.setItem("shop_favs_v1", JSON.stringify(favorites));
@@ -410,14 +447,14 @@
       const grid = document.getElementById("productsGrid");
       const banner = document.getElementById("dealBanner");
 
-      banner.classList.toggle("show", activeCat === "Arzan");
+      banner.classList.toggle("show", activeCat.toLowerCase() === "arzan");
 
       let list = products.filter(p => {
         const matchSearch = !q || (p.title || "").toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q);
         if (!matchSearch) return false;
-        if (activeCat === "Ählisi") return true;
-        if (activeCat === "Arzan") return Boolean(p.isDeal) || Number(p.discountPercent) > 0 || (p.category || "").toLowerCase() === "arzan";
-        if (activeCat === "Halanlarym") return favorites.includes(p.id);
+        if (activeCat.toLowerCase() === "ählisi") return true;
+        if (activeCat.toLowerCase() === "arzan") return Boolean(p.isDeal) || Number(p.discountPercent) > 0 || (p.category || "").toLowerCase() === "arzan";
+        if (activeCat.toLowerCase() === "halanlarym") return favorites.includes(p.id);
         return (p.category || "").toLowerCase() === activeCat.toLowerCase();
       });
 
@@ -495,21 +532,11 @@
       } catch (_) {
         products = FALLBACK_PRODUCTS;
       }
+      await loadCategories();
       updateCartBadge();
       renderProducts();
       renderCart();
     }
-
-    document.querySelectorAll(".cat-tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".cat-tab").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCat = btn.getAttribute("data-cat");
-        document.getElementById("cartPanel").classList.remove("show");
-        document.getElementById("productsGrid").style.display = "grid";
-        renderProducts();
-      });
-    });
 
     document.getElementById("shopSearchInput").addEventListener("input", renderProducts);
     document.getElementById("sortPriceBtn").addEventListener("click", () => {
@@ -532,6 +559,7 @@
 
     document.getElementById("navFavBtn").addEventListener("click", () => {
       activeCat = "Halanlarym";
+      renderCatTabs();
       document.getElementById("cartPanel").classList.remove("show");
       document.getElementById("productsGrid").style.display = "grid";
       renderProducts();
@@ -557,5 +585,4 @@
   </script>
 </body>
 </html>
-
-    
+  
