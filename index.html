@@ -396,16 +396,24 @@
       player.src = id ? `https://www.youtube-nocookie.com/embed/${id}?rel=0` : "";
     }
 
-    function renderChips() {
+        function renderChips() {
       const row = document.getElementById("chipsRow");
-      const themes = [...new Set(["Ählisi", "Futbol", "Ýaryşlar", "Maslahatlar", ...videos.map(v => v.theme).filter(Boolean)])];
+      const baseThemes = ["Ählisi", "Arzan", "Futbol", "Ýaryşlar", "Maslahatlar"];
+      const dynamicThemes = videos.map(v => v.theme).filter(Boolean);
+      const themes = [...new Set([...baseThemes, ...dynamicThemes])];
+
       row.innerHTML = "";
       themes.forEach(t => {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "chip-btn" + (t === currentTheme ? " active" : "");
-        b.textContent = t;
+        const isDeal = t.toLowerCase() === "arzan";
+        b.className = "chip-btn" + (isDeal ? " deal-chip" : "") + (t === currentTheme && !isDeal ? " active" : "");
+        b.textContent = isDeal ? "🔥 Arzan" : t;
         b.addEventListener("click", () => {
+          if (isDeal) {
+            location.href = "shop.html";
+            return;
+          }
           currentTheme = t;
           renderChips();
           renderPlaylist();
