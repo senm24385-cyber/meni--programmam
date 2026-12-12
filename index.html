@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Esasy — Howa, Wideo we Kanallar</title>
+  <title>Master</title>
   <style>
     * { box-sizing: border-box; }
     :root {
@@ -21,7 +21,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 72px;
+      padding-bottom: 76px;
     }
 
     .top-bar {
@@ -42,24 +42,24 @@
       gap: 10px;
     }
     .brand-trophy {
-      font-size: 24px;
+      font-size: 22px;
       line-height: 1;
     }
-    .brand-sub {
-      font-size: 13px;
-      font-weight: 700;
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
     .plus-circle {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.25);
       color: #ffffff;
       border: none;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -69,14 +69,13 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
-      font-size: 18px;
+      gap: 12px;
     }
     .icon-btn {
       background: transparent;
       border: none;
       color: #ffffff;
-      font-size: 19px;
+      font-size: 18px;
       cursor: pointer;
       padding: 2px;
     }
@@ -85,6 +84,31 @@
       max-width: 760px;
       margin: 0 auto;
       padding: 12px;
+    }
+
+    .reminder-banner {
+      display: none;
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      color: #4e342e;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .reminder-banner.show {
+      display: flex;
+    }
+    .reminder-close {
+      background: transparent;
+      border: none;
+      font-size: 16px;
+      color: #6d4c41;
+      cursor: pointer;
     }
 
     .weather-card {
@@ -245,34 +269,56 @@
     .section-title {
       font-size: 17px;
       font-weight: 800;
-      margin: 14px 0 8px;
+      margin: 14px 0 10px;
     }
     .channel-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .channel-cover {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      background: #e8efe9;
+    }
+    .channel-body {
       padding: 12px;
-      margin-bottom: 8px;
+    }
+    .channel-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
     .channel-name {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 800;
     }
     .channel-desc {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .open-link {
-      color: var(--accent);
       font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .channel-open-panel {
+      margin-top: 10px;
+      padding: 10px;
+      background: #f5f8f6;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .channel-open-panel a {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--accent);
       font-weight: 700;
       text-decoration: none;
-      white-space: nowrap;
     }
 
     .bottom-nav {
@@ -309,11 +355,9 @@
   <header class="top-bar">
     <div class="brand-wrap">
       <div class="brand-trophy">🏆</div>
-      <div>
-        <div class="brand-sub">
-          <span>Futbol ⚽</span>
-          <button type="button" class="plus-circle" id="quickShopBtn" title="Söwda bölümi">+</button>
-        </div>
+      <div class="brand-title">
+        <span>Master</span>
+        <button type="button" class="plus-circle" id="quickShopBtn" title="Söwda bölümi">+</button>
       </div>
     </div>
     <div class="top-actions">
@@ -323,6 +367,11 @@
   </header>
 
   <main class="container">
+    <div class="reminder-banner" id="reminderBanner">
+      <span id="reminderText"></span>
+      <button type="button" class="reminder-close" id="closeReminderBtn" title="Ýap">×</button>
+    </div>
+
     <section class="weather-card">
       <div class="weather-top">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -358,7 +407,7 @@
       </div>
     </section>
 
-    <div class="section-title">YouTube kanallary</div>
+    <div class="section-title">Kanallar</div>
     <div id="channelsList">
       <div style="color:var(--muted); font-size:13px;">Kanallar ýüklenýär...</div>
     </div>
@@ -397,10 +446,56 @@
 
     const DAY_NAMES = ["Ýek", "Duş", "Siş", "Çar", "Pen", "Anna", "Şen"];
 
+    const CHANNEL_COVERS = {
+      "FIFA": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800",
+      "WWE": "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800",
+      "Euronews": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800"
+    };
+
+    const DEFAULT_COVER = "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800";
+
+    const REMINDER_1 = "WWE-de gyzykly tutluşyklardan, Euronews-däki täzeliklerden habaryňyz barmy?";
+    const REMINDER_2 = "Arzan bölümde bahalar arzanlaýar.";
+
     let videos = [];
     let channels = [];
     let currentTheme = "Ählisi";
     let activeVideo = null;
+    let reminderIndex = 0;
+
+    function showReminder(msg, sendPush = false) {
+      const banner = document.getElementById("reminderBanner");
+      const textEl = document.getElementById("reminderText");
+      if (!banner || !textEl) return;
+      textEl.textContent = msg;
+      banner.classList.add("show");
+
+      if (sendPush && "Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification("Master", { body: msg });
+        } catch (_) {}
+      }
+    }
+
+    function initDailyReminders() {
+      const now = new Date();
+      const todayKey = now.toISOString().slice(0, 10);
+      const slot = now.getHours() < 14 ? "slot1" : "slot2";
+      const storageKey = `master_rem_${todayKey}_${slot}`;
+      const msg = slot === "slot1" ? REMINDER_1 : REMINDER_2;
+      reminderIndex = slot === "slot1" ? 0 : 1;
+
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
+      }
+
+      if (!localStorage.getItem(storageKey)) {
+        localStorage.setItem(storageKey, "1");
+        showReminder(msg, true);
+      } else {
+        showReminder(msg, false);
+      }
+    }
 
     function getWeatherIcon(code) {
       if (code === 0) return "☀️";
@@ -569,19 +664,35 @@
       }
 
       box.innerHTML = "";
-      channels.forEach(ch => {
+      channels.forEach((ch, index) => {
+        const name = ch.name || "Kanal";
+        const cover = ch.image || ch.cover || ch.thumbnail || CHANNEL_COVERS[name] || DEFAULT_COVER;
         const card = document.createElement("div");
         card.className = "channel-card";
         card.innerHTML = `
-          <div>
-            <div class="channel-name">${ch.name || "Kanal"}</div>
+          <img class="channel-cover" src="${cover}" alt="${name}" loading="lazy" />
+          <div class="channel-body">
+            <div class="channel-header">
+              <div class="channel-name">${name}</div>
+            </div>
             <div class="channel-desc">${ch.description || ch.category || ""}</div>
+            <div class="channel-open-panel" id="chPanel-${index}">
+              <div><strong>${name} bölümi açyk</strong> — täzelikler we synlar şu ýerde elýeter.</div>
+              <a href="${ch.url || "https://youtube.com"}" target="_blank" rel="noopener">Göni ýazgylara geç →</a>
+            </div>
           </div>
-          <a class="open-link" href="${ch.url || "https://youtube.com"}" target="_blank" rel="noopener">Aç →</a>
         `;
+        const img = card.querySelector("img");
+        img.addEventListener("error", () => {
+          if (img.src !== DEFAULT_COVER) img.src = DEFAULT_COVER;
+        });
         box.appendChild(card);
       });
     }
+
+    document.getElementById("closeReminderBtn").addEventListener("click", () => {
+      document.getElementById("reminderBanner").classList.remove("show");
+    });
 
     document.getElementById("citySelect").addEventListener("change", loadWeather);
     document.getElementById("quickShopBtn").addEventListener("click", () => {
@@ -589,11 +700,13 @@
     });
     document.getElementById("shareBtn").addEventListener("click", () => {
       if (navigator.share) {
-        navigator.share({ title: document.title, url: location.href }).catch(() => {});
+        navigator.share({ title: "Master", url: location.href }).catch(() => {});
       }
     });
     document.getElementById("notifBtn").addEventListener("click", () => {
-      alert("Täze bildiriş ýok.");
+      const nextMsg = reminderIndex === 0 ? REMINDER_2 : REMINDER_1;
+      reminderIndex = reminderIndex === 0 ? 1 : 0;
+      showReminder(nextMsg, true);
     });
 
     document.querySelectorAll(".nav-item").forEach(btn => {
@@ -608,6 +721,7 @@
       });
     });
 
+    initDailyReminders();
     renderChips();
     loadWeather();
     loadVideos();
@@ -615,4 +729,3 @@
   </script>
 </body>
 </html>
-  
