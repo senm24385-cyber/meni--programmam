@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Söwda we Arzanlaşyklar</title>
+  <title>Master — Söwda we Arzanlaşyklar</title>
   <style>
     * { box-sizing: border-box; }
     :root {
@@ -21,7 +21,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 72px;
+      padding-bottom: 76px;
     }
 
     .top-header {
@@ -29,7 +29,7 @@
       padding: 10px 12px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       position: sticky;
       top: 0;
       z-index: 30;
@@ -46,10 +46,10 @@
       flex: 1;
       background: #ffffff;
       border-radius: 999px;
-      padding: 7px 14px;
+      padding: 7px 12px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .search-box input {
       width: 100%;
@@ -58,12 +58,16 @@
       font-size: 14px;
       color: var(--text);
     }
-    .filter-icon-btn {
-      background: transparent;
+    .filter-icon-btn, .admin-top-btn {
+      background: rgba(255, 255, 255, 0.16);
       border: none;
       color: #ffffff;
-      font-size: 20px;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .cat-tabs {
@@ -162,7 +166,7 @@
       top: 8px;
       right: 8px;
       z-index: 4;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid #e6ece8;
       border-radius: 50%;
       width: 30px;
@@ -186,6 +190,8 @@
       justify-content: center;
       margin-bottom: 8px;
       padding: 6px;
+      background: #fafcfb;
+      border-radius: 10px;
     }
     .product-img-wrap img {
       max-width: 100%;
@@ -195,10 +201,16 @@
     }
     .product-title {
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
       line-height: 1.3;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
+    }
+    .product-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+      margin-bottom: 5px;
     }
     .product-unit {
       font-size: 11px;
@@ -238,7 +250,7 @@
       flex-shrink: 0;
     }
 
-    .cart-panel {
+    .admin-panel, .cart-panel {
       display: none;
       background: var(--card);
       border: 1px solid var(--border);
@@ -246,24 +258,93 @@
       padding: 14px;
       margin-top: 10px;
     }
-    .cart-panel.show { display: block; }
+    .admin-panel.show, .cart-panel.show { display: block; }
+    .form-field {
+      margin-bottom: 10px;
+    }
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .form-field input, .form-field textarea, .form-field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .cart-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .clear-cart-btn {
+      background: #fff5f5;
+      color: var(--red);
+      border: 1px solid #ffcdd2;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .cart-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
+      gap: 8px;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border);
       font-size: 14px;
     }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f5f7f6;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-btn.inc {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+    .qty-btn.rem {
+      background: #fff5f5;
+      color: var(--red);
+      border-color: #ffcdd2;
+    }
+    .qty-val {
+      min-width: 20px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
     .order-btn {
       width: 100%;
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 11px;
       border: none;
       border-radius: 10px;
       background: var(--green);
       color: #ffffff;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -316,6 +397,7 @@
       <input type="text" id="shopSearchInput" placeholder="Gözle Harytlary" />
     </div>
     <button type="button" class="filter-icon-btn" id="sortPriceBtn" title="Baha boýunça tertiple">☰</button>
+    <button type="button" class="admin-top-btn" id="toggleAdminBtn">Admin</button>
   </header>
 
   <div class="cat-tabs" id="catTabs"></div>
@@ -323,21 +405,58 @@
   <main class="container">
     <div class="deal-banner" id="dealBanner">
       <div class="deal-banner-title">🔥 ARZANLAŞYK BÖLÜMI</div>
-      <div class="deal-banner-sub">Ýörite arzanlanan harytlar — amatly bahalar we çäklendirilen mukdar!</div>
+      <div class="deal-banner-sub">Ýörite arzanlanan harytlar — amatly bahalar we düşündirişler!</div>
     </div>
+
+    <section class="admin-panel" id="adminPanel">
+      <h3 style="margin: 0 0 10px;">Haryt / Gök önüm goşmak we üýtgetmek</h3>
+      <div class="form-field">
+        <label for="admTitle">Ady</label>
+        <input type="text" id="admTitle" placeholder="Meselem: Pomidor täze" />
+      </div>
+      <div class="form-field">
+        <label for="admCategory">Bölüm</label>
+        <select id="admCategory"></select>
+      </div>
+      <div class="form-field">
+        <label for="admPrice">Baha (TMT)</label>
+        <input type="number" step="0.1" id="admPrice" placeholder="12.5" />
+      </div>
+      <div class="form-field">
+        <label for="admOldPrice">Köne baha (arzanlaşyk bar bolsa)</label>
+        <input type="number" step="0.1" id="admOldPrice" placeholder="15" />
+      </div>
+      <div class="form-field">
+        <label for="admImage">Suratyň salgysy (URL)</label>
+        <input type="text" id="admImage" placeholder="https://..." />
+      </div>
+      <div class="form-field">
+        <label for="admDesc">Düşündirişi</label>
+        <textarea id="admDesc" rows="2" placeholder="Harydyň hili, agramy ýa-da ulanylyş düşündirişi..."></textarea>
+      </div>
+      <label style="display:flex; align-items:center; gap:6px; font-size:13px; margin-bottom:10px;">
+        <input type="checkbox" id="admIsDeal" checked />
+        <span>Arzan bölümde görkez</span>
+      </label>
+      <button type="button" class="order-btn" id="saveProductBtn">Sanawa goş / Täzele</button>
+      <button type="button" class="order-btn" id="copyJsonBtn" style="background:#1565c0;">products.json koduny göçür (GitHub üçin)</button>
+      <pre id="exportedJsonBox" style="display:none; background:#f4f6f5; padding:10px; border-radius:8px; margin-top:10px; font-size:11px; white-space:pre-wrap; max-height:220px; overflow:auto;"></pre>
+    </section>
 
     <div class="products-grid" id="productsGrid"></div>
 
     <div class="cart-panel" id="cartPanel">
-      <h3 style="margin: 0 0 10px;">Sebediňiz</h3>
+      <div class="cart-header-row">
+        <h3 style="margin: 0;">Sebediňiz</h3>
+        <button type="button" class="clear-cart-btn" id="clearCartBtn">Sebedi arassala</button>
+      </div>
       <div id="cartItemsBox"></div>
       <div style="margin-top: 10px; font-size: 16px; font-weight: 800;" id="cartTotalBox">Jemi: 0 TMT</div>
       <button type="button" class="order-btn" id="checkoutBtn">Sargydy taýýarla (Tekst)</button>
       <pre id="orderSummaryText" style="display:none; background:#f4f6f5; padding:10px; border-radius:8px; margin-top:10px; font-size:12px; white-space:pre-wrap;"></pre>
     </div>
   </main>
-
-    <nav class="bottom-bar">
+  <nav class="bottom-bar">
     <button type="button" class="b-btn" onclick="location.href='index.html'">
       <span>⌂</span>
       <span>Baş sahypa</span>
@@ -357,11 +476,20 @@
   </nav>
 
   <script>
+    const PLACEHOLDER_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+        <rect width="240" height="240" rx="16" fill="#eef3f0"/>
+        <circle cx="120" cy="105" r="34" fill="#c8d6ce"/>
+        <path d="M62 178c14-26 38-38 58-38s44 12 58 38" fill="#c8d6ce"/>
+        <text x="120" y="212" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#5c6f65">Surat ýok</text>
+      </svg>
+    `);
+
     const FALLBACK_PRODUCTS = [
-      { id: "p1", title: "Alma gyzyl Eýran", category: "Miweler", price: 14.5, oldPrice: 18, discountPercent: 19, isDeal: true, unit: "1 kg • TMT", image: "https://images.unsplash.com/photo-1567306226416-28f0eb2c62c1?w=500" },
-      { id: "p2", title: "Ananas (Hytaý) 1 sany", category: "Miweler", price: 36, oldPrice: 0, discountPercent: 0, isDeal: false, unit: "1 sany • TMT", image: "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=500" },
-      { id: "p3", title: "Käşir täze hasyl", category: "Göknar", price: 6.5, oldPrice: 9.2, discountPercent: 29, isDeal: true, unit: "1 kg • TMT", image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=500" },
-      { id: "p4", title: "Hyýar täze", category: "Göknar", price: 8, oldPrice: 10, discountPercent: 20, isDeal: true, unit: "1 kg • TMT", image: "https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?w=500" }
+      { id: "p1", title: "Käşir täze hasyl", description: "Täze ýygnalan, süýji we şireli gök önüm.", category: "Göknar", price: 6.5, oldPrice: 9.2, discountPercent: 29, isDeal: true, unit: "1 kg • TMT", image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=600" },
+      { id: "p2", title: "Hyýar täze", description: "Ýylyşhana we açyk meýdan hasyly, çygly we ýumşak.", category: "Göknar", price: 8, oldPrice: 10, discountPercent: 20, isDeal: true, unit: "1 kg • TMT", image: "https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?w=600" },
+      { id: "p3", title: "Alma gyzyl Eýran", description: "Gyzyl, şireli we ysly alma.", category: "Miweler", price: 14.5, oldPrice: 18, discountPercent: 19, isDeal: true, unit: "1 kg • TMT", image: "https://images.unsplash.com/photo-1567306226416-28f0eb2c62c1?w=600" },
+      { id: "p4", title: "Ananas 1 sany", description: "Täze getirilen ananas, 1 sany.", category: "Miweler", price: 36, oldPrice: 0, discountPercent: 0, isDeal: false, unit: "1 sany • TMT", image: "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=600" }
     ];
 
     const DEFAULT_CATEGORIES = ["Arzan", "Ählisi", "Miweler", "Nar", "Göknar", "Halanlarym"];
@@ -372,6 +500,14 @@
     let sortAsc = true;
     let favorites = JSON.parse(localStorage.getItem("shop_favs_v1") || "[]");
     let cart = JSON.parse(localStorage.getItem("shop_cart_v1") || "{}");
+
+    function fillAdminCategorySelect() {
+      const sel = document.getElementById("admCategory");
+      if (!sel) return;
+      const selectable = categories.filter(c => !["arzan", "ählisi", "halanlarym"].includes(c.toLowerCase()));
+      const list = selectable.length ? selectable : ["Göknar", "Miweler", "Nar"];
+      sel.innerHTML = list.map(c => `<option value="${c}">${c}</option>`).join("");
+    }
 
     function renderCatTabs() {
       const tabsEl = document.getElementById("catTabs");
@@ -396,6 +532,8 @@
 
         tabsEl.appendChild(btn);
       });
+
+      fillAdminCategorySelect();
     }
 
     async function loadCategories() {
@@ -419,17 +557,48 @@
     }
 
     function updateCartBadge() {
-      const totalQty = Object.values(cart).reduce((acc, item) => acc + item.qty, 0);
+      const totalQty = Object.values(cart).reduce((acc, item) => acc + (Number(item.qty) || 0), 0);
       document.getElementById("cartCountBadge").textContent = totalQty;
     }
 
-    function addToCart(p) {
-      if (!cart[p.id]) {
-        cart[p.id] = { id: p.id, title: p.title, price: Number(p.price) || 0, qty: 0 };
+    function changeQty(id, delta, productObj = null) {
+      const current = cart[id];
+      if (!current && delta > 0 && productObj) {
+        cart[id] = {
+          id: productObj.id,
+          title: productObj.title,
+          price: Number(productObj.price) || 0,
+          qty: delta
+        };
+      } else if (current) {
+        const nextQty = (Number(current.qty) || 0) + delta;
+        if (nextQty <= 0) {
+          delete cart[id];
+        } else {
+          current.qty = nextQty;
+        }
       }
-      cart[p.id].qty += 1;
       saveState();
       renderCart();
+    }
+
+    function removeFromCart(id) {
+      if (cart[id]) {
+        delete cart[id];
+        saveState();
+        renderCart();
+      }
+    }
+
+    function clearCart() {
+      cart = {};
+      saveState();
+      renderCart();
+      const pre = document.getElementById("orderSummaryText");
+      if (pre) {
+        pre.style.display = "none";
+        pre.textContent = "";
+      }
     }
 
     function toggleFav(id) {
@@ -450,7 +619,10 @@
       banner.classList.toggle("show", activeCat.toLowerCase() === "arzan");
 
       let list = products.filter(p => {
-        const matchSearch = !q || (p.title || "").toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q);
+        const matchSearch = !q ||
+          (p.title || "").toLowerCase().includes(q) ||
+          (p.description || "").toLowerCase().includes(q) ||
+          (p.category || "").toLowerCase().includes(q);
         if (!matchSearch) return false;
         if (activeCat.toLowerCase() === "ählisi") return true;
         if (activeCat.toLowerCase() === "arzan") return Boolean(p.isDeal) || Number(p.discountPercent) > 0 || (p.category || "").toLowerCase() === "arzan";
@@ -474,14 +646,16 @@
         const ribbonHtml = disc > 0 ? `<div class="ribbon-discount">-${disc}%</div>` : "";
         const isFav = favorites.includes(p.id);
         const oldPriceHtml = Number(p.oldPrice) > Number(p.price) ? `<span class="price-old">${p.oldPrice} TMT</span>` : "";
+        const imgSrc = p.image || PLACEHOLDER_IMG;
 
         card.innerHTML = `
           ${ribbonHtml}
           <button type="button" class="fav-btn ${isFav ? "active" : ""}" aria-label="Halanlar">${isFav ? "♥" : "♡"}</button>
           <div class="product-img-wrap">
-            <img src="${p.image || ""}" alt="${p.title || "Haryt"}" loading="lazy" />
+            <img src="${imgSrc}" alt="${p.title || "Haryt"}" loading="lazy" />
           </div>
           <div class="product-title">${p.title || "Haryt"}</div>
+          <div class="product-desc">${p.description || ""}</div>
           <div class="product-unit">${p.unit || "TMT"}</div>
           <div class="product-bottom">
             <div><span class="price-main">${p.price} TMT</span>${oldPriceHtml}</div>
@@ -489,8 +663,15 @@
           </div>
         `;
 
+        const imgEl = card.querySelector("img");
+        imgEl.addEventListener("error", () => {
+          if (imgEl.src !== PLACEHOLDER_IMG) {
+            imgEl.src = PLACEHOLDER_IMG;
+          }
+        });
+
         card.querySelector(".fav-btn").addEventListener("click", () => toggleFav(p.id));
-        card.querySelector(".plus-btn").addEventListener("click", () => addToCart(p));
+        card.querySelector(".plus-btn").addEventListener("click", () => changeQty(p.id, 1, p));
         grid.appendChild(card);
       });
     }
@@ -503,20 +684,35 @@
       let sum = 0;
 
       if (!items.length) {
-        box.innerHTML = `<div style="color:var(--muted); font-size:13px;">Sebet boş.</div>`;
+        box.innerHTML = `<div style="color:var(--muted); font-size:13px;">Sebet boş. Harytlaryň ýanyndaky "+" düwmesi bilen goşup bilersiňiz.</div>`;
         totalBox.textContent = "Jemi: 0 TMT";
         return;
       }
 
       items.forEach(item => {
-        const lineSum = item.price * item.qty;
+        const qty = Number(item.qty) || 0;
+        const price = Number(item.price) || 0;
+        const lineSum = price * qty;
         sum += lineSum;
+
         const row = document.createElement("div");
         row.className = "cart-row";
         row.innerHTML = `
-          <div><strong>${item.title}</strong><br><small>${item.qty} sany × ${item.price} TMT</small></div>
-          <div><strong>${lineSum} TMT</strong></div>
+          <div style="flex:1; min-width:0;">
+            <strong>${item.title}</strong><br>
+            <small style="color:var(--muted);">${price} TMT • Jemi: ${lineSum.toFixed(2)} TMT</small>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn dec" title="Azalt">−</button>
+            <span class="qty-val">${qty}</span>
+            <button type="button" class="qty-btn inc" title="Köpelt">+</button>
+            <button type="button" class="qty-btn rem" title="Aýyr">×</button>
+          </div>
         `;
+
+        row.querySelector(".dec").addEventListener("click", () => changeQty(item.id, -1));
+        row.querySelector(".inc").addEventListener("click", () => changeQty(item.id, 1));
+        row.querySelector(".rem").addEventListener("click", () => removeFromCart(item.id));
         box.appendChild(row);
       });
 
@@ -538,11 +734,63 @@
       renderCart();
     }
 
+    document.getElementById("toggleAdminBtn").addEventListener("click", () => {
+      document.getElementById("adminPanel").classList.toggle("show");
+    });
+
+    document.getElementById("saveProductBtn").addEventListener("click", () => {
+      const title = document.getElementById("admTitle").value.trim();
+      const category = document.getElementById("admCategory").value;
+      const price = Number(document.getElementById("admPrice").value);
+      const oldPrice = Number(document.getElementById("admOldPrice").value) || 0;
+      const image = document.getElementById("admImage").value.trim() || PLACEHOLDER_IMG;
+      const description = document.getElementById("admDesc").value.trim();
+      const isDeal = document.getElementById("admIsDeal").checked;
+
+      if (!title || !price) return;
+
+      const discountPercent = oldPrice > price ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
+      const existingIdx = products.findIndex(p => (p.title || "").toLowerCase() === title.toLowerCase());
+      const itemObj = {
+        id: existingIdx >= 0 ? products[existingIdx].id : "p_" + Date.now(),
+        title,
+        description,
+        category,
+        price,
+        oldPrice,
+        discountPercent,
+        isDeal,
+        unit: "TMT",
+        image
+      };
+
+      if (existingIdx >= 0) {
+        products[existingIdx] = itemObj;
+      } else {
+        products.push(itemObj);
+      }
+
+      renderProducts();
+      const box = document.getElementById("exportedJsonBox");
+      box.style.display = "block";
+      box.textContent = JSON.stringify(products, null, 2);
+    });
+
+    document.getElementById("copyJsonBtn").addEventListener("click", () => {
+      const box = document.getElementById("exportedJsonBox");
+      box.style.display = "block";
+      box.textContent = JSON.stringify(products, null, 2);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(box.textContent).catch(() => {});
+      }
+    });
+
     document.getElementById("shopSearchInput").addEventListener("input", renderProducts);
     document.getElementById("sortPriceBtn").addEventListener("click", () => {
       sortAsc = !sortAsc;
       renderProducts();
     });
+    document.getElementById("clearCartBtn").addEventListener("click", clearCart);
 
     document.getElementById("navCartBtn").addEventListener("click", () => {
       document.getElementById("productsGrid").style.display = "none";
@@ -571,7 +819,7 @@
       let lines = ["Täze sargyt:", ""];
       let sum = 0;
       items.forEach(i => {
-        const s = i.price * i.qty;
+        const s = (Number(i.price) || 0) * (Number(i.qty) || 0);
         sum += s;
         lines.push(`• ${i.title} — ${i.qty} sany (${s.toFixed(2)} TMT)`);
       });
@@ -585,4 +833,3 @@
   </script>
 </body>
 </html>
-  
