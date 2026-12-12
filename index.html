@@ -27,57 +27,19 @@
     .top-bar {
       background: #4caf50;
       color: #ffffff;
-      padding: 10px 14px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       position: sticky;
       top: 0;
       z-index: 30;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand-trophy {
-      font-size: 22px;
-      line-height: 1;
-    }
     .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .plus-circle {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-      border: none;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .icon-btn {
-      background: transparent;
-      border: none;
-      color: #ffffff;
       font-size: 18px;
-      cursor: pointer;
-      padding: 2px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
     }
 
     .container {
@@ -86,28 +48,60 @@
       padding: 12px;
     }
 
-    .reminder-banner {
+    .feature-panel {
       display: none;
-      background: #fff8e1;
-      border: 1px solid #ffe082;
-      color: #4e342e;
-      border-radius: 12px;
-      padding: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
       margin-bottom: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
-    .reminder-banner.show {
-      display: flex;
+    .feature-panel.show {
+      display: block;
     }
-    .reminder-close {
-      background: transparent;
-      border: none;
+    .feature-panel h3 {
+      margin: 0 0 10px;
       font-size: 16px;
-      color: #6d4c41;
+    }
+    .field-group {
+      margin-bottom: 10px;
+    }
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+    .field-group input, .field-group select, .field-group textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .primary-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .secondary-btn {
+      background: #eef3f0;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -289,12 +283,6 @@
     .channel-body {
       padding: 12px;
     }
-    .channel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
     .channel-name {
       font-size: 16px;
       font-weight: 800;
@@ -353,24 +341,66 @@
 </head>
 <body>
   <header class="top-bar">
-    <div class="brand-wrap">
-      <div class="brand-trophy">🏆</div>
-      <div class="brand-title">
-        <span>Master</span>
-        <button type="button" class="plus-circle" id="quickShopBtn" title="Söwda bölümi">+</button>
-      </div>
-    </div>
-    <div class="top-actions">
-      <button type="button" class="icon-btn" id="shareBtn" title="Paýlaş">⤴</button>
-      <button type="button" class="icon-btn" id="notifBtn" title="Bildirişler">🔔</button>
-    </div>
+    <div class="brand-title">Master</div>
   </header>
 
   <main class="container">
-    <div class="reminder-banner" id="reminderBanner">
-      <span id="reminderText"></span>
-      <button type="button" class="reminder-close" id="closeReminderBtn" title="Ýap">×</button>
-    </div>
+    <section class="feature-panel" id="searchPanel">
+      <h3>Gözleg</h3>
+      <div class="field-group">
+        <input type="text" id="globalSearchInput" placeholder="Wideo, kanal ýa-da haryt gözläň..." />
+      </div>
+      <div id="searchResultsBox" style="font-size:13px; color:var(--muted);">Gözlemek üçin söz ýazyň.</div>
+    </section>
+
+    <section class="feature-panel" id="addSuggestPanel">
+      <h3>Admine ssylka iber (Goşmak)</h3>
+      <div class="field-group">
+        <label for="suggestTitle">Ady / Bölümi</label>
+        <input type="text" id="suggestTitle" placeholder="Meselem: Täze wideo ýa-da haryt" />
+      </div>
+      <div class="field-group">
+        <label for="suggestUrl">Ssylka (URL)</label>
+        <input type="url" id="suggestUrl" placeholder="https://..." />
+      </div>
+      <div class="field-group">
+        <label for="suggestNote">Admine bellik</label>
+        <textarea id="suggestNote" rows="2" placeholder="Admin görüp islese goşar ýaly gysgaça bellik..."></textarea>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="primary-btn" id="prepareAdminMsgBtn">Admine ugratmak üçin taýýarla</button>
+        <button type="button" class="secondary-btn" id="copyAdminMsgBtn">Teksti göçür</button>
+      </div>
+      <pre id="adminSuggestionOutput" style="display:none; background:#f4f6f5; padding:10px; border-radius:8px; margin-top:10px; font-size:12px; white-space:pre-wrap;"></pre>
+    </section>
+
+    <section class="feature-panel" id="profilePanel">
+      <h3>Meniň profilim</h3>
+      <div class="field-group">
+        <label for="profileNameInput">Ulanyjynyň ady</label>
+        <input type="text" id="profileNameInput" placeholder="Adyňyzy ýazyň" />
+      </div>
+      <div class="field-group">
+        <label for="profileCitySelect">Saýlanan şäher</label>
+        <select id="profileCitySelect">
+          <option value="Mary">Mary</option>
+          <option value="Aşgabat">Aşgabat</option>
+          <option value="Lebap">Lebap</option>
+          <option value="Daşoguz">Daşoguz</option>
+          <option value="Balkan">Balkan</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label for="profileBioInput">Şahsy bellik</label>
+        <input type="text" id="profileBioInput" placeholder="Gysgaça bellik..." />
+      </div>
+      <div id="profileStatsBox" style="font-size:13px; color:var(--muted); margin-bottom:10px;"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="primary-btn" id="saveProfileBtn">Profili ýatda sakla</button>
+        <button type="button" class="secondary-btn" id="enablePushBtn">Telefon bildirişini aç</button>
+      </div>
+      <div id="profileSavedStatus" style="font-size:12px; color:var(--accent); font-weight:700; margin-top:8px;"></div>
+    </section>
 
     <section class="weather-card">
       <div class="weather-top">
@@ -413,23 +443,23 @@
     </div>
   </main>
   <nav class="bottom-nav">
-    <button type="button" class="nav-item active" data-nav="home">
+    <button type="button" class="nav-item active" data-nav="home" id="navHomeBtn">
       <span>⌂</span>
       <span>Esasy</span>
     </button>
-    <button type="button" class="nav-item" data-nav="search">
+    <button type="button" class="nav-item" data-nav="search" id="navSearchBtn">
       <span>⌕</span>
       <span>Gözleg</span>
     </button>
-    <button type="button" class="nav-item" data-nav="shop">
+    <button type="button" class="nav-item" data-nav="add" id="navAddBtn">
       <span>+</span>
       <span>Goşmak</span>
     </button>
-    <button type="button" class="nav-item" data-nav="info">
-      <span>✉</span>
-      <span>Maslahat</span>
+    <button type="button" class="nav-item" data-nav="refresh" id="navRefreshBtn">
+      <span>↻</span>
+      <span>Refresh</span>
     </button>
-    <button type="button" class="nav-item" data-nav="profile">
+    <button type="button" class="nav-item" data-nav="profile" id="navProfileBtn">
       <span>◎</span>
       <span>Profil</span>
     </button>
@@ -459,41 +489,57 @@
 
     let videos = [];
     let channels = [];
+    let products = [];
     let currentTheme = "Ählisi";
     let activeVideo = null;
-    let reminderIndex = 0;
+    let swRegistration = null;
 
-    function showReminder(msg, sendPush = false) {
-      const banner = document.getElementById("reminderBanner");
-      const textEl = document.getElementById("reminderText");
-      if (!banner || !textEl) return;
-      textEl.textContent = msg;
-      banner.classList.add("show");
+    let profile = JSON.parse(localStorage.getItem("master_profile_v1") || "null") || {
+      name: "Ulanyjy",
+      city: "Mary",
+      bio: ""
+    };
 
-      if (sendPush && "Notification" in window && Notification.permission === "granted") {
+    async function registerServiceWorkerAndNotify() {
+      if ("serviceWorker" in navigator) {
         try {
-          new Notification("Master", { body: msg });
+          swRegistration = await navigator.serviceWorker.register("./sw.js");
+        } catch (_) {}
+      }
+
+      const now = new Date();
+      const todayKey = now.toISOString().slice(0, 10);
+      const slot = now.getHours() < 13 ? 1 : 2;
+      const key = `master_push_sent_${todayKey}_${slot}`;
+
+      if (!localStorage.getItem(key) && "Notification" in window && Notification.permission === "granted") {
+        localStorage.setItem(key, "1");
+        triggerPhoneNotification(slot);
+      }
+    }
+
+    function triggerPhoneNotification(slot) {
+      const msg = slot === 2 ? REMINDER_2 : REMINDER_1;
+      if (swRegistration && swRegistration.active) {
+        swRegistration.active.postMessage({ type: "SHOW_REMINDER", slot });
+      } else if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification("Master", { body: msg, tag: "master-daily-slot-" + slot });
         } catch (_) {}
       }
     }
 
-    function initDailyReminders() {
-      const now = new Date();
-      const todayKey = now.toISOString().slice(0, 10);
-      const slot = now.getHours() < 14 ? "slot1" : "slot2";
-      const storageKey = `master_rem_${todayKey}_${slot}`;
-      const msg = slot === "slot1" ? REMINDER_1 : REMINDER_2;
-      reminderIndex = slot === "slot1" ? 0 : 1;
-
-      if ("Notification" in window && Notification.permission === "default") {
-        Notification.requestPermission().catch(() => {});
+    async function requestPushPermission() {
+      if (!("Notification" in window)) {
+        document.getElementById("profileSavedStatus").textContent = "Bu brauzer bildirişleri goldamaýar.";
+        return;
       }
-
-      if (!localStorage.getItem(storageKey)) {
-        localStorage.setItem(storageKey, "1");
-        showReminder(msg, true);
+      const perm = await Notification.requestPermission();
+      if (perm === "granted") {
+        document.getElementById("profileSavedStatus").textContent = "Telefon bildirişleri açyldy.";
+        triggerPhoneNotification(1);
       } else {
-        showReminder(msg, false);
+        document.getElementById("profileSavedStatus").textContent = "Bildirişe rugsat berilmedi.";
       }
     }
 
@@ -672,9 +718,7 @@
         card.innerHTML = `
           <img class="channel-cover" src="${cover}" alt="${name}" loading="lazy" />
           <div class="channel-body">
-            <div class="channel-header">
-              <div class="channel-name">${name}</div>
-            </div>
+            <div class="channel-name">${name}</div>
             <div class="channel-desc">${ch.description || ch.category || ""}</div>
             <div class="channel-open-panel" id="chPanel-${index}">
               <div><strong>${name} bölümi açyk</strong> — täzelikler we synlar şu ýerde elýeter.</div>
@@ -690,42 +734,130 @@
       });
     }
 
-    document.getElementById("closeReminderBtn").addEventListener("click", () => {
-      document.getElementById("reminderBanner").classList.remove("show");
-    });
-
-    document.getElementById("citySelect").addEventListener("change", loadWeather);
-    document.getElementById("quickShopBtn").addEventListener("click", () => {
-      location.href = "shop.html";
-    });
-    document.getElementById("shareBtn").addEventListener("click", () => {
-      if (navigator.share) {
-        navigator.share({ title: "Master", url: location.href }).catch(() => {});
-      }
-    });
-    document.getElementById("notifBtn").addEventListener("click", () => {
-      const nextMsg = reminderIndex === 0 ? REMINDER_2 : REMINDER_1;
-      reminderIndex = reminderIndex === 0 ? 1 : 0;
-      showReminder(nextMsg, true);
-    });
-
-    document.querySelectorAll(".nav-item").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-nav");
-        if (target === "shop") {
-          location.href = "shop.html";
-          return;
+    async function loadProductsQuietly() {
+      try {
+        const res = await fetch("products.json?_=" + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) products = data;
         }
-        document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-        btn.classList.add("active");
+      } catch (_) {}
+    }
+
+    function runGlobalSearch() {
+      const q = document.getElementById("globalSearchInput").value.trim().toLowerCase();
+      const out = document.getElementById("searchResultsBox");
+      if (!q) {
+        out.textContent = "Gözlemek üçin söz ýazyň.";
+        return;
+      }
+      const vMatches = videos.filter(v => (v.title || "").toLowerCase().includes(q) || (v.theme || "").toLowerCase().includes(q));
+      const cMatches = channels.filter(c => (c.name || "").toLowerCase().includes(q) || (c.description || "").toLowerCase().includes(q));
+      const pMatches = products.filter(p => (p.title || "").toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q));
+
+      let html = "";
+      if (vMatches.length) {
+        html += `<div><strong>Wideolar (${vMatches.length}):</strong> ${vMatches.map(v => v.title).join(", ")}</div>`;
+      }
+      if (cMatches.length) {
+        html += `<div style="margin-top:6px;"><strong>Kanallar (${cMatches.length}):</strong> ${cMatches.map(c => c.name).join(", ")}</div>`;
+      }
+      if (pMatches.length) {
+        html += `<div style="margin-top:6px;"><strong>Harytlar (${pMatches.length}):</strong> ${pMatches.map(p => `${p.title} (${p.price} TMT)`).join(", ")}</div>`;
+      }
+      out.innerHTML = html || "Gözlege laýyk netije tapylmady.";
+    }
+
+    function renderProfileForm() {
+      document.getElementById("profileNameInput").value = profile.name || "";
+      document.getElementById("profileCitySelect").value = profile.city || "Mary";
+      document.getElementById("profileBioInput").value = profile.bio || "";
+      const favs = JSON.parse(localStorage.getItem("shop_favs_v1") || "[]");
+      const cart = JSON.parse(localStorage.getItem("shop_cart_v1") || "{}");
+      const cartCount = Object.values(cart).reduce((a, b) => a + (Number(b.qty) || 0), 0);
+      document.getElementById("profileStatsBox").textContent = `Halan harytlar: ${favs.length} • Sebetde: ${cartCount} sany`;
+    }
+
+    function setActivePanel(panelId, navName) {
+      ["searchPanel", "addSuggestPanel", "profilePanel"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("show", id === panelId);
       });
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-nav") === navName);
+      });
+    }
+
+    document.getElementById("citySelect").addEventListener("change", () => {
+      profile.city = document.getElementById("citySelect").value;
+      localStorage.setItem("master_profile_v1", JSON.stringify(profile));
+      loadWeather();
     });
 
-    initDailyReminders();
+    document.getElementById("globalSearchInput").addEventListener("input", runGlobalSearch);
+
+    document.getElementById("prepareAdminMsgBtn").addEventListener("click", () => {
+      const title = document.getElementById("suggestTitle").value.trim() || "Täze teklib";
+      const url = document.getElementById("suggestUrl").value.trim();
+      const note = document.getElementById("suggestNote").value.trim();
+      const text = `Admine teklib (Master):\nAdy: ${title}\nSsylka: ${url || "görkezilmedik"}\nBellik: ${note || "-"}`;
+      const out = document.getElementById("adminSuggestionOutput");
+      out.style.display = "block";
+      out.textContent = text;
+    });
+
+    document.getElementById("copyAdminMsgBtn").addEventListener("click", () => {
+      const out = document.getElementById("adminSuggestionOutput");
+      if (!out.textContent) return;
+      if (navigator.clipboard) navigator.clipboard.writeText(out.textContent).catch(() => {});
+    });
+
+    document.getElementById("saveProfileBtn").addEventListener("click", () => {
+      profile.name = document.getElementById("profileNameInput").value.trim() || "Ulanyjy";
+      profile.city = document.getElementById("profileCitySelect").value || "Mary";
+      profile.bio = document.getElementById("profileBioInput").value.trim();
+      localStorage.setItem("master_profile_v1", JSON.stringify(profile));
+      document.getElementById("citySelect").value = profile.city;
+      loadWeather();
+      renderProfileForm();
+      document.getElementById("profileSavedStatus").textContent = "Profil ýatda saklandy.";
+    });
+
+    document.getElementById("enablePushBtn").addEventListener("click", requestPushPermission);
+
+    document.getElementById("navHomeBtn").addEventListener("click", () => {
+      setActivePanel(null, "home");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("navSearchBtn").addEventListener("click", () => {
+      setActivePanel("searchPanel", "search");
+      document.getElementById("globalSearchInput").focus();
+    });
+
+    document.getElementById("navAddBtn").addEventListener("click", () => {
+      setActivePanel("addSuggestPanel", "add");
+    });
+
+    document.getElementById("navRefreshBtn").addEventListener("click", async () => {
+      document.getElementById("navRefreshBtn").classList.add("active");
+      await Promise.all([loadWeather(), loadVideos(), loadChannels(), loadProductsQuietly()]);
+      setActivePanel(null, "home");
+    });
+
+    document.getElementById("navProfileBtn").addEventListener("click", () => {
+      renderProfileForm();
+      setActivePanel("profilePanel", "profile");
+    });
+
+    document.getElementById("citySelect").value = profile.city || "Mary";
     renderChips();
     loadWeather();
     loadVideos();
     loadChannels();
+    loadProductsQuietly();
+    renderProfileForm();
+    registerServiceWorkerAndNotify();
   </script>
 </body>
 </html>
