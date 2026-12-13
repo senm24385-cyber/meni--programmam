@@ -1,14 +1,15 @@
 [
-    {
+  {
     "title": "Göni efir",
     "theme": "Göni efir",
     "youtubeId": "qpP8ssCkQ3Q",
     "url": "https://www.youtube.com/live/qpP8ssCkQ3Q?si=cAbZCokaVyv1Xwwz"
-    }
+  },
   {
     "title": "Öýde ýeke özi",
     "theme": "uky",
-    "url": "https://youtu.be/b2sVGXN1-9s?si=PNm_m8Fh-1qaCqJD"
+    "youtubeId": "b2sVGXNt-9s",
+    "url": "https://youtu.be/b2sVGXNt-9s?si=PNm_m8Fh-1qaCqJD"
   },
   {
     "title": "Futbol syn we maksatlar",
