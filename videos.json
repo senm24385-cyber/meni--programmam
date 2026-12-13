@@ -1,13 +1,15 @@
-[{"title": "FIFA kanaly", "theme": "futbol", "url": "https://www.youtube.com/playlist?list=UUpcTrCXblq78GZrTUTLWeBw"},
-  {"title": "Başga wideo", "theme": "uky", "url": "https://youtu.be/ZZXjX0okA1U?si=yZYMCWTl1JgKOxCc"}
-    {"title": "world wrestling entertainment", "theme": "gyzykly", "url": "https://youtube.com/@wwe?si=ig7FVx_lRY9BxWc1"}
-]
 [
+  {
+    "title": "Başga wideo",
+    "theme": "uky",
+    "youtubeId": "ZZXjX0okA1U",
+    "url": "https://youtu.be/ZZXjX0okA1U?si=yZYMCWTl1JgKOxCc"
+  },
   {
     "title": "Futbol syn we maksatlar",
     "theme": "Futbol",
-    "youtubeId": "dQw4w9WgXcQ",
-    "url": "https://youtu.be/b2sVGXN1-9s?si=1Mp4QlAwIOA0GibY"
+    "youtubeId": "b2sVGXNt-9s",
+    "url": "https://youtu.be/b2sVGXNt-9s?si=1Mp4q1AwIOA0GibY"
   },
   {
     "title": "WWE gyzykly pursatlar",
