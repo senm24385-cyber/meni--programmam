@@ -3,26 +3,31 @@
     "title": "Göni efir",
     "theme": "Göni efir",
     "live": true,
-    "url": "https://www.youtube.com/live/_p1nuZLOFR8?si=Ssv-sawcjwIXu1Pl"
+    "youtubeId": "qpP8ssCkQ3Q",
+    "url": "https://www.youtube.com/live/qpP8ssCkQ3Q"
   },
   {
     "title": "Öýde ýeke özi",
     "theme": "uky",
-    "url": "https://youtu.be/b2sVGXN1-9s?si=BY6JfiybRhA4y2Bp"
+    "youtubeId": "b2sVGXNt-9s",
+    "url": "https://youtu.be/b2sVGXNt-9s"
   },
   {
     "title": "Futbol syn we maksatlar",
     "theme": "Futbol",
+    "youtubeId": "b2sVGXNt-9s",
     "url": "https://youtu.be/b2sVGXNt-9s"
   },
   {
     "title": "WWE gyzykly pursatlar",
     "theme": "Ýaryşlar",
+    "youtubeId": "jNQXAC9IVRw",
     "url": "https://youtu.be/jNQXAC9IVRw"
   },
   {
     "title": "Euronews täzelikler we maslahat",
     "theme": "Maslahatlar",
+    "youtubeId": "aqz-KE-bpKQ",
     "url": "https://youtu.be/aqz-KE-bpKQ"
   }
 ]
