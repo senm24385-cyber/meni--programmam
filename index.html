@@ -858,6 +858,87 @@
     loadProductsQuietly();
     renderProfileForm();
     registerServiceWorkerAndNotify();
+    const OFFLINE_LIMITS = {
+  videos: 50,
+  channels: 50,
+  products: 200
+};
+
+function clearOldMasterCaches(excludeKey) {
+  try {
+    const keysToRemove = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("master_cache_") && k !== excludeKey) {
+        keysToRemove.push(k);
+      }
+    }
+    // Iň köne updatedAt boýunça tertiple we öçür
+    keysToRemove.sort((a, b) => {
+      const ta = JSON.parse(localStorage.getItem(a) || "{}").updatedAt || 0;
+      const tb = JSON.parse(localStorage.getItem(b) || "{}").updatedAt || 0;
+      return ta - tb;
+    });
+    if (keysToRemove.length > 0) {
+      localStorage.removeItem(keysToRemove[0]);
+    }
+  } catch (_) {}
+}
+
+function safeSaveToLocalStorage(key, valueObj) {
+  const payload = JSON.stringify(valueObj);
+  try {
+    localStorage.setItem(key, payload);
+  } catch (_) {
+    // Ýat dolan bolsa köne keşleri öçürip täzeden synanyş
+    for (let attempt = 0; attempt < 5; attempt++) {
+      clearOldMasterCaches(key);
+      try {
+        localStorage.setItem(key, payload);
+        return;
+      } catch (e) {}
+    }
+  }
+}
+
+async function fetchJsonWithLimit(fileName, storageKey, maxItems) {
+  try {
+    const res = await fetch(`${fileName}?_=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error("Network error");
+    const data = await res.json();
+    const limited = Array.isArray(data) ? data.slice(0, maxItems) : [];
+    safeSaveToLocalStorage(storageKey, {
+      updatedAt: Date.now(),
+      items: limited
+    });
+    return limited;
+  } catch (_) {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed.items) ? parsed.items.slice(0, maxItems) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+}
+
+async function loadVideos() {
+  videos = await fetchJsonWithLimit("videos.json", "master_cache_videos_v1", OFFLINE_LIMITS.videos);
+  renderChips();
+  renderPlaylist();
+}
+
+async function loadChannels() {
+  const box = document.getElementById("channelsList");
+  channels = await fetchJsonWithLimit("channels.json", "master_cache_channels_v1", OFFLINE_LIMITS.channels);
+  // ... aşaky render kody üýtgewsiz galýar
+}
+
+async function loadProductsQuietly() {
+  products = await fetchJsonWithLimit("products.json", "master_cache_products_v1", OFFLINE_LIMITS.products);
+}
   </script>
 </body>
 </html>
