@@ -24,24 +24,6 @@
       padding-bottom: 76px;
     }
 
-    .top-bar {
-      background: #4caf50;
-      color: #ffffff;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    }
-    .brand-title {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-    }
-
     .container {
       max-width: 760px;
       margin: 0 auto;
@@ -340,10 +322,6 @@
   </style>
 </head>
 <body>
-  <header class="top-bar">
-    <div class="brand-title">Master</div>
-  </header>
-
   <main class="container">
     <section class="feature-panel" id="searchPanel">
       <h3>Gözleg</h3>
@@ -442,7 +420,7 @@
       <div style="color:var(--muted); font-size:13px;">Kanallar ýüklenýär...</div>
     </div>
   </main>
-  <nav class="bottom-nav">
+    <nav class="bottom-nav">
     <button type="button" class="nav-item active" data-nav="home" id="navHomeBtn">
       <span>⌂</span>
       <span>Esasy</span>
@@ -487,6 +465,12 @@
     const REMINDER_1 = "WWE-de gyzykly tutluşyklardan, Euronews-däki täzeliklerden habaryňyz barmy?";
     const REMINDER_2 = "Arzan bölümde bahalar arzanlaýar.";
 
+    const OFFLINE_LIMITS = {
+      videos: 50,
+      channels: 50,
+      products: 200
+    };
+
     let videos = [];
     let channels = [];
     let products = [];
@@ -500,12 +484,73 @@
       bio: ""
     };
 
-    async function registerServiceWorkerAndNotify() {
-      if ("serviceWorker" in navigator) {
-        try {
-          swRegistration = await navigator.serviceWorker.register("./sw.js");
-        } catch (_) {}
+    function clearOldMasterCaches(excludeKey) {
+      try {
+        const keysToRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith("master_cache_") && k !== excludeKey) {
+            keysToRemove.push(k);
+          }
+        }
+        keysToRemove.sort((a, b) => {
+          const ta = JSON.parse(localStorage.getItem(a) || "{}").updatedAt || 0;
+          const tb = JSON.parse(localStorage.getItem(b) || "{}").updatedAt || 0;
+          return ta - tb;
+        });
+        if (keysToRemove.length > 0) {
+          localStorage.removeItem(keysToRemove[0]);
+        }
+      } catch (_) {}
+    }
+
+    function safeSaveToLocalStorage(key, valueObj) {
+      const payload = JSON.stringify(valueObj);
+      try {
+        localStorage.setItem(key, payload);
+      } catch (_) {
+        for (let attempt = 0; attempt < 5; attempt++) {
+          clearOldMasterCaches(key);
+          try {
+            localStorage.setItem(key, payload);
+            return;
+          } catch (e) {}
+        }
       }
+    }
+
+    function readCachedJson(storageKey, maxItems) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed.items) ? parsed.items.slice(0, maxItems) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function fetchJsonWithLimit(fileName, storageKey, maxItems) {
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 3500);
+        const res = await fetch(`${fileName}?_=${Date.now()}`, { cache: "default", signal: ctrl.signal });
+        clearTimeout(t);
+        if (!res.ok) throw new Error("Network error");
+        const data = await res.json();
+        const limited = Array.isArray(data) ? data.slice(0, maxItems) : [];
+        safeSaveToLocalStorage(storageKey, { updatedAt: Date.now(), items: limited });
+        return limited;
+      } catch (_) {
+        return readCachedJson(storageKey, maxItems) || [];
+      }
+    }
+
+    async function registerServiceWorkerAndNotify() {
+      if (!("serviceWorker" in navigator)) return;
+      try {
+        swRegistration = await navigator.serviceWorker.register("./sw.js");
+      } catch (_) {}
 
       const now = new Date();
       const todayKey = now.toISOString().slice(0, 10);
@@ -565,52 +610,51 @@
       return "Kadaly";
     }
 
+    function renderWeatherData(city, data) {
+      const statusEl = document.getElementById("weatherStatus");
+      const cur = data.current || {};
+      const code = Number(cur.weather_code ?? 1);
+      document.getElementById("weatherTemp").textContent = `${Math.round(cur.temperature_2m ?? 0)}°C`;
+      document.getElementById("weatherMeta").textContent = `Ýel: ${Math.round(cur.wind_speed_10m ?? 0)} km/sag • Çyglylyk: ${Math.round(cur.relative_humidity_2m ?? 0)}%`;
+      statusEl.innerHTML = `<span>${city} • ${getWeatherText(code)}</span><button type="button" class="refresh-btn" id="refreshWeatherBtn">↻</button>`;
+      document.getElementById("refreshWeatherBtn").addEventListener("click", loadWeather);
+
+      const grid = document.getElementById("forecastGrid");
+      const daily = data.daily || {};
+      const times = daily.time || [];
+      grid.innerHTML = times.map((t, idx) => {
+        const d = new Date(t + "T00:00:00");
+        const label = idx === 0 ? "Şu gün" : (idx === 1 ? "Ertir" : DAY_NAMES[d.getDay()]);
+        const maxT = Math.round((daily.temperature_2m_max || [])[idx] ?? 0);
+        const minT = Math.round((daily.temperature_2m_min || [])[idx] ?? 0);
+        const dCode = Number((daily.weather_code || [])[idx] ?? 1);
+        return `<div class="forecast-day${idx === 0 ? " today" : ""}"><div>${label}</div><div class="forecast-icon">${getWeatherIcon(dCode)}</div><div>${maxT}°/${minT}°</div></div>`;
+      }).join("");
+    }
+
     async function loadWeather() {
       const city = document.getElementById("citySelect").value || "Mary";
       const coords = CITIES[city] || CITIES["Mary"];
-      const statusEl = document.getElementById("weatherStatus");
-      statusEl.innerHTML = `<span>Ýüklenýär...</span><button type="button" class="refresh-btn" id="refreshWeatherBtn">↻</button>`;
-      document.getElementById("refreshWeatherBtn").addEventListener("click", loadWeather);
+      const cacheKey = "master_cache_weather_" + city;
+      const cached = readCachedJson(cacheKey, 1);
+      if (cached && cached[0]) renderWeatherData(city, cached[0]);
 
       try {
         const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`;
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 7000);
-        const res = await fetch(url, { signal: controller.signal });
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 4500);
+        const res = await fetch(url, { signal: ctrl.signal });
         clearTimeout(timer);
         if (!res.ok) throw new Error();
         const data = await res.json();
-
-        const cur = data.current || {};
-        const code = Number(cur.weather_code ?? 1);
-        document.getElementById("weatherTemp").textContent = `${Math.round(cur.temperature_2m ?? 0)}°C`;
-        document.getElementById("weatherMeta").textContent = `Ýel: ${Math.round(cur.wind_speed_10m ?? 0)} km/sag • Çyglylyk: ${Math.round(cur.relative_humidity_2m ?? 0)}%`;
-        statusEl.innerHTML = `<span>${city} • ${getWeatherText(code)}</span><button type="button" class="refresh-btn" id="refreshWeatherBtn">↻</button>`;
-        document.getElementById("refreshWeatherBtn").addEventListener("click", loadWeather);
-
-        const grid = document.getElementById("forecastGrid");
-        grid.innerHTML = "";
-        const daily = data.daily || {};
-        const times = daily.time || [];
-        times.forEach((t, idx) => {
-          const d = new Date(t + "T00:00:00");
-          const label = idx === 0 ? "Şu gün" : (idx === 1 ? "Ertir" : DAY_NAMES[d.getDay()]);
-          const maxT = Math.round((daily.temperature_2m_max || [])[idx] ?? 0);
-          const minT = Math.round((daily.temperature_2m_min || [])[idx] ?? 0);
-          const dCode = Number((daily.weather_code || [])[idx] ?? 1);
-
-          const box = document.createElement("div");
-          box.className = "forecast-day" + (idx === 0 ? " today" : "");
-          box.innerHTML = `
-            <div>${label}</div>
-            <div class="forecast-icon">${getWeatherIcon(dCode)}</div>
-            <div>${maxT}°/${minT}°</div>
-          `;
-          grid.appendChild(box);
-        });
+        safeSaveToLocalStorage(cacheKey, { updatedAt: Date.now(), items: [data] });
+        renderWeatherData(city, data);
       } catch (_) {
-        statusEl.innerHTML = `<span>${city} • Maglumat elýeter däl</span><button type="button" class="refresh-btn" id="refreshWeatherBtn">↻</button>`;
-        document.getElementById("refreshWeatherBtn").addEventListener("click", loadWeather);
+        if (!cached || !cached[0]) {
+          const statusEl = document.getElementById("weatherStatus");
+          statusEl.innerHTML = `<span>${city} • Maglumat elýeter däl</span><button type="button" class="refresh-btn" id="refreshWeatherBtn">↻</button>`;
+          document.getElementById("refreshWeatherBtn").addEventListener("click", loadWeather);
+        }
       }
     }
 
@@ -644,22 +688,17 @@
       if (!urlOrId) return "";
       const s = String(urlOrId).trim();
       if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
-      const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+      const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([a-zA-Z0-9_-]{11})/);
       return m ? m[1] : "";
     }
 
-    function renderPlaylist() {
-      const list = videos.filter(v => {
-        if (currentTheme === "Ählisi") return true;
-        return (v.theme || "").toLowerCase() === currentTheme.toLowerCase();
-      });
-
+    function playVideoItem(videoObj) {
       const playerBox = document.getElementById("playerBox");
       const titleEl = document.getElementById("activeVideoTitle");
       const themeEl = document.getElementById("activeVideoTheme");
       const ytLink = document.getElementById("activeYtLink");
 
-      if (!list.length) {
+      if (!videoObj) {
         activeVideo = null;
         playerBox.innerHTML = `<div style="color:#cfd8dc; font-size:13px;">Wideo tapylmady</div>`;
         titleEl.textContent = `"${currentTheme}" boýunça wideo ýok`;
@@ -668,80 +707,83 @@
         return;
       }
 
-      activeVideo = list[0];
-      const vidId = extractYouTubeId(activeVideo.youtubeId || activeVideo.url || activeVideo.id);
-      if (vidId) {
-        playerBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${vidId}" allowfullscreen loading="lazy"></iframe>`;
-      } else {
+      const prevId = activeVideo ? extractYouTubeId(activeVideo.youtubeId || activeVideo.url || activeVideo.id) : "";
+      activeVideo = videoObj;
+      const vidId = extractYouTubeId(videoObj.youtubeId || videoObj.url || videoObj.id);
+      if (vidId && vidId !== prevId) {
+        playerBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${vidId}?rel=0&playsinline=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else if (!vidId) {
         playerBox.innerHTML = `<div style="color:#cfd8dc; font-size:13px;">YouTube salgysy barlanylýar</div>`;
       }
-      titleEl.textContent = activeVideo.title || "Wideo";
-      themeEl.textContent = activeVideo.theme || currentTheme;
-      ytLink.href = vidId ? `https://youtu.be/${vidId}` : (activeVideo.url || "https://youtube.com");
+
+      const liveTag = videoObj.live ? " 🔴 GÖNI EFIR" : "";
+      titleEl.textContent = (videoObj.title || "Wideo") + liveTag;
+      themeEl.textContent = videoObj.theme || currentTheme;
+      ytLink.href = videoObj.url || (vidId ? `https://youtu.be/${vidId}` : "https://youtube.com");
     }
 
-    async function loadVideos() {
-      try {
-        const res = await fetch("videos.json?_=" + Date.now());
-        if (!res.ok) throw new Error();
-        const data = await res.json();
-        videos = Array.isArray(data) ? data : [];
-      } catch (_) {
-        videos = [];
-      }
-      renderChips();
-      renderPlaylist();
+    function renderPlaylist() {
+      const list = videos.filter(v => currentTheme === "Ählisi" || (v.theme || "").toLowerCase() === currentTheme.toLowerCase());
+      playVideoItem(list[0] || null);
     }
 
-    async function loadChannels() {
+    function renderChannelsList() {
       const box = document.getElementById("channelsList");
-      try {
-        const res = await fetch("channels.json?_=" + Date.now());
-        if (!res.ok) throw new Error();
-        const data = await res.json();
-        channels = Array.isArray(data) ? data : [];
-      } catch (_) {
-        channels = [];
-      }
-
       if (!channels.length) {
         box.innerHTML = `<div style="color:var(--muted); font-size:13px;">Kanallar tapylmady.</div>`;
         return;
       }
-
-      box.innerHTML = "";
-      channels.forEach((ch, index) => {
+      box.innerHTML = channels.map((ch, index) => {
         const name = ch.name || "Kanal";
         const cover = ch.image || ch.cover || ch.thumbnail || CHANNEL_COVERS[name] || DEFAULT_COVER;
-        const card = document.createElement("div");
-        card.className = "channel-card";
-        card.innerHTML = `
-          <img class="channel-cover" src="${cover}" alt="${name}" loading="lazy" />
-          <div class="channel-body">
-            <div class="channel-name">${name}</div>
-            <div class="channel-desc">${ch.description || ch.category || ""}</div>
-            <div class="channel-open-panel" id="chPanel-${index}">
-              <div><strong>${name} bölümi açyk</strong> — täzelikler we synlar şu ýerde elýeter.</div>
-              <a href="${ch.url || "https://youtube.com"}" target="_blank" rel="noopener">Göni ýazgylara geç →</a>
+        return `
+          <div class="channel-card">
+            <img class="channel-cover" src="${cover}" alt="${name}" loading="lazy" onerror="if(this.src!=='${DEFAULT_COVER}')this.src='${DEFAULT_COVER}'" />
+            <div class="channel-body">
+              <div class="channel-name">${name}</div>
+              <div class="channel-desc">${ch.description || ch.category || ""}</div>
+              <div class="channel-open-panel" id="chPanel-${index}">
+                <div><strong>${name} bölümi açyk</strong> — täzelikler we synlar şu ýerde elýeter.</div>
+                <a href="${ch.url || "https://youtube.com"}" target="_blank" rel="noopener">Göni ýazgylara geç →</a>
+              </div>
             </div>
           </div>
         `;
-        const img = card.querySelector("img");
-        img.addEventListener("error", () => {
-          if (img.src !== DEFAULT_COVER) img.src = DEFAULT_COVER;
-        });
-        box.appendChild(card);
-      });
+      }).join("");
+    }
+        async function loadVideos() {
+      const cached = readCachedJson("master_cache_videos_v1", OFFLINE_LIMITS.videos);
+      if (cached) {
+        videos = cached;
+        renderChips();
+        renderPlaylist();
+      }
+      const fresh = await fetchJsonWithLimit("videos.json", "master_cache_videos_v1", OFFLINE_LIMITS.videos);
+      if (fresh.length || !videos.length) {
+        videos = fresh;
+        renderChips();
+        renderPlaylist();
+      }
+    }
+
+    async function loadChannels() {
+      const cached = readCachedJson("master_cache_channels_v1", OFFLINE_LIMITS.channels);
+      if (cached) {
+        channels = cached;
+        renderChannelsList();
+      }
+      const fresh = await fetchJsonWithLimit("channels.json", "master_cache_channels_v1", OFFLINE_LIMITS.channels);
+      if (fresh.length || !channels.length) {
+        channels = fresh;
+        renderChannelsList();
+      }
     }
 
     async function loadProductsQuietly() {
-      try {
-        const res = await fetch("products.json?_=" + Date.now());
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data)) products = data;
-        }
-      } catch (_) {}
+      const cached = readCachedJson("master_cache_products_v1", OFFLINE_LIMITS.products);
+      if (cached) products = cached;
+      const fresh = await fetchJsonWithLimit("products.json", "master_cache_products_v1", OFFLINE_LIMITS.products);
+      if (fresh.length || !products.length) products = fresh;
     }
 
     function runGlobalSearch() {
@@ -756,15 +798,9 @@
       const pMatches = products.filter(p => (p.title || "").toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q));
 
       let html = "";
-      if (vMatches.length) {
-        html += `<div><strong>Wideolar (${vMatches.length}):</strong> ${vMatches.map(v => v.title).join(", ")}</div>`;
-      }
-      if (cMatches.length) {
-        html += `<div style="margin-top:6px;"><strong>Kanallar (${cMatches.length}):</strong> ${cMatches.map(c => c.name).join(", ")}</div>`;
-      }
-      if (pMatches.length) {
-        html += `<div style="margin-top:6px;"><strong>Harytlar (${pMatches.length}):</strong> ${pMatches.map(p => `${p.title} (${p.price} TMT)`).join(", ")}</div>`;
-      }
+      if (vMatches.length) html += `<div><strong>Wideolar (${vMatches.length}):</strong> ${vMatches.map(v => v.title).join(", ")}</div>`;
+      if (cMatches.length) html += `<div style="margin-top:6px;"><strong>Kanallar (${cMatches.length}):</strong> ${cMatches.map(c => c.name).join(", ")}</div>`;
+      if (pMatches.length) html += `<div style="margin-top:6px;"><strong>Harytlar (${pMatches.length}):</strong> ${pMatches.map(p => `${p.title} (${p.price} TMT)`).join(", ")}</div>`;
       out.innerHTML = html || "Gözlege laýyk netije tapylmady.";
     }
 
@@ -790,7 +826,7 @@
 
     document.getElementById("citySelect").addEventListener("change", () => {
       profile.city = document.getElementById("citySelect").value;
-      localStorage.setItem("master_profile_v1", JSON.stringify(profile));
+      safeSaveToLocalStorage("master_profile_v1", profile);
       loadWeather();
     });
 
@@ -800,23 +836,21 @@
       const title = document.getElementById("suggestTitle").value.trim() || "Täze teklib";
       const url = document.getElementById("suggestUrl").value.trim();
       const note = document.getElementById("suggestNote").value.trim();
-      const text = `Admine teklib (Master):\nAdy: ${title}\nSsylka: ${url || "görkezilmedik"}\nBellik: ${note || "-"}`;
       const out = document.getElementById("adminSuggestionOutput");
       out.style.display = "block";
-      out.textContent = text;
+      out.textContent = `Admine teklib (Master):\nAdy: ${title}\nSsylka: ${url || "görkezilmedik"}\nBellik: ${note || "-"}`;
     });
 
     document.getElementById("copyAdminMsgBtn").addEventListener("click", () => {
       const out = document.getElementById("adminSuggestionOutput");
-      if (!out.textContent) return;
-      if (navigator.clipboard) navigator.clipboard.writeText(out.textContent).catch(() => {});
+      if (out.textContent && navigator.clipboard) navigator.clipboard.writeText(out.textContent).catch(() => {});
     });
 
     document.getElementById("saveProfileBtn").addEventListener("click", () => {
       profile.name = document.getElementById("profileNameInput").value.trim() || "Ulanyjy";
       profile.city = document.getElementById("profileCitySelect").value || "Mary";
       profile.bio = document.getElementById("profileBioInput").value.trim();
-      localStorage.setItem("master_profile_v1", JSON.stringify(profile));
+      safeSaveToLocalStorage("master_profile_v1", profile);
       document.getElementById("citySelect").value = profile.city;
       loadWeather();
       renderProfileForm();
@@ -852,93 +886,9 @@
 
     document.getElementById("citySelect").value = profile.city || "Mary";
     renderChips();
-    loadWeather();
-    loadVideos();
-    loadChannels();
-    loadProductsQuietly();
+    Promise.all([loadWeather(), loadVideos(), loadChannels(), loadProductsQuietly()]);
     renderProfileForm();
     registerServiceWorkerAndNotify();
-    const OFFLINE_LIMITS = {
-  videos: 50,
-  channels: 50,
-  products: 200
-};
-
-function clearOldMasterCaches(excludeKey) {
-  try {
-    const keysToRemove = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && k.startsWith("master_cache_") && k !== excludeKey) {
-        keysToRemove.push(k);
-      }
-    }
-    // Iň köne updatedAt boýunça tertiple we öçür
-    keysToRemove.sort((a, b) => {
-      const ta = JSON.parse(localStorage.getItem(a) || "{}").updatedAt || 0;
-      const tb = JSON.parse(localStorage.getItem(b) || "{}").updatedAt || 0;
-      return ta - tb;
-    });
-    if (keysToRemove.length > 0) {
-      localStorage.removeItem(keysToRemove[0]);
-    }
-  } catch (_) {}
-}
-
-function safeSaveToLocalStorage(key, valueObj) {
-  const payload = JSON.stringify(valueObj);
-  try {
-    localStorage.setItem(key, payload);
-  } catch (_) {
-    // Ýat dolan bolsa köne keşleri öçürip täzeden synanyş
-    for (let attempt = 0; attempt < 5; attempt++) {
-      clearOldMasterCaches(key);
-      try {
-        localStorage.setItem(key, payload);
-        return;
-      } catch (e) {}
-    }
-  }
-}
-
-async function fetchJsonWithLimit(fileName, storageKey, maxItems) {
-  try {
-    const res = await fetch(`${fileName}?_=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) throw new Error("Network error");
-    const data = await res.json();
-    const limited = Array.isArray(data) ? data.slice(0, maxItems) : [];
-    safeSaveToLocalStorage(storageKey, {
-      updatedAt: Date.now(),
-      items: limited
-    });
-    return limited;
-  } catch (_) {
-    try {
-      const raw = localStorage.getItem(storageKey);
-      if (!raw) return [];
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed.items) ? parsed.items.slice(0, maxItems) : [];
-    } catch (_) {
-      return [];
-    }
-  }
-}
-
-async function loadVideos() {
-  videos = await fetchJsonWithLimit("videos.json", "master_cache_videos_v1", OFFLINE_LIMITS.videos);
-  renderChips();
-  renderPlaylist();
-}
-
-async function loadChannels() {
-  const box = document.getElementById("channelsList");
-  channels = await fetchJsonWithLimit("channels.json", "master_cache_channels_v1", OFFLINE_LIMITS.channels);
-  // ... aşaky render kody üýtgewsiz galýar
-}
-
-async function loadProductsQuietly() {
-  products = await fetchJsonWithLimit("products.json", "master_cache_products_v1", OFFLINE_LIMITS.products);
-}
   </script>
 </body>
 </html>
