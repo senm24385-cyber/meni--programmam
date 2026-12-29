@@ -58,24 +58,42 @@
       border-radius: 11px; padding: 9px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
 
+    .game-switcher { display: flex; gap: 8px; margin-bottom: 12px; }
+    .game-tab {
+      flex: 1; padding: 9px 10px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--muted); font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .game-tab.active { background: var(--accent); color: #051109; border-color: var(--accent); }
+
     .orb-hud {
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
       margin-bottom: 10px; font-size: 13px; font-weight: 800;
     }
-    .orb-badge {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px;
-    }
+    .orb-badge { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px; }
     .orb-canvas-wrap {
       position: relative; width: 100%; max-width: 380px; margin: 0 auto; aspect-ratio: 1 / 1;
       border-radius: 20px; overflow: hidden; border: 1px solid var(--border); background: #070d0a;
       cursor: pointer; touch-action: manipulation;
     }
     #orbCanvas { width: 100%; height: 100%; display: block; }
-    .orb-hook {
-      text-align: center; font-size: 12px; font-weight: 700; color: var(--gold);
-      margin-top: 10px; min-height: 18px;
-    }
+    .orb-hook { text-align: center; font-size: 12px; font-weight: 700; color: var(--gold); margin-top: 10px; min-height: 18px; }
     .orb-actions { display: flex; justify-content: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+    .rap-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .rap-hint { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .rap-slot {
+      min-height: 46px; border-radius: 12px; border: 1px dashed #3b5949; background: #0a120e;
+      display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px;
+      font-size: 20px; font-weight: 900; letter-spacing: 3px; color: var(--gold); margin-bottom: 10px;
+    }
+    .rap-letters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+    .rap-key {
+      padding: 12px 6px; border-radius: 11px; border: 1px solid var(--border);
+      background: #14221b; color: var(--text); font-size: 16px; font-weight: 900; cursor: pointer;
+    }
+    .rap-key.used { opacity: 0.35; }
+    .rap-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .rap-status { margin-top: 8px; font-size: 12px; font-weight: 700; color: #4ade80; min-height: 18px; }
 
     .weather-card {
       background: linear-gradient(135deg, #166534, #0f3d21); color: #fff;
@@ -132,22 +150,46 @@
     <div class="pulse-bar">
       <div class="pulse-pill"><div class="pulse-val" id="streakVal">1 gün</div><div class="pulse-lbl">Zynjyr</div></div>
       <div class="pulse-pill"><div class="pulse-val" id="xpVal">0 XP</div><div class="pulse-lbl">Dereje</div></div>
-      <div class="pulse-pill"><div class="pulse-val" id="bestOrbVal">0</div><div class="pulse-lbl">Orb Rekord</div></div>
+      <div class="pulse-pill"><div class="pulse-val" id="bestOrbVal">0</div><div class="pulse-lbl">Rekord</div></div>
     </div>
 
     <section class="feature-panel" id="gamePanel">
-      <h3>Orbital Rush — Ýeke Oýun</h3>
-      <div class="orb-hud">
-        <div class="orb-badge" id="orbScoreBadge">Bal: 0</div>
-        <div class="orb-badge" id="orbComboBadge" style="color:var(--gold);">Combo: ×1</div>
-        <div class="orb-badge" id="orbSoundBtn" style="cursor:pointer;">🔊 Ses: Açyk</div>
+      <div class="game-switcher">
+        <button type="button" class="game-tab active" id="tabOrbBtn">◎ Orbital Rush</button>
+        <button type="button" class="game-tab" id="tabRapBtn">🎤 Rapdan Söz Düz</button>
       </div>
-      <div class="orb-canvas-wrap" id="orbWrap">
-        <canvas id="orbCanvas" width="380" height="380"></canvas>
+
+      <div id="orbModeBox">
+        <div class="orb-hud">
+          <div class="orb-badge" id="orbScoreBadge">Bal: 0</div>
+          <div class="orb-badge" id="orbComboBadge" style="color:var(--gold);">Combo: ×1</div>
+          <div class="orb-badge" id="orbSoundBtn" style="cursor:pointer;">🔊 Ses: Açyk</div>
+        </div>
+        <div class="orb-canvas-wrap" id="orbWrap">
+          <canvas id="orbCanvas" width="380" height="380"></canvas>
+        </div>
+        <div class="orb-hook" id="orbHook">Altyn zolaga giren badyna basyň!</div>
+        <div class="orb-actions">
+          <button type="button" class="primary-btn" id="orbRestartBtn">Täzeden başla</button>
+        </div>
       </div>
-      <div class="orb-hook" id="orbHook">Altyn zolaga giren badyna ekrana basyň!</div>
-      <div class="orb-actions">
-        <button type="button" class="primary-btn" id="orbRestartBtn">Täzeden başla</button>
+
+      <div id="rapModeBox" style="display:none;">
+        <div class="rap-box">
+          <div class="rap-hud" style="display:flex; justify-content:space-between; gap:8px; margin-bottom:8px; font-size:13px; font-weight:800;">
+            <span id="rapScoreText">Rap Bal: 0</span>
+            <span id="rapPromptText" style="color:var(--gold);">Ritm: --</span>
+          </div>
+          <div class="rap-hint" id="rapHintText">Harplardan rap sözüni düzüň.</div>
+          <div class="rap-slot" id="rapSlot">---</div>
+          <div class="rap-letters" id="rapLettersGrid"></div>
+          <div class="rap-actions">
+            <button type="button" class="primary-btn" id="rapCheckBtn">Tassykla (+30 XP)</button>
+            <button type="button" class="secondary-btn" id="rapClearBtn">Arassala</button>
+            <button type="button" class="secondary-btn" id="rapNextBtn">Täze setir</button>
+          </div>
+          <div class="rap-status" id="rapStatus"></div>
+        </div>
       </div>
     </section>
 
@@ -207,7 +249,7 @@
     <button type="button" class="nav-item active" data-nav="home" id="navHomeBtn"><span>⌂</span><span>Esasy</span></button>
     <button type="button" class="nav-item" data-nav="search" id="navSearchBtn"><span>⌕</span><span>Gözleg</span></button>
     <button type="button" class="nav-item" data-nav="add" id="navAddBtn"><span>+</span><span>Goşmak</span></button>
-    <button type="button" class="nav-item" data-nav="game" id="navGameBtn"><span>◎</span><span>Orbital</span></button>
+    <button type="button" class="nav-item" data-nav="game" id="navGameBtn"><span>🎤</span><span>Oýun</span></button>
     <button type="button" class="nav-item" data-nav="refresh" id="navRefreshBtn"><span>↻</span><span>Refresh</span></button>
     <button type="button" class="nav-item" data-nav="profile" id="navProfileBtn"><span>♟</span><span>Profil</span></button>
   </nav>
@@ -333,10 +375,10 @@
     async function loadChannels() { const c = readCachedJson("master_cache_channels_v1", OFFLINE_LIMITS.channels); if (c) { channels = c; renderChannelsList(); } const f = await fetchJsonWithLimit("channels.json", "master_cache_channels_v1", OFFLINE_LIMITS.channels); if (f.length || !channels.length) { channels = f; renderChannelsList(); } }
     async function loadProductsQuietly() { const c = readCachedJson("master_cache_products_v1", OFFLINE_LIMITS.products); if (c) products = c; const f = await fetchJsonWithLimit("products.json", "master_cache_products_v1", OFFLINE_LIMITS.products); if (f.length || !products.length) products = f; }
 
-    // Orbital Rush (Ýeke oýnalýan çalt arkada)
+    // Orbital Rush
     const orbCanvas = document.getElementById("orbCanvas");
     const orbCtx = orbCanvas.getContext("2d");
-    let orbScore = 0, orbCombo = 1, orbAngle = 0, orbSpeed = 2.0, orbTargetStart = 0, orbTargetSpan = 0.56;
+    let orbScore = 0, orbCombo = 1, orbAngle = 0, orbSpeed = 2.05, orbTargetStart = 0, orbTargetSpan = 0.56;
     let orbAlive = true, orbSoundOn = true, orbFlash = 0, orbRaf = null;
     let bestOrb = Number(localStorage.getItem("master_orb_best_v1") || "0");
     let audioCtx = null;
@@ -345,107 +387,117 @@
       if (!orbSoundOn) return;
       try {
         audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type; osc.frequency.value = freq;
-        gain.gain.value = 0.08;
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = type; osc.frequency.value = freq; gain.gain.value = 0.08;
         osc.connect(gain); gain.connect(audioCtx.destination);
         osc.start(); osc.stop(audioCtx.currentTime + dur);
       } catch (_) {}
     }
-
-    function pickOrbTarget() {
-      orbTargetSpan = Math.max(0.32, 0.62 - orbScore * 0.012);
-      orbTargetStart = (orbAngle + 1.2 + Math.random() * 2.8) % (Math.PI * 2);
-    }
-
+    function pickOrbTarget() { orbTargetSpan = Math.max(0.32, 0.62 - orbScore * 0.012); orbTargetStart = (orbAngle + 1.2 + Math.random() * 2.8) % (Math.PI * 2); }
     function syncOrbHUD() {
       document.getElementById("orbScoreBadge").textContent = `Bal: ${orbScore}`;
       document.getElementById("orbComboBadge").textContent = `Combo: ×${orbCombo}`;
-      document.getElementById("bestOrbVal").textContent = String(bestOrb);
+      document.getElementById("bestOrbVal").textContent = String(Math.max(bestOrb, rapScore));
     }
-
     function resetOrbGame() {
       orbScore = 0; orbCombo = 1; orbAngle = 0; orbSpeed = 2.05; orbAlive = true; orbFlash = 0;
-      pickOrbTarget();
-      syncOrbHUD();
+      pickOrbTarget(); syncOrbHUD();
       document.getElementById("orbHook").textContent = "Altyn zolaga giren badyna basyň!";
     }
-
-    function angleDiff(a, b) {
-      let d = (a - b) % (Math.PI * 2);
-      if (d < 0) d += Math.PI * 2;
-      return d;
-    }
-
+    function angleDiff(a, b) { let d = (a - b) % (Math.PI * 2); return d < 0 ? d + Math.PI * 2 : d; }
     function hitOrb() {
       if (!orbAlive) { resetOrbGame(); return; }
-      const d = angleDiff(orbAngle, orbTargetStart);
-      if (d <= orbTargetSpan) {
+      if (angleDiff(orbAngle, orbTargetStart) <= orbTargetSpan) {
         orbCombo = Math.min(8, orbCombo + 1);
         const gained = 10 * orbCombo;
-        orbScore += gained;
-        orbSpeed = Math.min(5.4, orbSpeed + 0.14);
-        orbFlash = 1;
-        if (orbScore > bestOrb) {
-          bestOrb = orbScore;
-          localStorage.setItem("master_orb_best_v1", String(bestOrb));
-          document.getElementById("orbHook").textContent = `TÄZE REKORD: ${bestOrb}! Zynjyry saklaň!`;
-        } else {
-          document.getElementById("orbHook").textContent = `+${gained} bal · Rekorda ${Math.max(0, bestOrb - orbScore + 10)} galdy`;
-        }
+        orbScore += gained; orbSpeed = Math.min(5.4, orbSpeed + 0.14); orbFlash = 1;
+        if (orbScore > bestOrb) { bestOrb = orbScore; localStorage.setItem("master_orb_best_v1", String(bestOrb)); }
         syncStreakAndXP(orbCombo * 3);
         playTone(420 + orbCombo * 75, 0.08, "triangle");
         if (navigator.vibrate) navigator.vibrate(18);
-        pickOrbTarget();
-        syncOrbHUD();
+        pickOrbTarget(); syncOrbHUD();
       } else {
         orbAlive = false;
         playTone(135, 0.22, "sawtooth");
         if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
-        const gap = Math.max(0, bestOrb - orbScore);
-        document.getElementById("orbHook").textContent = gap > 0 ? `Rekorda ${gap} bal ýetmedi — basyp täzeden synanyşyň!` : "Ýene bir synanyşyk — ekrana basyň!";
+        document.getElementById("orbHook").textContent = "Zynjyr üzüldi — basyp täzeden synanyşyň!";
       }
     }
-
     function drawOrbLoop(lastTs = performance.now()) {
-      const now = performance.now();
-      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      const now = performance.now(), dt = Math.min(0.05, (now - lastTs) / 1000);
       if (orbAlive) orbAngle = (orbAngle + orbSpeed * dt) % (Math.PI * 2);
       if (orbFlash > 0) orbFlash = Math.max(0, orbFlash - dt * 3.5);
-
       const cx = 190, cy = 190, r = 128;
-      orbCtx.clearRect(0, 0, 380, 380);
-      orbCtx.fillStyle = "#070d0a";
-      orbCtx.fillRect(0, 0, 380, 380);
-
-      // Esasy halka
-      orbCtx.strokeStyle = orbFlash > 0 ? "#4ade80" : "#22382c";
-      orbCtx.lineWidth = 18;
+      orbCtx.fillStyle = "#070d0a"; orbCtx.fillRect(0, 0, 380, 380);
+      orbCtx.strokeStyle = orbFlash > 0 ? "#4ade80" : "#22382c"; orbCtx.lineWidth = 18;
       orbCtx.beginPath(); orbCtx.arc(cx, cy, r, 0, Math.PI * 2); orbCtx.stroke();
-
-      // Altyn nyşan zolagy
-      orbCtx.strokeStyle = "#facc15";
-      orbCtx.lineWidth = 18;
+      orbCtx.strokeStyle = "#facc15"; orbCtx.lineWidth = 18;
       orbCtx.beginPath(); orbCtx.arc(cx, cy, r, orbTargetStart, orbTargetStart + orbTargetSpan); orbCtx.stroke();
-
-      // Hereket edýän orb
-      const ox = cx + Math.cos(orbAngle) * r;
-      const oy = cy + Math.sin(orbAngle) * r;
       orbCtx.fillStyle = orbAlive ? "#22c55e" : "#ef4444";
-      orbCtx.beginPath(); orbCtx.arc(ox, oy, 16, 0, Math.PI * 2); orbCtx.fill();
-
-      // Merkezki bal
-      orbCtx.fillStyle = "#eef7f1";
-      orbCtx.font = "900 34px sans-serif";
-      orbCtx.textAlign = "center";
-      orbCtx.textBaseline = "middle";
+      orbCtx.beginPath(); orbCtx.arc(cx + Math.cos(orbAngle) * r, cy + Math.sin(orbAngle) * r, 16, 0, Math.PI * 2); orbCtx.fill();
+      orbCtx.fillStyle = "#eef7f1"; orbCtx.font = "900 34px sans-serif"; orbCtx.textAlign = "center"; orbCtx.textBaseline = "middle";
       orbCtx.fillText(String(orbScore), cx, cy - 8);
-      orbCtx.fillStyle = "#94a89d";
-      orbCtx.font = "700 13px sans-serif";
+      orbCtx.fillStyle = "#94a89d"; orbCtx.font = "700 13px sans-serif";
       orbCtx.fillText(orbAlive ? `×${orbCombo} COMBO` : "TÄZEDEN BAS", cx, cy + 24);
-
       orbRaf = requestAnimationFrame(() => drawOrbLoop(now));
+    }
+
+    // Rapdan Söz Düz
+    const RAP_PACKS = [
+      { word: "FLOW", bpm: "96 BPM", hint: "Rap akymyny düzüň (4 harp)" },
+      { word: "BEAT", bpm: "102 BPM", hint: "Ritmiň ýüregini tapyň (4 harp)" },
+      { word: "RHYME", bpm: "92 BPM", hint: "Kafiya sözüni ýygnaň (5 harp)" },
+      { word: "VERSE", bpm: "108 BPM", hint: "Kupletiň adyny düzüň (5 harp)" },
+      { word: "DROP", bpm: "128 BPM", hint: "Basyň düşýän pursaty (4 harp)" }
+    ];
+    let rapScore = Number(localStorage.getItem("master_rap_score_v1") || "0");
+    let rapCurrent = RAP_PACKS[0], rapTiles = [], rapPicked = [];
+
+    function setupRapRound() {
+      rapCurrent = RAP_PACKS[Math.floor(Math.random() * RAP_PACKS.length)];
+      const extra = "MSKLNRT".split("").sort(() => Math.random() - 0.5).slice(0, Math.max(2, 8 - rapCurrent.word.length));
+      rapTiles = [...rapCurrent.word.split(""), ...extra].sort(() => Math.random() - 0.5);
+      rapPicked = [];
+      document.getElementById("rapPromptText").textContent = `Ritm: ${rapCurrent.bpm}`;
+      document.getElementById("rapHintText").textContent = rapCurrent.hint;
+      document.getElementById("rapScoreText").textContent = `Rap Bal: ${rapScore}`;
+      document.getElementById("rapStatus").textContent = "";
+      renderRapUI();
+    }
+    function renderRapUI() {
+      document.getElementById("rapSlot").textContent = rapPicked.length ? rapPicked.map(x => x.ch).join("") : "---";
+      const grid = document.getElementById("rapLettersGrid");
+      grid.innerHTML = "";
+      rapTiles.forEach((ch, idx) => {
+        const used = rapPicked.some(p => p.idx === idx);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rap-key" + (used ? " used" : "");
+        btn.textContent = ch;
+        btn.disabled = used;
+        btn.addEventListener("click", () => {
+          rapPicked.push({ idx, ch });
+          playTone(540 + rapPicked.length * 45, 0.06, "sine");
+          renderRapUI();
+        });
+        grid.appendChild(btn);
+      });
+    }
+    function checkRapWord() {
+      const attempt = rapPicked.map(x => x.ch).join("");
+      const st = document.getElementById("rapStatus");
+      if (attempt === rapCurrent.word) {
+        rapScore += 30;
+        localStorage.setItem("master_rap_score_v1", String(rapScore));
+        syncStreakAndXP(30);
+        syncOrbHUD();
+        playTone(760, 0.14, "triangle");
+        st.textContent = `Dogry! "${attempt}" +30 bal & +30 XP!`;
+        setTimeout(setupRapRound, 700);
+      } else {
+        playTone(170, 0.16, "sawtooth");
+        st.textContent = `Başgaça synanyşyň ("${attempt || "-"}"). «Arassala» basyň.`;
+      }
     }
 
     function runGlobalSearch() {
@@ -464,12 +516,26 @@
       const favs = JSON.parse(localStorage.getItem("shop_favs_v1") || "[]");
       const cart = JSON.parse(localStorage.getItem("shop_cart_v1") || "{}");
       const cnt = Object.values(cart).reduce((a, b) => a + (Number(b.qty) || 0), 0);
-      document.getElementById("profileStatsBox").textContent = `Halan: ${favs.length} • Sebet: ${cnt} • Orb Rekord: ${bestOrb}`;
+      document.getElementById("profileStatsBox").textContent = `Halan: ${favs.length} • Sebet: ${cnt} • Orb: ${bestOrb} • Rap: ${rapScore}`;
     }
     function setActivePanel(panelId, navName) {
       ["gamePanel", "searchPanel", "addSuggestPanel", "profilePanel"].forEach(id => document.getElementById(id).classList.toggle("show", id === panelId));
       document.querySelectorAll(".nav-item").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-nav") === navName));
     }
+
+    document.getElementById("tabOrbBtn").addEventListener("click", () => {
+      document.getElementById("tabOrbBtn").classList.add("active");
+      document.getElementById("tabRapBtn").classList.remove("active");
+      document.getElementById("orbModeBox").style.display = "block";
+      document.getElementById("rapModeBox").style.display = "none";
+    });
+    document.getElementById("tabRapBtn").addEventListener("click", () => {
+      document.getElementById("tabRapBtn").classList.add("active");
+      document.getElementById("tabOrbBtn").classList.remove("active");
+      document.getElementById("orbModeBox").style.display = "none";
+      document.getElementById("rapModeBox").style.display = "block";
+      if (!rapTiles.length) setupRapRound();
+    });
 
     document.getElementById("orbWrap").addEventListener("pointerdown", hitOrb);
     document.getElementById("orbRestartBtn").addEventListener("click", resetOrbGame);
@@ -477,6 +543,9 @@
       orbSoundOn = !orbSoundOn;
       document.getElementById("orbSoundBtn").textContent = orbSoundOn ? "🔊 Ses: Açyk" : "🔇 Ses: Öçük";
     });
+    document.getElementById("rapCheckBtn").addEventListener("click", checkRapWord);
+    document.getElementById("rapClearBtn").addEventListener("click", () => { rapPicked = []; renderRapUI(); });
+    document.getElementById("rapNextBtn").addEventListener("click", setupRapRound);
 
     document.getElementById("citySelect").addEventListener("change", () => { profile.city = document.getElementById("citySelect").value; safeSaveToLocalStorage("master_profile_v1", profile); loadWeather(); });
     document.getElementById("globalSearchInput").addEventListener("input", runGlobalSearch);
@@ -491,13 +560,14 @@
     document.getElementById("navHomeBtn").addEventListener("click", () => { setActivePanel(null, "home"); window.scrollTo({ top: 0, behavior: "smooth" }); });
     document.getElementById("navSearchBtn").addEventListener("click", () => { setActivePanel("searchPanel", "search"); document.getElementById("globalSearchInput").focus(); });
     document.getElementById("navAddBtn").addEventListener("click", () => setActivePanel("addSuggestPanel", "add"));
-    document.getElementById("navGameBtn").addEventListener("click", () => { setActivePanel("gamePanel", "game"); syncOrbHUD(); if (!orbRaf) drawOrbLoop(); });
+    document.getElementById("navGameBtn").addEventListener("click", () => { setActivePanel("gamePanel", "game"); syncOrbHUD(); if (!rapTiles.length) setupRapRound(); if (!orbRaf) drawOrbLoop(); });
     document.getElementById("navRefreshBtn").addEventListener("click", async () => { await Promise.all([loadWeather(), loadVideos(), loadChannels(), loadProductsQuietly()]); setActivePanel(null, "home"); });
     document.getElementById("navProfileBtn").addEventListener("click", () => { renderProfileForm(); setActivePanel("profilePanel", "profile"); });
 
     document.getElementById("citySelect").value = profile.city || "Mary";
     syncStreakAndXP(0);
     resetOrbGame();
+    setupRapRound();
     drawOrbLoop();
     renderChips();
     Promise.all([loadWeather(), loadVideos(), loadChannels(), loadProductsQuietly()]);
