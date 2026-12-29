@@ -39,16 +39,9 @@
       margin-bottom: 12px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
-    .feature-panel.show {
-      display: block;
-    }
-    .feature-panel h3 {
-      margin: 0 0 10px;
-      font-size: 16px;
-    }
-    .field-group {
-      margin-bottom: 10px;
-    }
+    .feature-panel.show { display: block; }
+    .feature-panel h3 { margin: 0 0 10px; font-size: 16px; }
+    .field-group { margin-bottom: 10px; }
     .field-group label {
       display: block;
       font-size: 12px;
@@ -84,6 +77,79 @@
       padding: 9px 12px;
       font-size: 13px;
       font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 2048 Oýun stilleri */
+    .game-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .score-badges {
+      display: flex;
+      gap: 8px;
+    }
+    .score-box {
+      background: #eef5ef;
+      border: 1px solid #cfe3d2;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+    .board-2048 {
+      background: #bbada0;
+      border-radius: 12px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      touch-action: none;
+      user-select: none;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+    .tile-2048 {
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      background: #cdc1b4;
+      color: #776e65;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 24px;
+    }
+    .t-2 { background: #eee4da; color: #776e65; }
+    .t-4 { background: #ede0c8; color: #776e65; }
+    .t-8 { background: #f2b179; color: #fff; }
+    .t-16 { background: #f59563; color: #fff; }
+    .t-32 { background: #f67c5f; color: #fff; }
+    .t-64 { background: #f65e3b; color: #fff; }
+    .t-128 { background: #edcf72; color: #fff; font-size: 20px; }
+    .t-256 { background: #edcc61; color: #fff; font-size: 20px; }
+    .t-512 { background: #edc850; color: #fff; font-size: 20px; }
+    .t-1024 { background: #edc53f; color: #fff; font-size: 17px; }
+    .t-2048 { background: #edc22e; color: #fff; font-size: 17px; }
+    .game-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 64px);
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .game-controls button {
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f5f7f6;
+      font-size: 16px;
+      font-weight: 800;
       cursor: pointer;
     }
 
@@ -128,15 +194,8 @@
       font-size: 13px;
       cursor: pointer;
     }
-    .weather-temp {
-      font-size: 28px;
-      font-weight: 800;
-    }
-    .weather-meta {
-      font-size: 12px;
-      opacity: 0.92;
-      margin-top: 4px;
-    }
+    .weather-temp { font-size: 28px; font-weight: 800; }
+    .weather-meta { font-size: 12px; opacity: 0.92; margin-top: 4px; }
     .forecast-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -155,10 +214,7 @@
       border: 1px solid rgba(255, 255, 255, 0.5);
       font-weight: 700;
     }
-    .forecast-icon {
-      font-size: 15px;
-      margin: 3px 0;
-    }
+    .forecast-icon { font-size: 15px; margin: 3px 0; }
 
     .chips-row {
       display: flex;
@@ -219,16 +275,8 @@
       justify-content: center;
       margin-bottom: 10px;
     }
-    .player-box iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-    .video-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
+    .player-box iframe { width: 100%; height: 100%; border: none; }
+    .video-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
     .video-sub-row {
       display: flex;
       justify-content: space-between;
@@ -236,17 +284,9 @@
       font-size: 13px;
       color: var(--muted);
     }
-    .yt-link {
-      color: var(--accent);
-      font-weight: 700;
-      text-decoration: none;
-    }
+    .yt-link { color: var(--accent); font-weight: 700; text-decoration: none; }
 
-    .section-title {
-      font-size: 17px;
-      font-weight: 800;
-      margin: 14px 0 10px;
-    }
+    .section-title { font-size: 17px; font-weight: 800; margin: 14px 0 10px; }
     .channel-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -262,19 +302,9 @@
       display: block;
       background: #e8efe9;
     }
-    .channel-body {
-      padding: 12px;
-    }
-    .channel-name {
-      font-size: 16px;
-      font-weight: 800;
-    }
-    .channel-desc {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 4px;
-      line-height: 1.4;
-    }
+    .channel-body { padding: 12px; }
+    .channel-name { font-size: 16px; font-weight: 800; }
+    .channel-desc { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
     .channel-open-panel {
       margin-top: 10px;
       padding: 10px;
@@ -300,7 +330,7 @@
       background: #ffffff;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       z-index: 40;
     }
     .nav-item {
@@ -311,18 +341,38 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
       cursor: pointer;
     }
-    .nav-item.active {
-      color: var(--accent);
-      font-weight: 700;
-    }
+    .nav-item.active { color: var(--accent); font-weight: 700; }
   </style>
 </head>
 <body>
   <main class="container">
+    <section class="feature-panel" id="gamePanel">
+      <div class="game-top">
+        <h3 style="margin:0;">2048 Oýun</h3>
+        <div class="score-badges">
+          <div class="score-box" id="score2048">Bal: 0</div>
+          <div class="score-box" id="best2048">Rekord: 0</div>
+          <button type="button" class="secondary-btn" id="restart2048Btn">Täzeden</button>
+        </div>
+      </div>
+      <div class="board-2048" id="board2048"></div>
+      <div class="game-controls">
+        <div></div>
+        <button type="button" data-dir="up">↑</button>
+        <div></div>
+        <button type="button" data-dir="left">←</button>
+        <button type="button" data-dir="down">↓</button>
+        <button type="button" data-dir="right">→</button>
+      </div>
+      <div id="status2048" style="text-align:center; font-size:12px; color:var(--muted); margin-top:8px;">
+        Barmak bilen süýşüriň ýa-da düwmeleri ulanyň.
+      </div>
+    </section>
+
     <section class="feature-panel" id="searchPanel">
       <h3>Gözleg</h3>
       <div class="field-group">
@@ -422,24 +472,22 @@
   </main>
     <nav class="bottom-nav">
     <button type="button" class="nav-item active" data-nav="home" id="navHomeBtn">
-      <span>⌂</span>
-      <span>Esasy</span>
+      <span>⌂</span><span>Esasy</span>
     </button>
     <button type="button" class="nav-item" data-nav="search" id="navSearchBtn">
-      <span>⌕</span>
-      <span>Gözleg</span>
+      <span>⌕</span><span>Gözleg</span>
     </button>
     <button type="button" class="nav-item" data-nav="add" id="navAddBtn">
-      <span>+</span>
-      <span>Goşmak</span>
+      <span>+</span><span>Goşmak</span>
+    </button>
+    <button type="button" class="nav-item" data-nav="game" id="navGameBtn">
+      <span>🎮</span><span>Oýun</span>
     </button>
     <button type="button" class="nav-item" data-nav="refresh" id="navRefreshBtn">
-      <span>↻</span>
-      <span>Refresh</span>
+      <span>↻</span><span>Refresh</span>
     </button>
     <button type="button" class="nav-item" data-nav="profile" id="navProfileBtn">
-      <span>◎</span>
-      <span>Profil</span>
+      <span>◎</span><span>Profil</span>
     </button>
   </nav>
 
@@ -451,83 +499,49 @@
       "Daşoguz": { lat: 41.8363, lon: 59.9666 },
       "Balkan": { lat: 39.5108, lon: 54.3671 }
     };
-
     const DAY_NAMES = ["Ýek", "Duş", "Siş", "Çar", "Pen", "Anna", "Şen"];
-
     const CHANNEL_COVERS = {
       "FIFA": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800",
       "WWE": "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800",
       "Euronews": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800"
     };
-
     const DEFAULT_COVER = "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800";
-
     const REMINDER_1 = "WWE-de gyzykly tutluşyklardan, Euronews-däki täzeliklerden habaryňyz barmy?";
     const REMINDER_2 = "Arzan bölümde bahalar arzanlaýar.";
+    const OFFLINE_LIMITS = { videos: 50, channels: 50, products: 200 };
 
-    const OFFLINE_LIMITS = {
-      videos: 50,
-      channels: 50,
-      products: 200
-    };
-
-    let videos = [];
-    let channels = [];
-    let products = [];
-    let currentTheme = "Ählisi";
-    let activeVideo = null;
-    let swRegistration = null;
-
-    let profile = JSON.parse(localStorage.getItem("master_profile_v1") || "null") || {
-      name: "Ulanyjy",
-      city: "Mary",
-      bio: ""
-    };
+    let videos = [], channels = [], products = [];
+    let currentTheme = "Ählisi", activeVideo = null, swRegistration = null;
+    let profile = JSON.parse(localStorage.getItem("master_profile_v1") || "null") || { name: "Ulanyjy", city: "Mary", bio: "" };
 
     function clearOldMasterCaches(excludeKey) {
       try {
-        const keysToRemove = [];
+        const keys = [];
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
-          if (k && k.startsWith("master_cache_") && k !== excludeKey) {
-            keysToRemove.push(k);
-          }
+          if (k && k.startsWith("master_cache_") && k !== excludeKey) keys.push(k);
         }
-        keysToRemove.sort((a, b) => {
-          const ta = JSON.parse(localStorage.getItem(a) || "{}").updatedAt || 0;
-          const tb = JSON.parse(localStorage.getItem(b) || "{}").updatedAt || 0;
-          return ta - tb;
-        });
-        if (keysToRemove.length > 0) {
-          localStorage.removeItem(keysToRemove[0]);
-        }
+        keys.sort((a, b) => (JSON.parse(localStorage.getItem(a) || "{}").updatedAt || 0) - (JSON.parse(localStorage.getItem(b) || "{}").updatedAt || 0));
+        if (keys.length) localStorage.removeItem(keys[0]);
       } catch (_) {}
     }
 
     function safeSaveToLocalStorage(key, valueObj) {
       const payload = JSON.stringify(valueObj);
-      try {
-        localStorage.setItem(key, payload);
-      } catch (_) {
-        for (let attempt = 0; attempt < 5; attempt++) {
+      try { localStorage.setItem(key, payload); }
+      catch (_) {
+        for (let i = 0; i < 5; i++) {
           clearOldMasterCaches(key);
-          try {
-            localStorage.setItem(key, payload);
-            return;
-          } catch (e) {}
+          try { localStorage.setItem(key, payload); return; } catch (_) {}
         }
       }
     }
 
     function readCachedJson(storageKey, maxItems) {
       try {
-        const raw = localStorage.getItem(storageKey);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed.items) ? parsed.items.slice(0, maxItems) : null;
-      } catch (_) {
-        return null;
-      }
+        const parsed = JSON.parse(localStorage.getItem(storageKey) || "null");
+        return parsed && Array.isArray(parsed.items) ? parsed.items.slice(0, maxItems) : null;
+      } catch (_) { return null; }
     }
 
     async function fetchJsonWithLimit(fileName, storageKey, maxItems) {
@@ -536,99 +550,70 @@
         const t = setTimeout(() => ctrl.abort(), 3500);
         const res = await fetch(`${fileName}?_=${Date.now()}`, { cache: "default", signal: ctrl.signal });
         clearTimeout(t);
-        if (!res.ok) throw new Error("Network error");
+        if (!res.ok) throw new Error();
         const data = await res.json();
         const limited = Array.isArray(data) ? data.slice(0, maxItems) : [];
         safeSaveToLocalStorage(storageKey, { updatedAt: Date.now(), items: limited });
         return limited;
-      } catch (_) {
-        return readCachedJson(storageKey, maxItems) || [];
-      }
+      } catch (_) { return readCachedJson(storageKey, maxItems) || []; }
     }
 
     async function registerServiceWorkerAndNotify() {
       if (!("serviceWorker" in navigator)) return;
-      try {
-        swRegistration = await navigator.serviceWorker.register("./sw.js");
-      } catch (_) {}
-
+      try { swRegistration = await navigator.serviceWorker.register("./sw.js"); } catch (_) {}
       const now = new Date();
-      const todayKey = now.toISOString().slice(0, 10);
-      const slot = now.getHours() < 13 ? 1 : 2;
-      const key = `master_push_sent_${todayKey}_${slot}`;
-
+      const key = `master_push_sent_${now.toISOString().slice(0, 10)}_${now.getHours() < 13 ? 1 : 2}`;
       if (!localStorage.getItem(key) && "Notification" in window && Notification.permission === "granted") {
         localStorage.setItem(key, "1");
-        triggerPhoneNotification(slot);
+        triggerPhoneNotification(now.getHours() < 13 ? 1 : 2);
       }
     }
 
     function triggerPhoneNotification(slot) {
       const msg = slot === 2 ? REMINDER_2 : REMINDER_1;
-      if (swRegistration && swRegistration.active) {
-        swRegistration.active.postMessage({ type: "SHOW_REMINDER", slot });
-      } else if ("Notification" in window && Notification.permission === "granted") {
-        try {
-          new Notification("Master", { body: msg, tag: "master-daily-slot-" + slot });
-        } catch (_) {}
+      if (swRegistration && swRegistration.active) swRegistration.active.postMessage({ type: "SHOW_REMINDER", slot });
+      else if ("Notification" in window && Notification.permission === "granted") {
+        try { new Notification("Master", { body: msg, tag: "master-daily-slot-" + slot }); } catch (_) {}
       }
     }
 
     async function requestPushPermission() {
-      if (!("Notification" in window)) {
-        document.getElementById("profileSavedStatus").textContent = "Bu brauzer bildirişleri goldamaýar.";
-        return;
-      }
+      if (!("Notification" in window)) return;
       const perm = await Notification.requestPermission();
-      if (perm === "granted") {
-        document.getElementById("profileSavedStatus").textContent = "Telefon bildirişleri açyldy.";
-        triggerPhoneNotification(1);
-      } else {
-        document.getElementById("profileSavedStatus").textContent = "Bildirişe rugsat berilmedi.";
-      }
+      document.getElementById("profileSavedStatus").textContent = perm === "granted" ? "Telefon bildirişleri açyldy." : "Bildirişe rugsat berilmedi.";
+      if (perm === "granted") triggerPhoneNotification(1);
     }
 
     function getWeatherIcon(code) {
       if (code === 0) return "☀️";
       if ([1, 2].includes(code)) return "⛅";
       if (code === 3) return "☁️";
-      if ([45, 48].includes(code)) return "🌫️";
       if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return "🌧️";
       if ([71, 73, 75, 77, 85, 86].includes(code)) return "❄️";
       if ([95, 96, 99].includes(code)) return "⛈️";
       return "🌤️";
     }
-
     function getWeatherText(code) {
       if (code === 0) return "Açyk asman";
       if ([1, 2].includes(code)) return "Az bulutly";
       if (code === 3) return "Bulutly";
-      if ([45, 48].includes(code)) return "Dumanly";
       if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return "Ýagyşly";
       if ([71, 73, 75, 77, 85, 86].includes(code)) return "Garly";
-      if ([95, 96, 99].includes(code)) return "Ýyldyrymly";
       return "Kadaly";
     }
 
     function renderWeatherData(city, data) {
       const statusEl = document.getElementById("weatherStatus");
       const cur = data.current || {};
-      const code = Number(cur.weather_code ?? 1);
       document.getElementById("weatherTemp").textContent = `${Math.round(cur.temperature_2m ?? 0)}°C`;
       document.getElementById("weatherMeta").textContent = `Ýel: ${Math.round(cur.wind_speed_10m ?? 0)} km/sag • Çyglylyk: ${Math.round(cur.relative_humidity_2m ?? 0)}%`;
-      statusEl.innerHTML = `<span>${city} • ${getWeatherText(code)}</span><button type="button" class="refresh-btn" id="refreshWeatherBtn">↻</button>`;
+      statusEl.innerHTML = `<span>${city} • ${getWeatherText(Number(cur.weather_code ?? 1))}</span><button type="button" class="refresh-btn" id="refreshWeatherBtn">↻</button>`;
       document.getElementById("refreshWeatherBtn").addEventListener("click", loadWeather);
-
-      const grid = document.getElementById("forecastGrid");
       const daily = data.daily || {};
-      const times = daily.time || [];
-      grid.innerHTML = times.map((t, idx) => {
+      document.getElementById("forecastGrid").innerHTML = (daily.time || []).map((t, idx) => {
         const d = new Date(t + "T00:00:00");
         const label = idx === 0 ? "Şu gün" : (idx === 1 ? "Ertir" : DAY_NAMES[d.getDay()]);
-        const maxT = Math.round((daily.temperature_2m_max || [])[idx] ?? 0);
-        const minT = Math.round((daily.temperature_2m_min || [])[idx] ?? 0);
-        const dCode = Number((daily.weather_code || [])[idx] ?? 1);
-        return `<div class="forecast-day${idx === 0 ? " today" : ""}"><div>${label}</div><div class="forecast-icon">${getWeatherIcon(dCode)}</div><div>${maxT}°/${minT}°</div></div>`;
+        return `<div class="forecast-day${idx === 0 ? " today" : ""}"><div>${label}</div><div class="forecast-icon">${getWeatherIcon(Number((daily.weather_code || [])[idx] ?? 1))}</div><div>${Math.round((daily.temperature_2m_max || [])[idx] ?? 0)}°/${Math.round((daily.temperature_2m_min || [])[idx] ?? 0)}°</div></div>`;
       }).join("");
     }
 
@@ -638,32 +623,21 @@
       const cacheKey = "master_cache_weather_" + city;
       const cached = readCachedJson(cacheKey, 1);
       if (cached && cached[0]) renderWeatherData(city, cached[0]);
-
       try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`;
         const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 4500);
-        const res = await fetch(url, { signal: ctrl.signal });
-        clearTimeout(timer);
+        const t = setTimeout(() => ctrl.abort(), 4500);
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`, { signal: ctrl.signal });
+        clearTimeout(t);
         if (!res.ok) throw new Error();
         const data = await res.json();
         safeSaveToLocalStorage(cacheKey, { updatedAt: Date.now(), items: [data] });
         renderWeatherData(city, data);
-      } catch (_) {
-        if (!cached || !cached[0]) {
-          const statusEl = document.getElementById("weatherStatus");
-          statusEl.innerHTML = `<span>${city} • Maglumat elýeter däl</span><button type="button" class="refresh-btn" id="refreshWeatherBtn">↻</button>`;
-          document.getElementById("refreshWeatherBtn").addEventListener("click", loadWeather);
-        }
-      }
+      } catch (_) {}
     }
 
     function renderChips() {
       const row = document.getElementById("chipsRow");
-      const baseThemes = ["Ählisi", "Arzan", "Futbol", "Ýaryşlar", "Maslahatlar"];
-      const dynamicThemes = videos.map(v => v.theme).filter(Boolean);
-      const themes = [...new Set([...baseThemes, ...dynamicThemes])];
-
+      const themes = [...new Set(["Ählisi", "Arzan", "Futbol", "Ýaryşlar", "Maslahatlar", ...videos.map(v => v.theme).filter(Boolean)])];
       row.innerHTML = "";
       themes.forEach(t => {
         const b = document.createElement("button");
@@ -672,10 +646,7 @@
         b.className = "chip-btn" + (isDeal ? " deal-chip" : "") + (t === currentTheme && !isDeal ? " active" : "");
         b.textContent = isDeal ? "🔥 Arzan" : t;
         b.addEventListener("click", () => {
-          if (isDeal) {
-            location.href = "shop.html";
-            return;
-          }
+          if (isDeal) { location.href = "shop.html"; return; }
           currentTheme = t;
           renderChips();
           renderPlaylist();
@@ -694,32 +665,21 @@
 
     function playVideoItem(videoObj) {
       const playerBox = document.getElementById("playerBox");
-      const titleEl = document.getElementById("activeVideoTitle");
-      const themeEl = document.getElementById("activeVideoTheme");
-      const ytLink = document.getElementById("activeYtLink");
-
       if (!videoObj) {
         activeVideo = null;
         playerBox.innerHTML = `<div style="color:#cfd8dc; font-size:13px;">Wideo tapylmady</div>`;
-        titleEl.textContent = `"${currentTheme}" boýunça wideo ýok`;
-        themeEl.textContent = currentTheme;
-        ytLink.href = "https://youtube.com";
+        document.getElementById("activeVideoTitle").textContent = `"${currentTheme}" boýunça wideo ýok`;
         return;
       }
-
       const prevId = activeVideo ? extractYouTubeId(activeVideo.youtubeId || activeVideo.url || activeVideo.id) : "";
       activeVideo = videoObj;
       const vidId = extractYouTubeId(videoObj.youtubeId || videoObj.url || videoObj.id);
       if (vidId && vidId !== prevId) {
         playerBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${vidId}?rel=0&playsinline=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-      } else if (!vidId) {
-        playerBox.innerHTML = `<div style="color:#cfd8dc; font-size:13px;">YouTube salgysy barlanylýar</div>`;
       }
-
-      const liveTag = videoObj.live ? " 🔴 GÖNI EFIR" : "";
-      titleEl.textContent = (videoObj.title || "Wideo") + liveTag;
-      themeEl.textContent = videoObj.theme || currentTheme;
-      ytLink.href = videoObj.url || (vidId ? `https://youtu.be/${vidId}` : "https://youtube.com");
+      document.getElementById("activeVideoTitle").textContent = (videoObj.title || "Wideo") + (videoObj.live ? " 🔴 GÖNI EFIR" : "");
+      document.getElementById("activeVideoTheme").textContent = videoObj.theme || currentTheme;
+      document.getElementById("activeYtLink").href = videoObj.url || (vidId ? `https://youtu.be/${vidId}` : "https://youtube.com");
     }
 
     function renderPlaylist() {
@@ -729,56 +689,25 @@
 
     function renderChannelsList() {
       const box = document.getElementById("channelsList");
-      if (!channels.length) {
-        box.innerHTML = `<div style="color:var(--muted); font-size:13px;">Kanallar tapylmady.</div>`;
-        return;
-      }
-      box.innerHTML = channels.map((ch, index) => {
+      if (!channels.length) { box.innerHTML = `<div style="color:var(--muted); font-size:13px;">Kanallar tapylmady.</div>`; return; }
+      box.innerHTML = channels.map((ch, i) => {
         const name = ch.name || "Kanal";
         const cover = ch.image || ch.cover || ch.thumbnail || CHANNEL_COVERS[name] || DEFAULT_COVER;
-        return `
-          <div class="channel-card">
-            <img class="channel-cover" src="${cover}" alt="${name}" loading="lazy" onerror="if(this.src!=='${DEFAULT_COVER}')this.src='${DEFAULT_COVER}'" />
-            <div class="channel-body">
-              <div class="channel-name">${name}</div>
-              <div class="channel-desc">${ch.description || ch.category || ""}</div>
-              <div class="channel-open-panel" id="chPanel-${index}">
-                <div><strong>${name} bölümi açyk</strong> — täzelikler we synlar şu ýerde elýeter.</div>
-                <a href="${ch.url || "https://youtube.com"}" target="_blank" rel="noopener">Göni ýazgylara geç →</a>
-              </div>
-            </div>
-          </div>
-        `;
+        return `<div class="channel-card"><img class="channel-cover" src="${cover}" alt="${name}" loading="lazy" onerror="if(this.src!=='${DEFAULT_COVER}')this.src='${DEFAULT_COVER}'" /><div class="channel-body"><div class="channel-name">${name}</div><div class="channel-desc">${ch.description || ch.category || ""}</div><div class="channel-open-panel" id="chPanel-${i}"><div><strong>${name} bölümi açyk</strong> — täzelikler we synlar şu ýerde elýeter.</div><a href="${ch.url || "https://youtube.com"}" target="_blank" rel="noopener">Göni ýazgylara geç →</a></div></div></div>`;
       }).join("");
     }
-        async function loadVideos() {
+    async function loadVideos() {
       const cached = readCachedJson("master_cache_videos_v1", OFFLINE_LIMITS.videos);
-      if (cached) {
-        videos = cached;
-        renderChips();
-        renderPlaylist();
-      }
+      if (cached) { videos = cached; renderChips(); renderPlaylist(); }
       const fresh = await fetchJsonWithLimit("videos.json", "master_cache_videos_v1", OFFLINE_LIMITS.videos);
-      if (fresh.length || !videos.length) {
-        videos = fresh;
-        renderChips();
-        renderPlaylist();
-      }
+      if (fresh.length || !videos.length) { videos = fresh; renderChips(); renderPlaylist(); }
     }
-
     async function loadChannels() {
       const cached = readCachedJson("master_cache_channels_v1", OFFLINE_LIMITS.channels);
-      if (cached) {
-        channels = cached;
-        renderChannelsList();
-      }
+      if (cached) { channels = cached; renderChannelsList(); }
       const fresh = await fetchJsonWithLimit("channels.json", "master_cache_channels_v1", OFFLINE_LIMITS.channels);
-      if (fresh.length || !channels.length) {
-        channels = fresh;
-        renderChannelsList();
-      }
+      if (fresh.length || !channels.length) { channels = fresh; renderChannelsList(); }
     }
-
     async function loadProductsQuietly() {
       const cached = readCachedJson("master_cache_products_v1", OFFLINE_LIMITS.products);
       if (cached) products = cached;
@@ -786,22 +715,71 @@
       if (fresh.length || !products.length) products = fresh;
     }
 
+    // 2048 Oýun
+    let grid2048 = [], score2048 = 0, best2048 = Number(localStorage.getItem("master_2048_best") || "0");
+    function addRandomTile() {
+      const empty = [];
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (!grid2048[r][c]) empty.push([r, c]);
+      if (!empty.length) return;
+      const [r, c] = empty[Math.floor(Math.random() * empty.length)];
+      grid2048[r][c] = Math.random() < 0.9 ? 2 : 4;
+    }
+    function init2048() {
+      grid2048 = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+      score2048 = 0;
+      addRandomTile(); addRandomTile();
+      document.getElementById("status2048").textContent = "Barmak bilen süýşüriň ýa-da düwmeleri ulanyň.";
+      render2048();
+    }
+    function render2048() {
+      document.getElementById("score2048").textContent = "Bal: " + score2048;
+      if (score2048 > best2048) { best2048 = score2048; localStorage.setItem("master_2048_best", String(best2048)); }
+      document.getElementById("best2048").textContent = "Rekord: " + best2048;
+      const board = document.getElementById("board2048");
+      board.innerHTML = "";
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+        const v = grid2048[r][c];
+        const el = document.createElement("div");
+        el.className = "tile-2048" + (v ? " t-" + v : "");
+        el.textContent = v || "";
+        board.appendChild(el);
+      }
+    }
+    function slideRow(row) {
+      const arr = row.filter(Boolean);
+      for (let i = 0; i < arr.length - 1; i++) {
+        if (arr[i] === arr[i + 1]) { arr[i] *= 2; score2048 += arr[i]; arr[i + 1] = 0; }
+      }
+      const res = arr.filter(Boolean);
+      while (res.length < 4) res.push(0);
+      return res;
+    }
+    function move2048(dir) {
+      const prev = JSON.stringify(grid2048);
+      if (dir === "left") grid2048 = grid2048.map(slideRow);
+      if (dir === "right") grid2048 = grid2048.map(r => slideRow([...r].reverse()).reverse());
+      if (dir === "up" || dir === "down") {
+        for (let c = 0; c < 4; c++) {
+          let col = [grid2048[0][c], grid2048[1][c], grid2048[2][c], grid2048[3][c]];
+          col = dir === "up" ? slideRow(col) : slideRow(col.reverse()).reverse();
+          for (let r = 0; r < 4; r++) grid2048[r][c] = col[r];
+        }
+      }
+      if (JSON.stringify(grid2048) !== prev) { addRandomTile(); render2048(); }
+    }
+
     function runGlobalSearch() {
       const q = document.getElementById("globalSearchInput").value.trim().toLowerCase();
       const out = document.getElementById("searchResultsBox");
-      if (!q) {
-        out.textContent = "Gözlemek üçin söz ýazyň.";
-        return;
-      }
-      const vMatches = videos.filter(v => (v.title || "").toLowerCase().includes(q) || (v.theme || "").toLowerCase().includes(q));
-      const cMatches = channels.filter(c => (c.name || "").toLowerCase().includes(q) || (c.description || "").toLowerCase().includes(q));
-      const pMatches = products.filter(p => (p.title || "").toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q));
-
+      if (!q) { out.textContent = "Gözlemek üçin söz ýazyň."; return; }
+      const vM = videos.filter(v => (v.title || "").toLowerCase().includes(q) || (v.theme || "").toLowerCase().includes(q));
+      const cM = channels.filter(c => (c.name || "").toLowerCase().includes(q));
+      const pM = products.filter(p => (p.title || "").toLowerCase().includes(q));
       let html = "";
-      if (vMatches.length) html += `<div><strong>Wideolar (${vMatches.length}):</strong> ${vMatches.map(v => v.title).join(", ")}</div>`;
-      if (cMatches.length) html += `<div style="margin-top:6px;"><strong>Kanallar (${cMatches.length}):</strong> ${cMatches.map(c => c.name).join(", ")}</div>`;
-      if (pMatches.length) html += `<div style="margin-top:6px;"><strong>Harytlar (${pMatches.length}):</strong> ${pMatches.map(p => `${p.title} (${p.price} TMT)`).join(", ")}</div>`;
-      out.innerHTML = html || "Gözlege laýyk netije tapylmady.";
+      if (vM.length) html += `<div><strong>Wideolar:</strong> ${vM.map(v => v.title).join(", ")}</div>`;
+      if (cM.length) html += `<div style="margin-top:4px;"><strong>Kanallar:</strong> ${cM.map(c => c.name).join(", ")}</div>`;
+      if (pM.length) html += `<div style="margin-top:4px;"><strong>Harytlar:</strong> ${pM.map(p => `${p.title} (${p.price} TMT)`).join(", ")}</div>`;
+      out.innerHTML = html || "Netije tapylmady.";
     }
 
     function renderProfileForm() {
@@ -810,81 +788,57 @@
       document.getElementById("profileBioInput").value = profile.bio || "";
       const favs = JSON.parse(localStorage.getItem("shop_favs_v1") || "[]");
       const cart = JSON.parse(localStorage.getItem("shop_cart_v1") || "{}");
-      const cartCount = Object.values(cart).reduce((a, b) => a + (Number(b.qty) || 0), 0);
-      document.getElementById("profileStatsBox").textContent = `Halan harytlar: ${favs.length} • Sebetde: ${cartCount} sany`;
+      const cnt = Object.values(cart).reduce((a, b) => a + (Number(b.qty) || 0), 0);
+      document.getElementById("profileStatsBox").textContent = `Halan: ${favs.length} • Sebet: ${cnt} • 2048 Rekord: ${best2048}`;
     }
 
     function setActivePanel(panelId, navName) {
-      ["searchPanel", "addSuggestPanel", "profilePanel"].forEach(id => {
+      ["gamePanel", "searchPanel", "addSuggestPanel", "profilePanel"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle("show", id === panelId);
       });
-      document.querySelectorAll(".nav-item").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-nav") === navName);
-      });
+      document.querySelectorAll(".nav-item").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-nav") === navName));
     }
 
-    document.getElementById("citySelect").addEventListener("change", () => {
-      profile.city = document.getElementById("citySelect").value;
-      safeSaveToLocalStorage("master_profile_v1", profile);
-      loadWeather();
-    });
+    document.querySelectorAll(".game-controls button").forEach(b => b.addEventListener("click", () => move2048(b.dataset.dir)));
+    document.getElementById("restart2048Btn").addEventListener("click", init2048);
+    let sx = 0, sy = 0;
+    const boardEl = document.getElementById("board2048");
+    boardEl.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    boardEl.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+      move2048(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"));
+    }, { passive: true });
 
+    document.getElementById("citySelect").addEventListener("change", () => { profile.city = document.getElementById("citySelect").value; safeSaveToLocalStorage("master_profile_v1", profile); loadWeather(); });
     document.getElementById("globalSearchInput").addEventListener("input", runGlobalSearch);
-
     document.getElementById("prepareAdminMsgBtn").addEventListener("click", () => {
-      const title = document.getElementById("suggestTitle").value.trim() || "Täze teklib";
-      const url = document.getElementById("suggestUrl").value.trim();
-      const note = document.getElementById("suggestNote").value.trim();
       const out = document.getElementById("adminSuggestionOutput");
       out.style.display = "block";
-      out.textContent = `Admine teklib (Master):\nAdy: ${title}\nSsylka: ${url || "görkezilmedik"}\nBellik: ${note || "-"}`;
+      out.textContent = `Admine teklib (Master):\nAdy: ${document.getElementById("suggestTitle").value.trim() || "Täze teklib"}\nSsylka: ${document.getElementById("suggestUrl").value.trim() || "-"}\nBellik: ${document.getElementById("suggestNote").value.trim() || "-"}`;
     });
-
     document.getElementById("copyAdminMsgBtn").addEventListener("click", () => {
-      const out = document.getElementById("adminSuggestionOutput");
-      if (out.textContent && navigator.clipboard) navigator.clipboard.writeText(out.textContent).catch(() => {});
+      const t = document.getElementById("adminSuggestionOutput").textContent;
+      if (t && navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {});
     });
-
     document.getElementById("saveProfileBtn").addEventListener("click", () => {
-      profile.name = document.getElementById("profileNameInput").value.trim() || "Ulanyjy";
-      profile.city = document.getElementById("profileCitySelect").value || "Mary";
-      profile.bio = document.getElementById("profileBioInput").value.trim();
+      profile = { name: document.getElementById("profileNameInput").value.trim() || "Ulanyjy", city: document.getElementById("profileCitySelect").value || "Mary", bio: document.getElementById("profileBioInput").value.trim() };
       safeSaveToLocalStorage("master_profile_v1", profile);
       document.getElementById("citySelect").value = profile.city;
-      loadWeather();
-      renderProfileForm();
+      loadWeather(); renderProfileForm();
       document.getElementById("profileSavedStatus").textContent = "Profil ýatda saklandy.";
     });
-
     document.getElementById("enablePushBtn").addEventListener("click", requestPushPermission);
-
-    document.getElementById("navHomeBtn").addEventListener("click", () => {
-      setActivePanel(null, "home");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    document.getElementById("navSearchBtn").addEventListener("click", () => {
-      setActivePanel("searchPanel", "search");
-      document.getElementById("globalSearchInput").focus();
-    });
-
-    document.getElementById("navAddBtn").addEventListener("click", () => {
-      setActivePanel("addSuggestPanel", "add");
-    });
-
-    document.getElementById("navRefreshBtn").addEventListener("click", async () => {
-      document.getElementById("navRefreshBtn").classList.add("active");
-      await Promise.all([loadWeather(), loadVideos(), loadChannels(), loadProductsQuietly()]);
-      setActivePanel(null, "home");
-    });
-
-    document.getElementById("navProfileBtn").addEventListener("click", () => {
-      renderProfileForm();
-      setActivePanel("profilePanel", "profile");
-    });
+    document.getElementById("navHomeBtn").addEventListener("click", () => { setActivePanel(null, "home"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    document.getElementById("navSearchBtn").addEventListener("click", () => { setActivePanel("searchPanel", "search"); document.getElementById("globalSearchInput").focus(); });
+    document.getElementById("navAddBtn").addEventListener("click", () => setActivePanel("addSuggestPanel", "add"));
+    document.getElementById("navGameBtn").addEventListener("click", () => { setActivePanel("gamePanel", "game"); if (!grid2048.length) init2048(); });
+    document.getElementById("navRefreshBtn").addEventListener("click", async () => { await Promise.all([loadWeather(), loadVideos(), loadChannels(), loadProductsQuietly()]); setActivePanel(null, "home"); });
+    document.getElementById("navProfileBtn").addEventListener("click", () => { renderProfileForm(); setActivePanel("profilePanel", "profile"); });
 
     document.getElementById("citySelect").value = profile.city || "Mary";
+    init2048();
     renderChips();
     Promise.all([loadWeather(), loadVideos(), loadChannels(), loadProductsQuietly()]);
     renderProfileForm();
