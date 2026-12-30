@@ -46,11 +46,11 @@
     }
     .primary-btn {
       background: linear-gradient(135deg, #22c55e, #15803d); color: #051109;
-      border: none; border-radius: 11px; padding: 10px 14px; font-size: 14px; font-weight: 900; cursor: pointer;
+      border: none; border-radius: 11px; padding: 9px 13px; font-size: 13px; font-weight: 900; cursor: pointer;
     }
     .secondary-btn {
       background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 11px; padding: 9px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+      border-radius: 11px; padding: 8px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
     .game-switcher { display: flex; gap: 8px; margin-bottom: 12px; }
@@ -71,22 +71,32 @@
     .orb-hook { text-align: center; font-size: 12px; font-weight: 700; color: var(--gold); margin-top: 10px; min-height: 18px; }
     .orb-actions { display: flex; justify-content: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 
-    .rap-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
-    .rap-hud { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 13px; font-weight: 800; }
-    .rap-hint { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
-    .rap-slot {
-      min-height: 48px; border-radius: 12px; border: 1px dashed #3b5949; background: #0a120e;
-      display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px;
-      font-size: 21px; font-weight: 900; letter-spacing: 3px; color: var(--gold); margin-bottom: 10px;
+    .studio-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .studio-pills { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 800; }
+    .studio-pill { background: var(--card-2); border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; color: var(--gold); }
+    .studio-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .studio-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 11px; }
+    .studio-toolbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .studio-toolbar select, .studio-toolbar input {
+      background: #0b120e; color: var(--text); border: 1px solid var(--border); border-radius: 9px;
+      padding: 6px 8px; font-size: 12px;
     }
-    .rap-letters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
-    .rap-key {
-      padding: 12px 6px; border-radius: 11px; border: 1px solid var(--border);
-      background: #14221b; color: var(--text); font-size: 17px; font-weight: 900; cursor: pointer;
+    #verseEditor {
+      width: 100%; min-height: 132px; resize: vertical; background: #0a110d; color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-size: 14px; line-height: 1.55;
     }
-    .rap-key.used { opacity: 0.35; }
-    .rap-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .rap-status { margin-top: 8px; font-size: 12px; font-weight: 700; color: #4ade80; min-height: 18px; }
+    .meter-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .rhyme-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .rhyme-tag {
+      background: #102419; border: 1px solid #2b523c; color: #86efac;
+      border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .rhyme-tag.vowel { background: #26210c; border-color: #6b5916; color: #fde047; }
+    .challenge-box {
+      background: linear-gradient(135deg, #13281d, #0d1a13); border: 1px solid #29523b;
+      border-radius: 12px; padding: 10px; margin-bottom: 10px; font-size: 12px; line-height: 1.5;
+    }
+    .studio-status { margin-top: 8px; font-size: 12px; font-weight: 700; color: #4ade80; min-height: 18px; }
 
     .weather-card { background: linear-gradient(135deg, #166534, #0f3d21); color: #fff; border-radius: 18px; padding: 14px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.12); }
     .weather-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -138,8 +148,72 @@
 
     <section class="feature-panel" id="gamePanel">
       <div class="game-switcher">
+        <button type="button" class="game-tab active" id="tabStudioBtn">🎤 Rap Studio Pro</button>
         <button type="button" class="game-tab" id="tabOrbBtn">◎ Orbital Rush</button>
-        <button type="button" class="game-tab active" id="tabRapBtn">🎤 Türkmen Söz Düz</button>
+      </div>
+
+      <div id="studioModeBox">
+        <div class="studio-top">
+          <div class="studio-pills">
+            <span class="studio-pill" id="studioStagePill">Tapgyr #1</span>
+            <span class="studio-pill" id="studioScorePill">Bal: 0</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="secondary-btn" id="metroToggleBtn">♩ Metronom: Öçük</button>
+            <select id="bpmSelect" style="background:var(--card-2); color:var(--text); border:1px solid var(--border); border-radius:9px; padding:6px 8px; font-size:12px;">
+              <option value="86">86 BPM</option>
+              <option value="94" selected>94 BPM</option>
+              <option value="108">108 BPM</option>
+              <option value="124">124 BPM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="challenge-box" id="challengeBox"></div>
+
+        <div class="studio-grid">
+          <div class="studio-card">
+            <div class="studio-toolbar">
+              <select id="schemeSelect">
+                <option value="AABB">Shema: AABB</option>
+                <option value="ABAB">Shema: ABAB</option>
+                <option value="AAAA">Shema: AAAA</option>
+              </select>
+              <select id="vocabCategorySelect">
+                <option value="all">Sözlük: Ählisi</option>
+                <option value="rap">Rap & Ritm</option>
+                <option value="poeziya">Poeziýa</option>
+                <option value="yol">Ýol & Maksat</option>
+                <option value="shaher">Şäher & Gije</option>
+                <option value="custom">Meniň sözlügim</option>
+              </select>
+              <button type="button" class="secondary-btn" id="insertRhymeBtn">+ Kafiya setir</button>
+              <button type="button" class="secondary-btn" id="copyVerseBtn">Göçür</button>
+            </div>
+            <textarea id="verseEditor" placeholder="Setir ýazyň... Mysal:&#10;Garaňky gijede ýanýar bir yşyk,&#10;Her sözüm ritmde, her demim guşyk."></textarea>
+            <div class="meter-row">
+              <span id="syllableMeter">Bogunlar: 0</span>
+              <span id="schemeCheck">Shema: --</span>
+              <span id="wordCountMeter">Söz: 0</span>
+            </div>
+          </div>
+
+          <div class="studio-card">
+            <div style="font-size:12px; font-weight:800; color:var(--gold); margin-bottom:4px;">Kafiya we Ses Meňzeşligi (Aýak / Çekimli)</div>
+            <div style="font-size:12px; color:var(--muted);" id="rhymeTargetInfo">Soňky söz: --</div>
+            <div class="rhyme-tags" id="exactRhymesBox"></div>
+            <div class="rhyme-tags" id="vowelRhymesBox"></div>
+          </div>
+
+          <div class="studio-card">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <input type="text" id="customWordInput" placeholder="Öz türkmen sözüňizi goşuň..." style="flex:1 1 180px;" />
+              <button type="button" class="secondary-btn" id="addCustomWordBtn">+ Sözlüge goş</button>
+              <button type="button" class="primary-btn" id="submitChallengeBtn">Tapgyry tamamla (+XP)</button>
+            </div>
+            <div class="studio-status" id="studioStatus"></div>
+          </div>
+        </div>
       </div>
 
       <div id="orbModeBox" style="display:none;">
@@ -154,26 +228,6 @@
         <div class="orb-hook" id="orbHook">Altyn zolaga giren badyna basyň!</div>
         <div class="orb-actions">
           <button type="button" class="primary-btn" id="orbRestartBtn">Täzeden başla</button>
-        </div>
-      </div>
-
-      <div id="rapModeBox">
-        <div class="rap-box">
-          <div class="rap-hud">
-            <span id="rapStageText" style="color:var(--gold);">1-nji tapgyr</span>
-            <span id="rapScoreText">Rap Bal: 0</span>
-            <span id="rapPromptText">Ritm: 94 BPM</span>
-          </div>
-          <div class="rap-hint" id="rapHintText">Türkmençe harplardan sözi düzüň.</div>
-          <div class="rap-slot" id="rapSlot">---</div>
-          <div class="rap-letters" id="rapLettersGrid"></div>
-          <div class="rap-actions">
-            <button type="button" class="primary-btn" id="rapCheckBtn">Tassykla</button>
-            <button type="button" class="secondary-btn" id="rapUndoBtn">Yzyna</button>
-            <button type="button" class="secondary-btn" id="rapClearBtn">Arassala</button>
-            <button type="button" class="secondary-btn" id="rapNextBtn">Indiki tapgyr</button>
-          </div>
-          <div class="rap-status" id="rapStatus"></div>
         </div>
       </div>
     </section>
@@ -234,7 +288,7 @@
     <button type="button" class="nav-item active" data-nav="home" id="navHomeBtn"><span>⌂</span><span>Esasy</span></button>
     <button type="button" class="nav-item" data-nav="search" id="navSearchBtn"><span>⌕</span><span>Gözleg</span></button>
     <button type="button" class="nav-item" data-nav="add" id="navAddBtn"><span>+</span><span>Goşmak</span></button>
-    <button type="button" class="nav-item" data-nav="game" id="navGameBtn"><span>🎤</span><span>Oýun</span></button>
+    <button type="button" class="nav-item" data-nav="game" id="navGameBtn"><span>🎤</span><span>Studio</span></button>
     <button type="button" class="nav-item" data-nav="refresh" id="navRefreshBtn"><span>↻</span><span>Refresh</span></button>
     <button type="button" class="nav-item" data-nav="profile" id="navProfileBtn"><span>♟</span><span>Profil</span></button>
   </nav>
@@ -382,31 +436,19 @@
     function syncOrbHUD() {
       document.getElementById("orbScoreBadge").textContent = `Bal: ${orbScore}`;
       document.getElementById("orbComboBadge").textContent = `Combo: ×${orbCombo}`;
-      document.getElementById("bestOrbVal").textContent = String(Math.max(bestOrb, rapScore));
+      document.getElementById("bestOrbVal").textContent = String(Math.max(bestOrb, studioScore));
     }
-    function resetOrbGame() {
-      orbScore = 0; orbCombo = 1; orbAngle = 0; orbSpeed = 2.05; orbAlive = true; orbFlash = 0;
-      pickOrbTarget(); syncOrbHUD();
-      document.getElementById("orbHook").textContent = "Altyn zolaga giren badyna basyň!";
-    }
+    function resetOrbGame() { orbScore = 0; orbCombo = 1; orbAngle = 0; orbSpeed = 2.05; orbAlive = true; orbFlash = 0; pickOrbTarget(); syncOrbHUD(); document.getElementById("orbHook").textContent = "Altyn zolaga giren badyna basyň!"; }
     function angleDiff(a, b) { let d = (a - b) % (Math.PI * 2); return d < 0 ? d + Math.PI * 2 : d; }
     function hitOrb() {
       if (!orbAlive) { resetOrbGame(); return; }
       if (angleDiff(orbAngle, orbTargetStart) <= orbTargetSpan) {
-        orbCombo = Math.min(8, orbCombo + 1);
-        const gained = 10 * orbCombo;
-        orbScore += gained; orbSpeed = Math.min(5.4, orbSpeed + 0.14); orbFlash = 1;
+        orbCombo = Math.min(8, orbCombo + 1); orbScore += 10 * orbCombo; orbSpeed = Math.min(5.4, orbSpeed + 0.14); orbFlash = 1;
         if (orbScore > bestOrb) { bestOrb = orbScore; localStorage.setItem("master_orb_best_v1", String(bestOrb)); }
-        syncStreakAndXP(orbCombo * 3);
-        playTone(420 + orbCombo * 75, 0.08, "triangle");
+        syncStreakAndXP(orbCombo * 3); playTone(420 + orbCombo * 75, 0.08, "triangle");
         if (navigator.vibrate) navigator.vibrate(18);
         pickOrbTarget(); syncOrbHUD();
-      } else {
-        orbAlive = false;
-        playTone(135, 0.22, "sawtooth");
-        if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
-        document.getElementById("orbHook").textContent = "Zynjyr üzüldi — basyp täzeden synanyşyň!";
-      }
+      } else { orbAlive = false; playTone(135, 0.22, "sawtooth"); document.getElementById("orbHook").textContent = "Zynjyr üzüldi — basyp täzeden synanyşyň!"; }
     }
     function drawOrbLoop(lastTs = performance.now()) {
       const now = performance.now(), dt = Math.min(0.05, (now - lastTs) / 1000);
@@ -414,108 +456,153 @@
       if (orbFlash > 0) orbFlash = Math.max(0, orbFlash - dt * 3.5);
       const cx = 190, cy = 190, r = 128;
       orbCtx.fillStyle = "#070d0a"; orbCtx.fillRect(0, 0, 380, 380);
-      orbCtx.strokeStyle = orbFlash > 0 ? "#4ade80" : "#22382c"; orbCtx.lineWidth = 18;
-      orbCtx.beginPath(); orbCtx.arc(cx, cy, r, 0, Math.PI * 2); orbCtx.stroke();
-      orbCtx.strokeStyle = "#facc15"; orbCtx.lineWidth = 18;
-      orbCtx.beginPath(); orbCtx.arc(cx, cy, r, orbTargetStart, orbTargetStart + orbTargetSpan); orbCtx.stroke();
-      orbCtx.fillStyle = orbAlive ? "#22c55e" : "#ef4444";
-      orbCtx.beginPath(); orbCtx.arc(cx + Math.cos(orbAngle) * r, cy + Math.sin(orbAngle) * r, 16, 0, Math.PI * 2); orbCtx.fill();
-      orbCtx.fillStyle = "#eef7f1"; orbCtx.font = "900 34px sans-serif"; orbCtx.textAlign = "center"; orbCtx.textBaseline = "middle";
-      orbCtx.fillText(String(orbScore), cx, cy - 8);
-      orbCtx.fillStyle = "#94a89d"; orbCtx.font = "700 13px sans-serif";
-      orbCtx.fillText(orbAlive ? `×${orbCombo} COMBO` : "TÄZEDEN BAS", cx, cy + 24);
+      orbCtx.strokeStyle = orbFlash > 0 ? "#4ade80" : "#22382c"; orbCtx.lineWidth = 18; orbCtx.beginPath(); orbCtx.arc(cx, cy, r, 0, Math.PI * 2); orbCtx.stroke();
+      orbCtx.strokeStyle = "#facc15"; orbCtx.lineWidth = 18; orbCtx.beginPath(); orbCtx.arc(cx, cy, r, orbTargetStart, orbTargetStart + orbTargetSpan); orbCtx.stroke();
+      orbCtx.fillStyle = orbAlive ? "#22c55e" : "#ef4444"; orbCtx.beginPath(); orbCtx.arc(cx + Math.cos(orbAngle) * r, cy + Math.sin(orbAngle) * r, 16, 0, Math.PI * 2); orbCtx.fill();
+      orbCtx.fillStyle = "#eef7f1"; orbCtx.font = "900 34px sans-serif"; orbCtx.textAlign = "center"; orbCtx.textBaseline = "middle"; orbCtx.fillText(String(orbScore), cx, cy - 8);
+      orbCtx.fillStyle = "#94a89d"; orbCtx.font = "700 13px sans-serif"; orbCtx.fillText(orbAlive ? `×${orbCombo} COMBO` : "TÄZEDEN BAS", cx, cy + 24);
       orbRaf = requestAnimationFrame(() => drawOrbLoop(now));
     }
 
-    // Tükeniksiz Türkmençe Söz Düz
-    const TK_RAP_WORDS = [
-      { word: "SÖZ", hint: "Rap setiriniň özeni (3 harp)" },
-      { word: "SES", hint: "Mikrofondan çykýan güýç (3 harp)" },
-      { word: "ÝOL", hint: "Maksada barýan ugrunda (3 harp)" },
-      { word: "ÇAP", hint: "Tiz depgin, çalt akym (3 harp)" },
-      { word: "GÖNI", hint: "Göni efir we dogruçyl setir (4 harp)" },
-      { word: "TÄZE", hint: "Täze kuplet, täze dem (4 harp)" },
-      { word: "DOST", hint: "Ýanyňda durýan ýoldaş (4 harp)" },
-      { word: "AÝDYM", hint: "Ritm bilen aýdylýan eser (5 harp)" },
-      { word: "GÜÝÇ", hint: "Kuwwat we ynam (4 harp)" },
-      { word: "ŞÄHER", hint: "Yşykly köçeler we ritm (5 harp)" },
-      { word: "ÝÜREK", hint: "Setiriň urýan damary (5 harp)" },
-      { word: "ERKIN", hint: "Çäksiz döredijilik (5 harp)" },
-      { word: "BARLYK", hint: "Ähli zat, bütin älem (6 harp)" },
-      { word: "ÝYLDYZ", hint: "Sahnaň ýagtysy (6 harp)" },
-      { word: "MAGTYM", hint: "Türkmen ruhunyň sözi (6 harp)" }
+    // Rap Studio Pro (Sözlük + Kafiya + Bogun + Metronom + Tükeniksiz Tapgyr)
+    const TK_LEXICON = {
+      rap: ["setir","ritm","akym","kuplet","mikro","saz","ses","depgin","kafiya","söz","baş","aýak","ýürek","güýç"],
+      poeziya: ["yşyk","guşyk","döwür","umyt","säher","ýyldyz","duýgy","şemal","göwün","ömür","bahar","çynar","nury","sözler"],
+      yol: ["maksat","menzil","ädim","ynam","çäge","ýol","geçelge","üstünlik","durnuk","gaýrat","ýeňiş","çap","gözleg"],
+      shaher: ["köçe","çyra","gije","mary","aşgabat","bina","meýdan","şäher","tiz","awto","yşyklar","sesler","sözler"]
+    };
+    const CHALLENGES = [
+      { title: "1-nji Çelň: Ýol we Maksat", cue: "«ýol / maksat» kafiyasyny ulanyp, 2 setir ýazyň.", needRhyme: true },
+      { title: "2-nji Çelň: Gije we Yşyk", cue: "«yşyk / guşyk» ýa-da çekimli meňzeşligi bilen 4 setir düzüň.", needRhyme: true },
+      { title: "3-nji Çelň: Ritm Kupleti", cue: "Her setirde azyndan 3 söz bolan kuplet ýazyň.", needRhyme: false }
     ];
-    const TK_ALPHABET = ["A","Ä","B","Ç","D","E","F","G","H","I","J","Ž","K","L","M","N","Ň","O","Ö","P","R","S","Ş","T","U","Ü","W","Y","Ý","Z"];
+    const VOWELS = new Set(["a","ä","e","i","o","ö","u","ü","y"]);
 
-    let rapState = JSON.parse(localStorage.getItem("master_tk_rap_v1") || "null") || { stage: 1, score: 0, order: [] };
-    let rapScore = rapState.score || 0;
-    let rapStage = rapState.stage || 1;
-    let rapCurrent = TK_RAP_WORDS[0], rapTiles = [], rapPicked = [];
+    let studioState = JSON.parse(localStorage.getItem("master_studio_v1") || "null") || { stage: 1, score: 0, verse: "", customWords: [] };
+    let studioStage = studioState.stage || 1;
+    let studioScore = studioState.score || 0;
+    let customWords = Array.isArray(studioState.customWords) ? studioState.customWords : [];
+    let metroTimer = null, metroBeat = 0;
 
-    function saveRapState() {
-      safeSaveToLocalStorage("master_tk_rap_v1", { stage: rapStage, score: rapScore });
-    }
-
-    function splitTkLetters(word) {
-      return Array.from(word);
-    }
-
-    function setupRapRound() {
-      const idx = (rapStage - 1) % TK_RAP_WORDS.length;
-      const cycle = Math.floor((rapStage - 1) / TK_RAP_WORDS.length);
-      rapCurrent = TK_RAP_WORDS[idx];
-      const targetChars = splitTkLetters(rapCurrent.word);
-      const totalTiles = Math.min(12, Math.max(8, targetChars.length + 3));
-      const pool = TK_ALPHABET.filter(ch => !targetChars.includes(ch)).sort(() => Math.random() - 0.5).slice(0, totalTiles - targetChars.length);
-      rapTiles = [...targetChars, ...pool].sort(() => Math.random() - 0.5);
-      rapPicked = [];
-
-      const bpm = 92 + ((rapStage * 3) % 42);
-      document.getElementById("rapStageText").textContent = `${rapStage}-nji tapgyr`;
-      document.getElementById("rapPromptText").textContent = `Ritm: ${bpm} BPM`;
-      document.getElementById("rapHintText").textContent = cycle > 0 ? `${rapCurrent.hint} · Aýlaw #${cycle + 1}` : rapCurrent.hint;
-      document.getElementById("rapScoreText").textContent = `Rap Bal: ${rapScore}`;
-      document.getElementById("rapStatus").textContent = "";
-      renderRapUI();
-    }
-
-    function renderRapUI() {
-      document.getElementById("rapSlot").textContent = rapPicked.length ? rapPicked.map(x => x.ch).join("") : "---";
-      const grid = document.getElementById("rapLettersGrid");
-      grid.innerHTML = "";
-      rapTiles.forEach((ch, idx) => {
-        const used = rapPicked.some(p => p.idx === idx);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "rap-key" + (used ? " used" : "");
-        btn.textContent = ch;
-        btn.disabled = used;
-        btn.addEventListener("click", () => {
-          rapPicked.push({ idx, ch });
-          playTone(520 + rapPicked.length * 40, 0.06, "sine");
-          renderRapUI();
-        });
-        grid.appendChild(btn);
+    function saveStudioState() {
+      safeSaveToLocalStorage("master_studio_v1", {
+        stage: studioStage,
+        score: studioScore,
+        verse: document.getElementById("verseEditor").value.slice(0, 4000),
+        customWords: customWords.slice(0, 300)
       });
     }
 
-    function checkRapWord() {
-      const attempt = rapPicked.map(x => x.ch).join("");
-      const st = document.getElementById("rapStatus");
-      if (attempt === rapCurrent.word) {
-        const gained = 30 + Math.min(40, (rapStage - 1) * 2);
-        rapScore += gained;
-        rapStage += 1;
-        saveRapState();
-        syncStreakAndXP(gained);
-        syncOrbHUD();
-        playTone(780, 0.14, "triangle");
-        st.textContent = `Dogry! "${attempt}" +${gained} bal · Indiki tapgyra geçilýär...`;
-        setTimeout(setupRapRound, 550);
-      } else {
-        playTone(170, 0.16, "sawtooth");
-        st.textContent = `Başgaça synanyşyň ("${attempt || "-"}"). «Yzyna» ýa-da «Arassala» basyň.`;
+    function countSyllablesTk(word) {
+      const w = (word || "").toLowerCase().replace(/[^a-zäöüýçşňž]/g, "");
+      if (!w) return 0;
+      let c = 0;
+      for (const ch of w) if (VOWELS.has(ch)) c++;
+      return Math.max(1, c);
+    }
+
+    function extractTail(word, len = 3) {
+      const w = (word || "").toLowerCase().replace(/[^a-zäöüýçşňž]/g, "");
+      return w.slice(-len);
+    }
+
+    function extractVowels(word) {
+      return Array.from((word || "").toLowerCase()).filter(ch => VOWELS.has(ch)).join("");
+    }
+
+    function getAllLexiconWords() {
+      const cat = document.getElementById("vocabCategorySelect").value;
+      if (cat === "custom") return [...new Set(customWords)];
+      if (cat === "all") return [...new Set([...TK_LEXICON.rap, ...TK_LEXICON.poeziya, ...TK_LEXICON.yol, ...TK_LEXICON.shaher, ...customWords])];
+      return [...new Set(TK_LEXICON[cat] || [])];
+    }
+
+    function analyzeStudio() {
+      const text = document.getElementById("verseEditor").value;
+      const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+      const words = text.trim() ? text.trim().split(/\s+/) : [];
+      const totalSyl = words.reduce((acc, w) => acc + countSyllablesTk(w), 0);
+
+      document.getElementById("syllableMeter").textContent = `Bogunlar: ${totalSyl} (${lines.length} setir)`;
+      document.getElementById("wordCountMeter").textContent = `Söz: ${words.length}`;
+
+      const lastWord = words.length ? words[words.length - 1].replace(/[^a-zA-ZäöüýçşňžÄÖÜÝÇŞŇŽ]/g, "") : "";
+      const tail = extractTail(lastWord, 2);
+      const vSig = extractVowels(lastWord).slice(-2);
+      document.getElementById("rhymeTargetInfo").textContent = lastWord ? `Soňky söz: "${lastWord}" · Soňky bogun/aýak: "${tail}"` : "Soňky söz: --";
+
+      const pool = getAllLexiconWords();
+      const exact = pool.filter(w => w.toLowerCase() !== lastWord.toLowerCase() && tail && w.toLowerCase().endsWith(tail)).slice(0, 8);
+      const vowel = pool.filter(w => !exact.includes(w) && vSig && extractVowels(w).endsWith(vSig)).slice(0, 8);
+
+      document.getElementById("exactRhymesBox").innerHTML = exact.length
+        ? exact.map(w => `<span class="rhyme-tag" data-w="${w}">Aýak: ${w}</span>`).join("")
+        : `<span style="font-size:11px; color:var(--muted);">Aýak kafiya: täze söz ýazyň ýa-da sözlüge goşuň.</span>`;
+
+      document.getElementById("vowelRhymesBox").innerHTML = vowel.length
+        ? vowel.map(w => `<span class="rhyme-tag vowel" data-w="${w}">Ses: ${w}</span>`).join("")
+        : "";
+
+      document.querySelectorAll(".rhyme-tag").forEach(tag => {
+        tag.addEventListener("click", () => {
+          const ed = document.getElementById("verseEditor");
+          ed.value = (ed.value ? ed.value.trimEnd() + " " : "") + tag.dataset.w;
+          analyzeStudio();
+          saveStudioState();
+        });
+      });
+
+      const scheme = document.getElementById("schemeSelect").value;
+      const ends = lines.map(l => extractTail((l.split(/\s+/).pop() || ""), 2));
+      let schemeOk = false;
+      if (lines.length >= 2) {
+        if (scheme === "AAAA") schemeOk = new Set(ends).size === 1;
+        else if (scheme === "AABB" && lines.length >= 4) schemeOk = ends[0] === ends[1] && ends[2] === ends[3];
+        else if (scheme === "ABAB" && lines.length >= 4) schemeOk = ends[0] === ends[2] && ends[1] === ends[3];
+        else schemeOk = ends[ends.length - 1] === ends[ends.length - 2];
       }
+      document.getElementById("schemeCheck").textContent = `Shema (${scheme}): ${schemeOk ? "✓ Gabat gelýär" : "Gözlenýär"}`;
+
+      const ch = CHALLENGES[(studioStage - 1) % CHALLENGES.length];
+      document.getElementById("studioStagePill").textContent = `Tapgyr #${studioStage}`;
+      document.getElementById("studioScorePill").textContent = `Bal: ${studioScore}`;
+      document.getElementById("challengeBox").innerHTML = `<strong>${ch.title}</strong><br>${ch.cue}`;
+      syncOrbHUD();
+    }
+
+    function toggleMetronome() {
+      const btn = document.getElementById("metroToggleBtn");
+      if (metroTimer) {
+        clearInterval(metroTimer); metroTimer = null;
+        btn.textContent = "♩ Metronom: Öçük";
+        return;
+      }
+      const bpm = Number(document.getElementById("bpmSelect").value || 94);
+      const ms = Math.round(60000 / bpm);
+      metroBeat = 0;
+      btn.textContent = `♩ Metronom: ${bpm} BPM`;
+      metroTimer = setInterval(() => {
+        metroBeat = (metroBeat + 1) % 4;
+        playTone(metroBeat === 0 ? 880 : 580, 0.045, "square");
+      }, ms);
+    }
+
+    function submitStudioChallenge() {
+      const text = document.getElementById("verseEditor").value.trim();
+      const words = text ? text.split(/\s+/) : [];
+      const st = document.getElementById("studioStatus");
+      if (words.length < 4) {
+        st.textContent = "Tapgyry tamamlamak üçin azyndan 4 söz ýazyň.";
+        return;
+      }
+      const gained = 35 + Math.min(45, studioStage * 3);
+      studioScore += gained;
+      studioStage += 1;
+      syncStreakAndXP(gained);
+      saveStudioState();
+      analyzeStudio();
+      playTone(760, 0.14, "triangle");
+      st.textContent = `Tapgyr tamamlandy! +${gained} bal & +${gained} XP · Indiki tapgyr #${studioStage}`;
     }
 
     function runGlobalSearch() {
@@ -534,59 +621,73 @@
       const favs = JSON.parse(localStorage.getItem("shop_favs_v1") || "[]");
       const cart = JSON.parse(localStorage.getItem("shop_cart_v1") || "{}");
       const cnt = Object.values(cart).reduce((a, b) => a + (Number(b.qty) || 0), 0);
-      document.getElementById("profileStatsBox").textContent = `Halan: ${favs.length} • Sebet: ${cnt} • Tapgyr: ${rapStage} • Rap: ${rapScore}`;
+      document.getElementById("profileStatsBox").textContent = `Halan: ${favs.length} • Sebet: ${cnt} • Studio Tapgyr: #${studioStage} • Sözlük: ${customWords.length}`;
     }
     function setActivePanel(panelId, navName) {
       ["gamePanel", "searchPanel", "addSuggestPanel", "profilePanel"].forEach(id => document.getElementById(id).classList.toggle("show", id === panelId));
       document.querySelectorAll(".nav-item").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-nav") === navName));
     }
 
+    document.getElementById("tabStudioBtn").addEventListener("click", () => {
+      document.getElementById("tabStudioBtn").classList.add("active"); document.getElementById("tabOrbBtn").classList.remove("active");
+      document.getElementById("studioModeBox").style.display = "block"; document.getElementById("orbModeBox").style.display = "none";
+    });
     document.getElementById("tabOrbBtn").addEventListener("click", () => {
-      document.getElementById("tabOrbBtn").classList.add("active");
-      document.getElementById("tabRapBtn").classList.remove("active");
-      document.getElementById("orbModeBox").style.display = "block";
-      document.getElementById("rapModeBox").style.display = "none";
+      document.getElementById("tabOrbBtn").classList.add("active"); document.getElementById("tabStudioBtn").classList.remove("active");
+      document.getElementById("orbModeBox").style.display = "block"; document.getElementById("studioModeBox").style.display = "none";
     });
-    document.getElementById("tabRapBtn").addEventListener("click", () => {
-      document.getElementById("tabRapBtn").classList.add("active");
-      document.getElementById("tabOrbBtn").classList.remove("active");
-      document.getElementById("orbModeBox").style.display = "none";
-      document.getElementById("rapModeBox").style.display = "block";
-      if (!rapTiles.length) setupRapRound();
+
+    document.getElementById("verseEditor").addEventListener("input", () => { analyzeStudio(); saveStudioState(); });
+    document.getElementById("schemeSelect").addEventListener("change", analyzeStudio);
+    document.getElementById("vocabCategorySelect").addEventListener("change", analyzeStudio);
+    document.getElementById("metroToggleBtn").addEventListener("click", toggleMetronome);
+    document.getElementById("bpmSelect").addEventListener("change", () => { if (metroTimer) { toggleMetronome(); toggleMetronome(); } });
+    document.getElementById("insertRhymeBtn").addEventListener("click", () => {
+      const pool = getAllLexiconWords();
+      const ed = document.getElementById("verseEditor");
+      const lastW = (ed.value.trim().split(/\s+/).pop() || "").toLowerCase();
+      const tail = extractTail(lastW, 2);
+      const match = pool.find(w => w !== lastW && tail && w.toLowerCase().endsWith(tail)) || pool[0] || "ritm";
+      ed.value = (ed.value ? ed.value.trimEnd() + "\n" : "") + `Her demde ýaňlanýar ${match}`;
+      analyzeStudio(); saveStudioState();
     });
+    document.getElementById("copyVerseBtn").addEventListener("click", () => {
+      const t = document.getElementById("verseEditor").value;
+      if (t && navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {});
+      document.getElementById("studioStatus").textContent = "Kuplet göçürildi.";
+    });
+    document.getElementById("addCustomWordBtn").addEventListener("click", () => {
+      const inp = document.getElementById("customWordInput");
+      const w = inp.value.trim().toLowerCase();
+      if (!w) return;
+      if (!customWords.includes(w)) customWords.unshift(w);
+      inp.value = "";
+      saveStudioState(); analyzeStudio();
+      document.getElementById("studioStatus").textContent = `"${w}" sözlüge goşuldy.`;
+    });
+    document.getElementById("submitChallengeBtn").addEventListener("click", submitStudioChallenge);
 
     document.getElementById("orbWrap").addEventListener("pointerdown", hitOrb);
     document.getElementById("orbRestartBtn").addEventListener("click", resetOrbGame);
-    document.getElementById("orbSoundBtn").addEventListener("click", () => {
-      orbSoundOn = !orbSoundOn;
-      document.getElementById("orbSoundBtn").textContent = orbSoundOn ? "🔊 Ses: Açyk" : "🔇 Ses: Öçük";
-    });
-    document.getElementById("rapCheckBtn").addEventListener("click", checkRapWord);
-    document.getElementById("rapUndoBtn").addEventListener("click", () => { rapPicked.pop(); renderRapUI(); });
-    document.getElementById("rapClearBtn").addEventListener("click", () => { rapPicked = []; renderRapUI(); });
-    document.getElementById("rapNextBtn").addEventListener("click", () => { rapStage += 1; saveRapState(); setupRapRound(); });
+    document.getElementById("orbSoundBtn").addEventListener("click", () => { orbSoundOn = !orbSoundOn; document.getElementById("orbSoundBtn").textContent = orbSoundOn ? "🔊 Ses: Açyk" : "🔇 Ses: Öçük"; });
 
     document.getElementById("citySelect").addEventListener("change", () => { profile.city = document.getElementById("citySelect").value; safeSaveToLocalStorage("master_profile_v1", profile); loadWeather(); });
     document.getElementById("globalSearchInput").addEventListener("input", runGlobalSearch);
-    document.getElementById("prepareAdminMsgBtn").addEventListener("click", () => {
-      const out = document.getElementById("adminSuggestionOutput");
-      out.style.display = "block";
-      out.textContent = `Admine teklib (Master):\nAdy: ${document.getElementById("suggestTitle").value.trim() || "-"}\nSsylka: ${document.getElementById("suggestUrl").value.trim() || "-"}\nBellik: ${document.getElementById("suggestNote").value.trim() || "-"}`;
-      syncStreakAndXP(15);
-    });
+    document.getElementById("prepareAdminMsgBtn").addEventListener("click", () => { const out = document.getElementById("adminSuggestionOutput"); out.style.display = "block"; out.textContent = `Admine teklib (Master):\nAdy: ${document.getElementById("suggestTitle").value.trim() || "-"}\nSsylka: ${document.getElementById("suggestUrl").value.trim() || "-"}\nBellik: ${document.getElementById("suggestNote").value.trim() || "-"}`; syncStreakAndXP(15); });
     document.getElementById("copyAdminMsgBtn").addEventListener("click", () => { const t = document.getElementById("adminSuggestionOutput").textContent; if (t && navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {}); });
     document.getElementById("saveProfileBtn").addEventListener("click", () => { profile = { name: document.getElementById("profileNameInput").value.trim() || "Ulanyjy", city: document.getElementById("profileCitySelect").value || "Mary", bio: document.getElementById("profileBioInput").value.trim() }; safeSaveToLocalStorage("master_profile_v1", profile); document.getElementById("citySelect").value = profile.city; loadWeather(); renderProfileForm(); document.getElementById("profileSavedStatus").textContent = "Profil ýatda saklandy."; });
     document.getElementById("navHomeBtn").addEventListener("click", () => { setActivePanel(null, "home"); window.scrollTo({ top: 0, behavior: "smooth" }); });
     document.getElementById("navSearchBtn").addEventListener("click", () => { setActivePanel("searchPanel", "search"); document.getElementById("globalSearchInput").focus(); });
     document.getElementById("navAddBtn").addEventListener("click", () => setActivePanel("addSuggestPanel", "add"));
-    document.getElementById("navGameBtn").addEventListener("click", () => { setActivePanel("gamePanel", "game"); syncOrbHUD(); if (!rapTiles.length) setupRapRound(); if (!orbRaf) drawOrbLoop(); });
+    document.getElementById("navGameBtn").addEventListener("click", () => { setActivePanel("gamePanel", "game"); analyzeStudio(); if (!orbRaf) drawOrbLoop(); });
     document.getElementById("navRefreshBtn").addEventListener("click", async () => { await Promise.all([loadWeather(), loadVideos(), loadChannels(), loadProductsQuietly()]); setActivePanel(null, "home"); });
     document.getElementById("navProfileBtn").addEventListener("click", () => { renderProfileForm(); setActivePanel("profilePanel", "profile"); });
 
     document.getElementById("citySelect").value = profile.city || "Mary";
+    if (studioState.verse) document.getElementById("verseEditor").value = studioState.verse;
     syncStreakAndXP(0);
     resetOrbGame();
-    setupRapRound();
+    analyzeStudio();
     drawOrbLoop();
     renderChips();
     Promise.all([loadWeather(), loadVideos(), loadChannels(), loadProductsQuietly()]);
