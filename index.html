@@ -26,13 +26,8 @@
     }
     .container { max-width: 760px; margin: 0 auto; padding: 12px; }
 
-    .pulse-bar {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
-    }
-    .pulse-pill {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 10px; text-align: center;
-    }
+    .pulse-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .pulse-pill { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px; text-align: center; }
     .pulse-val { font-size: 16px; font-weight: 900; color: var(--gold); }
     .pulse-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
@@ -65,10 +60,7 @@
     }
     .game-tab.active { background: var(--accent); color: #051109; border-color: var(--accent); }
 
-    .orb-hud {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-      margin-bottom: 10px; font-size: 13px; font-weight: 800;
-    }
+    .orb-hud { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 13px; font-weight: 800; }
     .orb-badge { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px; }
     .orb-canvas-wrap {
       position: relative; width: 100%; max-width: 380px; margin: 0 auto; aspect-ratio: 1 / 1;
@@ -80,25 +72,23 @@
     .orb-actions { display: flex; justify-content: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 
     .rap-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .rap-hud { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 13px; font-weight: 800; }
     .rap-hint { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
     .rap-slot {
-      min-height: 46px; border-radius: 12px; border: 1px dashed #3b5949; background: #0a120e;
+      min-height: 48px; border-radius: 12px; border: 1px dashed #3b5949; background: #0a120e;
       display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px;
-      font-size: 20px; font-weight: 900; letter-spacing: 3px; color: var(--gold); margin-bottom: 10px;
+      font-size: 21px; font-weight: 900; letter-spacing: 3px; color: var(--gold); margin-bottom: 10px;
     }
     .rap-letters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
     .rap-key {
       padding: 12px 6px; border-radius: 11px; border: 1px solid var(--border);
-      background: #14221b; color: var(--text); font-size: 16px; font-weight: 900; cursor: pointer;
+      background: #14221b; color: var(--text); font-size: 17px; font-weight: 900; cursor: pointer;
     }
     .rap-key.used { opacity: 0.35; }
     .rap-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .rap-status { margin-top: 8px; font-size: 12px; font-weight: 700; color: #4ade80; min-height: 18px; }
 
-    .weather-card {
-      background: linear-gradient(135deg, #166534, #0f3d21); color: #fff;
-      border-radius: 18px; padding: 14px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.12);
-    }
+    .weather-card { background: linear-gradient(135deg, #166534, #0f3d21); color: #fff; border-radius: 18px; padding: 14px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.12); }
     .weather-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .city-select { background: #0d1f14; color: #fff; border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 6px 10px; font-size: 13px; font-weight: 700; }
     .weather-status { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
@@ -112,10 +102,7 @@
 
     .chips-row { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 0 12px; }
     .chips-row::-webkit-scrollbar { display: none; }
-    .chip-btn {
-      flex: 0 0 auto; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
-    }
+    .chip-btn { flex: 0 0 auto; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .chip-btn.active { background: var(--accent); color: #051109; border-color: var(--accent); font-weight: 800; }
     .chip-btn.deal-chip { border-color: #f87171; color: #fca5a5; background: #2a1215; font-weight: 700; }
 
@@ -136,11 +123,7 @@
     .channel-open-panel { margin-top: 10px; padding: 10px; background: var(--card-2); border-radius: 10px; border: 1px solid var(--border); font-size: 13px; }
     .channel-open-panel a { display: inline-block; margin-top: 6px; color: #4ade80; font-weight: 700; text-decoration: none; }
 
-    .bottom-nav {
-      position: fixed; left: 0; right: 0; bottom: 0; height: 58px;
-      background: #0e1612; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(6, 1fr); z-index: 40;
-    }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; height: 58px; background: #0e1612; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(6, 1fr); z-index: 40; }
     .nav-item { background: transparent; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10px; color: var(--muted); cursor: pointer; }
     .nav-item.active { color: #4ade80; font-weight: 800; }
   </style>
@@ -155,11 +138,11 @@
 
     <section class="feature-panel" id="gamePanel">
       <div class="game-switcher">
-        <button type="button" class="game-tab active" id="tabOrbBtn">◎ Orbital Rush</button>
-        <button type="button" class="game-tab" id="tabRapBtn">🎤 Rapdan Söz Düz</button>
+        <button type="button" class="game-tab" id="tabOrbBtn">◎ Orbital Rush</button>
+        <button type="button" class="game-tab active" id="tabRapBtn">🎤 Türkmen Söz Düz</button>
       </div>
 
-      <div id="orbModeBox">
+      <div id="orbModeBox" style="display:none;">
         <div class="orb-hud">
           <div class="orb-badge" id="orbScoreBadge">Bal: 0</div>
           <div class="orb-badge" id="orbComboBadge" style="color:var(--gold);">Combo: ×1</div>
@@ -174,19 +157,21 @@
         </div>
       </div>
 
-      <div id="rapModeBox" style="display:none;">
+      <div id="rapModeBox">
         <div class="rap-box">
-          <div class="rap-hud" style="display:flex; justify-content:space-between; gap:8px; margin-bottom:8px; font-size:13px; font-weight:800;">
+          <div class="rap-hud">
+            <span id="rapStageText" style="color:var(--gold);">1-nji tapgyr</span>
             <span id="rapScoreText">Rap Bal: 0</span>
-            <span id="rapPromptText" style="color:var(--gold);">Ritm: --</span>
+            <span id="rapPromptText">Ritm: 94 BPM</span>
           </div>
-          <div class="rap-hint" id="rapHintText">Harplardan rap sözüni düzüň.</div>
+          <div class="rap-hint" id="rapHintText">Türkmençe harplardan sözi düzüň.</div>
           <div class="rap-slot" id="rapSlot">---</div>
           <div class="rap-letters" id="rapLettersGrid"></div>
           <div class="rap-actions">
-            <button type="button" class="primary-btn" id="rapCheckBtn">Tassykla (+30 XP)</button>
+            <button type="button" class="primary-btn" id="rapCheckBtn">Tassykla</button>
+            <button type="button" class="secondary-btn" id="rapUndoBtn">Yzyna</button>
             <button type="button" class="secondary-btn" id="rapClearBtn">Arassala</button>
-            <button type="button" class="secondary-btn" id="rapNextBtn">Täze setir</button>
+            <button type="button" class="secondary-btn" id="rapNextBtn">Indiki tapgyr</button>
           </div>
           <div class="rap-status" id="rapStatus"></div>
         </div>
@@ -245,7 +230,7 @@
     <div class="section-title">Kanallar</div>
     <div id="channelsList"><div style="color:var(--muted); font-size:13px;">Kanallar ýüklenýär...</div></div>
   </main>
-    <nav class="bottom-nav">
+  <nav class="bottom-nav">
     <button type="button" class="nav-item active" data-nav="home" id="navHomeBtn"><span>⌂</span><span>Esasy</span></button>
     <button type="button" class="nav-item" data-nav="search" id="navSearchBtn"><span>⌕</span><span>Gözleg</span></button>
     <button type="button" class="nav-item" data-nav="add" id="navAddBtn"><span>+</span><span>Goşmak</span></button>
@@ -442,28 +427,58 @@
       orbRaf = requestAnimationFrame(() => drawOrbLoop(now));
     }
 
-    // Rapdan Söz Düz
-    const RAP_PACKS = [
-      { word: "FLOW", bpm: "96 BPM", hint: "Rap akymyny düzüň (4 harp)" },
-      { word: "BEAT", bpm: "102 BPM", hint: "Ritmiň ýüregini tapyň (4 harp)" },
-      { word: "RHYME", bpm: "92 BPM", hint: "Kafiya sözüni ýygnaň (5 harp)" },
-      { word: "VERSE", bpm: "108 BPM", hint: "Kupletiň adyny düzüň (5 harp)" },
-      { word: "DROP", bpm: "128 BPM", hint: "Basyň düşýän pursaty (4 harp)" }
+    // Tükeniksiz Türkmençe Söz Düz
+    const TK_RAP_WORDS = [
+      { word: "SÖZ", hint: "Rap setiriniň özeni (3 harp)" },
+      { word: "SES", hint: "Mikrofondan çykýan güýç (3 harp)" },
+      { word: "ÝOL", hint: "Maksada barýan ugrunda (3 harp)" },
+      { word: "ÇAP", hint: "Tiz depgin, çalt akym (3 harp)" },
+      { word: "GÖNI", hint: "Göni efir we dogruçyl setir (4 harp)" },
+      { word: "TÄZE", hint: "Täze kuplet, täze dem (4 harp)" },
+      { word: "DOST", hint: "Ýanyňda durýan ýoldaş (4 harp)" },
+      { word: "AÝDYM", hint: "Ritm bilen aýdylýan eser (5 harp)" },
+      { word: "GÜÝÇ", hint: "Kuwwat we ynam (4 harp)" },
+      { word: "ŞÄHER", hint: "Yşykly köçeler we ritm (5 harp)" },
+      { word: "ÝÜREK", hint: "Setiriň urýan damary (5 harp)" },
+      { word: "ERKIN", hint: "Çäksiz döredijilik (5 harp)" },
+      { word: "BARLYK", hint: "Ähli zat, bütin älem (6 harp)" },
+      { word: "ÝYLDYZ", hint: "Sahnaň ýagtysy (6 harp)" },
+      { word: "MAGTYM", hint: "Türkmen ruhunyň sözi (6 harp)" }
     ];
-    let rapScore = Number(localStorage.getItem("master_rap_score_v1") || "0");
-    let rapCurrent = RAP_PACKS[0], rapTiles = [], rapPicked = [];
+    const TK_ALPHABET = ["A","Ä","B","Ç","D","E","F","G","H","I","J","Ž","K","L","M","N","Ň","O","Ö","P","R","S","Ş","T","U","Ü","W","Y","Ý","Z"];
+
+    let rapState = JSON.parse(localStorage.getItem("master_tk_rap_v1") || "null") || { stage: 1, score: 0, order: [] };
+    let rapScore = rapState.score || 0;
+    let rapStage = rapState.stage || 1;
+    let rapCurrent = TK_RAP_WORDS[0], rapTiles = [], rapPicked = [];
+
+    function saveRapState() {
+      safeSaveToLocalStorage("master_tk_rap_v1", { stage: rapStage, score: rapScore });
+    }
+
+    function splitTkLetters(word) {
+      return Array.from(word);
+    }
 
     function setupRapRound() {
-      rapCurrent = RAP_PACKS[Math.floor(Math.random() * RAP_PACKS.length)];
-      const extra = "MSKLNRT".split("").sort(() => Math.random() - 0.5).slice(0, Math.max(2, 8 - rapCurrent.word.length));
-      rapTiles = [...rapCurrent.word.split(""), ...extra].sort(() => Math.random() - 0.5);
+      const idx = (rapStage - 1) % TK_RAP_WORDS.length;
+      const cycle = Math.floor((rapStage - 1) / TK_RAP_WORDS.length);
+      rapCurrent = TK_RAP_WORDS[idx];
+      const targetChars = splitTkLetters(rapCurrent.word);
+      const totalTiles = Math.min(12, Math.max(8, targetChars.length + 3));
+      const pool = TK_ALPHABET.filter(ch => !targetChars.includes(ch)).sort(() => Math.random() - 0.5).slice(0, totalTiles - targetChars.length);
+      rapTiles = [...targetChars, ...pool].sort(() => Math.random() - 0.5);
       rapPicked = [];
-      document.getElementById("rapPromptText").textContent = `Ritm: ${rapCurrent.bpm}`;
-      document.getElementById("rapHintText").textContent = rapCurrent.hint;
+
+      const bpm = 92 + ((rapStage * 3) % 42);
+      document.getElementById("rapStageText").textContent = `${rapStage}-nji tapgyr`;
+      document.getElementById("rapPromptText").textContent = `Ritm: ${bpm} BPM`;
+      document.getElementById("rapHintText").textContent = cycle > 0 ? `${rapCurrent.hint} · Aýlaw #${cycle + 1}` : rapCurrent.hint;
       document.getElementById("rapScoreText").textContent = `Rap Bal: ${rapScore}`;
       document.getElementById("rapStatus").textContent = "";
       renderRapUI();
     }
+
     function renderRapUI() {
       document.getElementById("rapSlot").textContent = rapPicked.length ? rapPicked.map(x => x.ch).join("") : "---";
       const grid = document.getElementById("rapLettersGrid");
@@ -477,26 +492,29 @@
         btn.disabled = used;
         btn.addEventListener("click", () => {
           rapPicked.push({ idx, ch });
-          playTone(540 + rapPicked.length * 45, 0.06, "sine");
+          playTone(520 + rapPicked.length * 40, 0.06, "sine");
           renderRapUI();
         });
         grid.appendChild(btn);
       });
     }
+
     function checkRapWord() {
       const attempt = rapPicked.map(x => x.ch).join("");
       const st = document.getElementById("rapStatus");
       if (attempt === rapCurrent.word) {
-        rapScore += 30;
-        localStorage.setItem("master_rap_score_v1", String(rapScore));
-        syncStreakAndXP(30);
+        const gained = 30 + Math.min(40, (rapStage - 1) * 2);
+        rapScore += gained;
+        rapStage += 1;
+        saveRapState();
+        syncStreakAndXP(gained);
         syncOrbHUD();
-        playTone(760, 0.14, "triangle");
-        st.textContent = `Dogry! "${attempt}" +30 bal & +30 XP!`;
-        setTimeout(setupRapRound, 700);
+        playTone(780, 0.14, "triangle");
+        st.textContent = `Dogry! "${attempt}" +${gained} bal · Indiki tapgyra geçilýär...`;
+        setTimeout(setupRapRound, 550);
       } else {
         playTone(170, 0.16, "sawtooth");
-        st.textContent = `Başgaça synanyşyň ("${attempt || "-"}"). «Arassala» basyň.`;
+        st.textContent = `Başgaça synanyşyň ("${attempt || "-"}"). «Yzyna» ýa-da «Arassala» basyň.`;
       }
     }
 
@@ -516,7 +534,7 @@
       const favs = JSON.parse(localStorage.getItem("shop_favs_v1") || "[]");
       const cart = JSON.parse(localStorage.getItem("shop_cart_v1") || "{}");
       const cnt = Object.values(cart).reduce((a, b) => a + (Number(b.qty) || 0), 0);
-      document.getElementById("profileStatsBox").textContent = `Halan: ${favs.length} • Sebet: ${cnt} • Orb: ${bestOrb} • Rap: ${rapScore}`;
+      document.getElementById("profileStatsBox").textContent = `Halan: ${favs.length} • Sebet: ${cnt} • Tapgyr: ${rapStage} • Rap: ${rapScore}`;
     }
     function setActivePanel(panelId, navName) {
       ["gamePanel", "searchPanel", "addSuggestPanel", "profilePanel"].forEach(id => document.getElementById(id).classList.toggle("show", id === panelId));
@@ -544,8 +562,9 @@
       document.getElementById("orbSoundBtn").textContent = orbSoundOn ? "🔊 Ses: Açyk" : "🔇 Ses: Öçük";
     });
     document.getElementById("rapCheckBtn").addEventListener("click", checkRapWord);
+    document.getElementById("rapUndoBtn").addEventListener("click", () => { rapPicked.pop(); renderRapUI(); });
     document.getElementById("rapClearBtn").addEventListener("click", () => { rapPicked = []; renderRapUI(); });
-    document.getElementById("rapNextBtn").addEventListener("click", setupRapRound);
+    document.getElementById("rapNextBtn").addEventListener("click", () => { rapStage += 1; saveRapState(); setupRapRound(); });
 
     document.getElementById("citySelect").addEventListener("change", () => { profile.city = document.getElementById("citySelect").value; safeSaveToLocalStorage("master_profile_v1", profile); loadWeather(); });
     document.getElementById("globalSearchInput").addEventListener("input", runGlobalSearch);
