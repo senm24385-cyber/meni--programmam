@@ -60,6 +60,40 @@
     }
     .game-tab.active { background: var(--accent); color: #051109; border-color: var(--accent); }
 
+    .wow-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .wow-pills { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 800; }
+    .wow-pill { background: var(--card-2); border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; color: var(--gold); }
+    .wow-board {
+      background: #0a120e; border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 12px;
+    }
+    .wow-word-row { display: flex; gap: 6px; justify-content: center; margin-bottom: 8px; }
+    .wow-cell {
+      width: 38px; height: 38px; border-radius: 9px; border: 1px solid #2e493b;
+      background: #13211a; color: var(--text); font-size: 17px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; text-transform: uppercase;
+    }
+    .wow-cell.found { background: linear-gradient(135deg, #22c55e, #15803d); color: #051109; border-color: #4ade80; }
+    .wow-cell.hint { border-color: var(--gold); color: var(--gold); }
+    .wow-current {
+      min-height: 40px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900;
+      letter-spacing: 3px; color: var(--gold); margin-bottom: 12px; padding: 6px 10px;
+    }
+    .wow-dial-wrap {
+      position: relative; width: 224px; height: 224px; margin: 0 auto 10px; border-radius: 50%;
+      background: radial-gradient(circle, #172a20 0%, #0d1812 72%); border: 2px solid #2a4537;
+      touch-action: none; user-select: none;
+    }
+    .wow-key {
+      position: absolute; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
+      border: 1px solid #3c634e; background: #192c22; color: var(--text); font-size: 19px; font-weight: 900;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.1s ease;
+    }
+    .wow-key.picked { background: var(--gold); color: #09110c; border-color: #fef08a; transform: scale(1.08); }
+    .wow-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .wow-status { text-align: center; font-size: 12px; font-weight: 700; color: #4ade80; margin-top: 8px; min-height: 18px; }
+    .wow-bonus { margin-top: 10px; background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; font-size: 12px; color: var(--muted); }
+
     .orb-hud { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 13px; font-weight: 800; }
     .orb-badge { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px; }
     .orb-canvas-wrap {
@@ -70,33 +104,6 @@
     #orbCanvas { width: 100%; height: 100%; display: block; }
     .orb-hook { text-align: center; font-size: 12px; font-weight: 700; color: var(--gold); margin-top: 10px; min-height: 18px; }
     .orb-actions { display: flex; justify-content: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-
-    .studio-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .studio-pills { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 800; }
-    .studio-pill { background: var(--card-2); border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; color: var(--gold); }
-    .studio-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .studio-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 11px; }
-    .studio-toolbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-    .studio-toolbar select, .studio-toolbar input {
-      background: #0b120e; color: var(--text); border: 1px solid var(--border); border-radius: 9px;
-      padding: 6px 8px; font-size: 12px;
-    }
-    #verseEditor {
-      width: 100%; min-height: 132px; resize: vertical; background: #0a110d; color: var(--text);
-      border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-size: 14px; line-height: 1.55;
-    }
-    .meter-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 8px; }
-    .rhyme-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-    .rhyme-tag {
-      background: #102419; border: 1px solid #2b523c; color: #86efac;
-      border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .rhyme-tag.vowel { background: #26210c; border-color: #6b5916; color: #fde047; }
-    .challenge-box {
-      background: linear-gradient(135deg, #13281d, #0d1a13); border: 1px solid #29523b;
-      border-radius: 12px; padding: 10px; margin-bottom: 10px; font-size: 12px; line-height: 1.5;
-    }
-    .studio-status { margin-top: 8px; font-size: 12px; font-weight: 700; color: #4ade80; min-height: 18px; }
 
     .weather-card { background: linear-gradient(135deg, #166534, #0f3d21); color: #fff; border-radius: 18px; padding: 14px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.12); }
     .weather-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -143,77 +150,41 @@
     <div class="pulse-bar">
       <div class="pulse-pill"><div class="pulse-val" id="streakVal">1 gün</div><div class="pulse-lbl">Zynjyr</div></div>
       <div class="pulse-pill"><div class="pulse-val" id="xpVal">0 XP</div><div class="pulse-lbl">Dereje</div></div>
-      <div class="pulse-pill"><div class="pulse-val" id="bestOrbVal">0</div><div class="pulse-lbl">Rekord</div></div>
+      <div class="pulse-pill"><div class="pulse-val" id="coinsVal">100</div><div class="pulse-lbl">Teňňe</div></div>
     </div>
 
     <section class="feature-panel" id="gamePanel">
       <div class="game-switcher">
-        <button type="button" class="game-tab active" id="tabStudioBtn">🎤 Rap Studio Pro</button>
+        <button type="button" class="game-tab active" id="tabWowBtn">✦ Söz Düz (WOW)</button>
         <button type="button" class="game-tab" id="tabOrbBtn">◎ Orbital Rush</button>
       </div>
 
-      <div id="studioModeBox">
-        <div class="studio-top">
-          <div class="studio-pills">
-            <span class="studio-pill" id="studioStagePill">Tapgyr #1</span>
-            <span class="studio-pill" id="studioScorePill">Bal: 0</span>
+      <div id="wowModeBox">
+        <div class="wow-top">
+          <div class="wow-pills">
+            <span class="wow-pill" id="wowLevelPill">Dereje 1</span>
+            <span class="wow-pill" id="wowProgressPill">0 / 0 söz</span>
           </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="secondary-btn" id="metroToggleBtn">♩ Metronom: Öçük</button>
-            <select id="bpmSelect" style="background:var(--card-2); color:var(--text); border:1px solid var(--border); border-radius:9px; padding:6px 8px; font-size:12px;">
-              <option value="86">86 BPM</option>
-              <option value="94" selected>94 BPM</option>
-              <option value="108">108 BPM</option>
-              <option value="124">124 BPM</option>
-            </select>
-          </div>
+          <select id="wowLangSelect" style="background:var(--card-2); color:var(--text); border:1px solid var(--border); border-radius:9px; padding:6px 8px; font-size:12px;">
+            <option value="tk">Türkmençe</option>
+            <option value="en">English</option>
+          </select>
         </div>
 
-        <div class="challenge-box" id="challengeBox"></div>
+        <div class="wow-board" id="wowBoard"></div>
+        <div class="wow-current" id="wowCurrentWord">Harplary birleşdiriň</div>
 
-        <div class="studio-grid">
-          <div class="studio-card">
-            <div class="studio-toolbar">
-              <select id="schemeSelect">
-                <option value="AABB">Shema: AABB</option>
-                <option value="ABAB">Shema: ABAB</option>
-                <option value="AAAA">Shema: AAAA</option>
-              </select>
-              <select id="vocabCategorySelect">
-                <option value="all">Sözlük: Ählisi</option>
-                <option value="rap">Rap & Ritm</option>
-                <option value="poeziya">Poeziýa</option>
-                <option value="yol">Ýol & Maksat</option>
-                <option value="shaher">Şäher & Gije</option>
-                <option value="custom">Meniň sözlügim</option>
-              </select>
-              <button type="button" class="secondary-btn" id="insertRhymeBtn">+ Kafiya setir</button>
-              <button type="button" class="secondary-btn" id="copyVerseBtn">Göçür</button>
-            </div>
-            <textarea id="verseEditor" placeholder="Setir ýazyň... Mysal:&#10;Garaňky gijede ýanýar bir yşyk,&#10;Her sözüm ritmde, her demim guşyk."></textarea>
-            <div class="meter-row">
-              <span id="syllableMeter">Bogunlar: 0</span>
-              <span id="schemeCheck">Shema: --</span>
-              <span id="wordCountMeter">Söz: 0</span>
-            </div>
-          </div>
+        <div class="wow-dial-wrap" id="wowDial"></div>
 
-          <div class="studio-card">
-            <div style="font-size:12px; font-weight:800; color:var(--gold); margin-bottom:4px;">Kafiya we Ses Meňzeşligi (Aýak / Çekimli)</div>
-            <div style="font-size:12px; color:var(--muted);" id="rhymeTargetInfo">Soňky söz: --</div>
-            <div class="rhyme-tags" id="exactRhymesBox"></div>
-            <div class="rhyme-tags" id="vowelRhymesBox"></div>
-          </div>
-
-          <div class="studio-card">
-            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <input type="text" id="customWordInput" placeholder="Öz türkmen sözüňizi goşuň..." style="flex:1 1 180px;" />
-              <button type="button" class="secondary-btn" id="addCustomWordBtn">+ Sözlüge goş</button>
-              <button type="button" class="primary-btn" id="submitChallengeBtn">Tapgyry tamamla (+XP)</button>
-            </div>
-            <div class="studio-status" id="studioStatus"></div>
-          </div>
+        <div class="wow-actions">
+          <button type="button" class="primary-btn" id="wowSubmitBtn">Barla</button>
+          <button type="button" class="secondary-btn" id="wowClearBtn">Arassala</button>
+          <button type="button" class="secondary-btn" id="wowShuffleBtn">↻ Garyşdyr</button>
+          <button type="button" class="secondary-btn" id="wowHintBtn">💡 Harp aç (-25)</button>
         </div>
+
+        <div class="wow-status" id="wowStatus"></div>
+        <div class="wow-bonus" id="wowBonusBox">Bonus sözler: entek ýok</div>
       </div>
 
       <div id="orbModeBox" style="display:none;">
@@ -288,7 +259,7 @@
     <button type="button" class="nav-item active" data-nav="home" id="navHomeBtn"><span>⌂</span><span>Esasy</span></button>
     <button type="button" class="nav-item" data-nav="search" id="navSearchBtn"><span>⌕</span><span>Gözleg</span></button>
     <button type="button" class="nav-item" data-nav="add" id="navAddBtn"><span>+</span><span>Goşmak</span></button>
-    <button type="button" class="nav-item" data-nav="game" id="navGameBtn"><span>🎤</span><span>Studio</span></button>
+    <button type="button" class="nav-item" data-nav="game" id="navGameBtn"><span>✦</span><span>Söz Düz</span></button>
     <button type="button" class="nav-item" data-nav="refresh" id="navRefreshBtn"><span>↻</span><span>Refresh</span></button>
     <button type="button" class="nav-item" data-nav="profile" id="navProfileBtn"><span>♟</span><span>Profil</span></button>
   </nav>
@@ -302,7 +273,7 @@
 
     let videos = [], channels = [], products = [], currentTheme = "Ählisi", activeVideo = null;
     let profile = JSON.parse(localStorage.getItem("master_profile_v1") || "null") || { name: "Ulanyjy", city: "Mary", bio: "" };
-    let progress = JSON.parse(localStorage.getItem("master_progress_v1") || "null") || { xp: 0, streak: 1, lastDay: "" };
+    let progress = JSON.parse(localStorage.getItem("master_progress_v1") || "null") || { xp: 0, streak: 1, lastDay: "", coins: 100 };
 
     function clearOldMasterCaches(excludeKey) {
       try {
@@ -335,18 +306,20 @@
       } catch (_) { return readCachedJson(storageKey, maxItems) || []; }
     }
 
-    function syncStreakAndXP(addXp = 0) {
+    function syncStreakAndXP(addXp = 0, addCoins = 0) {
       const today = new Date().toISOString().slice(0, 10);
       if (progress.lastDay !== today) {
         const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
         progress.streak = progress.lastDay === yesterday ? (progress.streak || 1) + 1 : 1;
         progress.lastDay = today;
-        addXp += 10;
+        addXp += 10; addCoins += 15;
       }
-      progress.xp = (progress.xp || 0) + addXp;
+      progress.xp = Math.max(0, (progress.xp || 0) + addXp);
+      progress.coins = Math.max(0, (progress.coins ?? 100) + addCoins);
       safeSaveToLocalStorage("master_progress_v1", progress);
       document.getElementById("streakVal").textContent = `${progress.streak} gün`;
       document.getElementById("xpVal").textContent = `${progress.xp} XP · Lvl ${Math.floor(progress.xp / 100) + 1}`;
+      document.getElementById("coinsVal").textContent = String(progress.coins);
     }
 
     function getWeatherIcon(c) { return c === 0 ? "☀️" : [1,2].includes(c) ? "⛅" : c === 3 ? "☁️" : [51,53,55,61,63,65,80,81,82].includes(c) ? "🌧️" : "🌤️"; }
@@ -419,36 +392,21 @@
     const orbCtx = orbCanvas.getContext("2d");
     let orbScore = 0, orbCombo = 1, orbAngle = 0, orbSpeed = 2.05, orbTargetStart = 0, orbTargetSpan = 0.56;
     let orbAlive = true, orbSoundOn = true, orbFlash = 0, orbRaf = null;
-    let bestOrb = Number(localStorage.getItem("master_orb_best_v1") || "0");
     let audioCtx = null;
-
-    function playTone(freq, dur = 0.09, type = "sine") {
+    function playTone(freq, dur = 0.08, type = "sine") {
       if (!orbSoundOn) return;
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-        osc.type = type; osc.frequency.value = freq; gain.gain.value = 0.08;
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(); osc.stop(audioCtx.currentTime + dur);
-      } catch (_) {}
+      try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); const osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = type; osc.frequency.value = freq; gain.gain.value = 0.07; osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + dur); } catch (_) {}
     }
     function pickOrbTarget() { orbTargetSpan = Math.max(0.32, 0.62 - orbScore * 0.012); orbTargetStart = (orbAngle + 1.2 + Math.random() * 2.8) % (Math.PI * 2); }
-    function syncOrbHUD() {
-      document.getElementById("orbScoreBadge").textContent = `Bal: ${orbScore}`;
-      document.getElementById("orbComboBadge").textContent = `Combo: ×${orbCombo}`;
-      document.getElementById("bestOrbVal").textContent = String(Math.max(bestOrb, studioScore));
-    }
+    function syncOrbHUD() { document.getElementById("orbScoreBadge").textContent = `Bal: ${orbScore}`; document.getElementById("orbComboBadge").textContent = `Combo: ×${orbCombo}`; }
     function resetOrbGame() { orbScore = 0; orbCombo = 1; orbAngle = 0; orbSpeed = 2.05; orbAlive = true; orbFlash = 0; pickOrbTarget(); syncOrbHUD(); document.getElementById("orbHook").textContent = "Altyn zolaga giren badyna basyň!"; }
     function angleDiff(a, b) { let d = (a - b) % (Math.PI * 2); return d < 0 ? d + Math.PI * 2 : d; }
     function hitOrb() {
       if (!orbAlive) { resetOrbGame(); return; }
       if (angleDiff(orbAngle, orbTargetStart) <= orbTargetSpan) {
         orbCombo = Math.min(8, orbCombo + 1); orbScore += 10 * orbCombo; orbSpeed = Math.min(5.4, orbSpeed + 0.14); orbFlash = 1;
-        if (orbScore > bestOrb) { bestOrb = orbScore; localStorage.setItem("master_orb_best_v1", String(bestOrb)); }
-        syncStreakAndXP(orbCombo * 3); playTone(420 + orbCombo * 75, 0.08, "triangle");
-        if (navigator.vibrate) navigator.vibrate(18);
-        pickOrbTarget(); syncOrbHUD();
-      } else { orbAlive = false; playTone(135, 0.22, "sawtooth"); document.getElementById("orbHook").textContent = "Zynjyr üzüldi — basyp täzeden synanyşyň!"; }
+        syncStreakAndXP(orbCombo * 3, 2); playTone(420 + orbCombo * 75, 0.08, "triangle"); pickOrbTarget(); syncOrbHUD();
+      } else { orbAlive = false; playTone(135, 0.2, "sawtooth"); document.getElementById("orbHook").textContent = "Zynjyr üzüldi — basyp täzeden synanyşyň!"; }
     }
     function drawOrbLoop(lastTs = performance.now()) {
       const now = performance.now(), dt = Math.min(0.05, (now - lastTs) / 1000);
@@ -464,145 +422,158 @@
       orbRaf = requestAnimationFrame(() => drawOrbLoop(now));
     }
 
-    // Rap Studio Pro (Sözlük + Kafiya + Bogun + Metronom + Tükeniksiz Tapgyr)
-    const TK_LEXICON = {
-      rap: ["setir","ritm","akym","kuplet","mikro","saz","ses","depgin","kafiya","söz","baş","aýak","ýürek","güýç"],
-      poeziya: ["yşyk","guşyk","döwür","umyt","säher","ýyldyz","duýgy","şemal","göwün","ömür","bahar","çynar","nury","sözler"],
-      yol: ["maksat","menzil","ädim","ynam","çäge","ýol","geçelge","üstünlik","durnuk","gaýrat","ýeňiş","çap","gözleg"],
-      shaher: ["köçe","çyra","gije","mary","aşgabat","bina","meýdan","şäher","tiz","awto","yşyklar","sesler","sözler"]
+    // Words of Wonders / «Игра в слова»
+    const WOW_PACKS = {
+      tk: [
+        { letters: ["S","Ö","Z","L","E","R"], targets: ["SÖZLER","SÖZ","EL","ER","SEL","SER","LÖZ"], extras: ["LER","RES"] },
+        { letters: ["Ý","O","L","Ç","Y","L","A","R"], targets: ["ÝOL","ÇYRA","YLA","ARA","ÇYL","LAR"], extras: ["ÝOLÇY","AR"] },
+        { letters: ["G","Ü","N","E","Ş","L","I"], targets: ["GÜNEŞ","GÜN","ŞEN","EL","SEN","ÜŞ"], extras: ["GÜL","NEŞ"] },
+        { letters: ["K","I","T","A","P","L","A","R"], targets: ["KITAP","ALP","PAR","KIR","TAK","LAR"], extras: ["TAP","PAK"] }
+      ],
+      en: [
+        { letters: ["S","T","O","R","M","S"], targets: ["STORM","STARS","SORT","MOST","ART","ARM"], extras: ["ROTS","TRAM"] },
+        { letters: ["W","O","N","D","E","R","S"], targets: ["WONDER","WORD","DONE","SEND","ROSE","ONE"], extras: ["DOSE","ENDS"] },
+        { letters: ["P","L","A","N","E","T","S"], targets: ["PLANET","PLANE","PLATE","STEP","TAP","PEN"], extras: ["PANTS","PALE"] }
+      ]
     };
-    const CHALLENGES = [
-      { title: "1-nji Çelň: Ýol we Maksat", cue: "«ýol / maksat» kafiyasyny ulanyp, 2 setir ýazyň.", needRhyme: true },
-      { title: "2-nji Çelň: Gije we Yşyk", cue: "«yşyk / guşyk» ýa-da çekimli meňzeşligi bilen 4 setir düzüň.", needRhyme: true },
-      { title: "3-nji Çelň: Ritm Kupleti", cue: "Her setirde azyndan 3 söz bolan kuplet ýazyň.", needRhyme: false }
-    ];
-    const VOWELS = new Set(["a","ä","e","i","o","ö","u","ü","y"]);
 
-    let studioState = JSON.parse(localStorage.getItem("master_studio_v1") || "null") || { stage: 1, score: 0, verse: "", customWords: [] };
-    let studioStage = studioState.stage || 1;
-    let studioScore = studioState.score || 0;
-    let customWords = Array.isArray(studioState.customWords) ? studioState.customWords : [];
-    let metroTimer = null, metroBeat = 0;
+    let wowState = JSON.parse(localStorage.getItem("master_wow_v1") || "null") || { lang: "tk", level: 1, found: [], extras: [], hints: [] };
+    let wowDialLetters = [], wowPicked = [], wowDragging = false;
 
-    function saveStudioState() {
-      safeSaveToLocalStorage("master_studio_v1", {
-        stage: studioStage,
-        score: studioScore,
-        verse: document.getElementById("verseEditor").value.slice(0, 4000),
-        customWords: customWords.slice(0, 300)
+    function saveWowState() { safeSaveToLocalStorage("master_wow_v1", wowState); }
+    function getWowLevelData() {
+      const lang = wowState.lang === "en" ? "en" : "tk";
+      const list = WOW_PACKS[lang];
+      return list[(wowState.level - 1) % list.length];
+    }
+    function loadWowLevel(resetFound = false) {
+      if (resetFound) { wowState.found = []; wowState.extras = []; wowState.hints = []; }
+      const pack = getWowLevelData();
+      wowDialLetters = [...pack.letters];
+      wowPicked = [];
+      saveWowState();
+      renderWowBoard();
+      renderWowDial();
+      updateWowHUD();
+    }
+    function updateWowHUD() {
+      const pack = getWowLevelData();
+      document.getElementById("wowLevelPill").textContent = `Dereje ${wowState.level}`;
+      document.getElementById("wowProgressPill").textContent = `${wowState.found.length} / ${pack.targets.length} söz`;
+      document.getElementById("wowBonusBox").textContent = wowState.extras.length ? `Bonus sözler (+15 XP): ${wowState.extras.join(", ")}` : "Bonus sözler: tagtada ýok, ýöne dogry sözleri tapyň!";
+    }
+    function renderWowBoard() {
+      const pack = getWowLevelData();
+      const board = document.getElementById("wowBoard");
+      board.innerHTML = pack.targets.map((word, wIdx) => {
+        const isFound = wowState.found.includes(word);
+        const chars = Array.from(word);
+        return `<div class="wow-word-row">${chars.map((ch, cIdx) => {
+          const key = `${wIdx}:${cIdx}`;
+          const isHint = wowState.hints.includes(key);
+          const cls = "wow-cell" + (isFound ? " found" : "") + (!isFound && isHint ? " hint" : "");
+          return `<div class="${cls}">${isFound || isHint ? ch : ""}</div>`;
+        }).join("")}</div>`;
+      }).join("");
+    }
+    function renderWowDial() {
+      const dial = document.getElementById("wowDial");
+      dial.innerHTML = "";
+      const cx = 112, cy = 112, r = 78;
+      wowDialLetters.forEach((ch, idx) => {
+        const angle = (idx / wowDialLetters.length) * Math.PI * 2 - Math.PI / 2;
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "wow-key" + (wowPicked.includes(idx) ? " picked" : "");
+        btn.style.left = `${x}px`;
+        btn.style.top = `${y}px`;
+        btn.dataset.idx = String(idx);
+        btn.textContent = ch;
+        btn.addEventListener("pointerdown", e => {
+          e.preventDefault(); wowDragging = true; toggleWowPick(idx);
+        });
+        btn.addEventListener("pointerenter", () => {
+          if (wowDragging && !wowPicked.includes(idx)) toggleWowPick(idx);
+        });
+        dial.appendChild(btn);
       });
+      renderWowCurrent();
     }
-
-    function countSyllablesTk(word) {
-      const w = (word || "").toLowerCase().replace(/[^a-zäöüýçşňž]/g, "");
-      if (!w) return 0;
-      let c = 0;
-      for (const ch of w) if (VOWELS.has(ch)) c++;
-      return Math.max(1, c);
+    function toggleWowPick(idx) {
+      if (wowPicked.includes(idx)) return;
+      wowPicked.push(idx);
+      playTone(460 + wowPicked.length * 55, 0.05, "sine");
+      renderWowDial();
     }
-
-    function extractTail(word, len = 3) {
-      const w = (word || "").toLowerCase().replace(/[^a-zäöüýçşňž]/g, "");
-      return w.slice(-len);
+    function renderWowCurrent() {
+      const word = wowPicked.map(i => wowDialLetters[i]).join("");
+      document.getElementById("wowCurrentWord").textContent = word || "Harplary birleşdiriň";
     }
+    function submitWowWord() {
+      const word = wowPicked.map(i => wowDialLetters[i]).join("");
+      const pack = getWowLevelData();
+      const st = document.getElementById("wowStatus");
+      wowPicked = [];
+      renderWowDial();
+      if (!word) return;
 
-    function extractVowels(word) {
-      return Array.from((word || "").toLowerCase()).filter(ch => VOWELS.has(ch)).join("");
+      if (pack.targets.includes(word)) {
+        if (!wowState.found.includes(word)) {
+          wowState.found.push(word);
+          syncStreakAndXP(25, 10);
+          playTone(760, 0.14, "triangle");
+          st.textContent = `Tapylady: ${word} (+25 XP, +10 teňňe)`;
+        } else {
+          st.textContent = `"${word}" eýýäm tapyldy.`;
+        }
+      } else if ((pack.extras || []).includes(word)) {
+        if (!wowState.extras.includes(word)) {
+          wowState.extras.push(word);
+          syncStreakAndXP(15, 8);
+          playTone(640, 0.12, "triangle");
+          st.textContent = `Bonus söz: ${word} (+15 XP, +8 teňňe)`;
+        } else {
+          st.textContent = `Bonus "${word}" eýýäm hasaplandy.`;
+        }
+      } else {
+        playTone(180, 0.15, "sawtooth");
+        st.textContent = `"${word}" bu derejede ýok.`;
+      }
+
+      if (wowState.found.length >= pack.targets.length) {
+        wowState.level += 1;
+        syncStreakAndXP(60, 35);
+        st.textContent = `Dereje tamamlandy! +60 XP · Dereje ${wowState.level} açyldy!`;
+        loadWowLevel(true);
+        return;
+      }
+      saveWowState();
+      renderWowBoard();
+      updateWowHUD();
     }
-
-    function getAllLexiconWords() {
-      const cat = document.getElementById("vocabCategorySelect").value;
-      if (cat === "custom") return [...new Set(customWords)];
-      if (cat === "all") return [...new Set([...TK_LEXICON.rap, ...TK_LEXICON.poeziya, ...TK_LEXICON.yol, ...TK_LEXICON.shaher, ...customWords])];
-      return [...new Set(TK_LEXICON[cat] || [])];
-    }
-
-    function analyzeStudio() {
-      const text = document.getElementById("verseEditor").value;
-      const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
-      const words = text.trim() ? text.trim().split(/\s+/) : [];
-      const totalSyl = words.reduce((acc, w) => acc + countSyllablesTk(w), 0);
-
-      document.getElementById("syllableMeter").textContent = `Bogunlar: ${totalSyl} (${lines.length} setir)`;
-      document.getElementById("wordCountMeter").textContent = `Söz: ${words.length}`;
-
-      const lastWord = words.length ? words[words.length - 1].replace(/[^a-zA-ZäöüýçşňžÄÖÜÝÇŞŇŽ]/g, "") : "";
-      const tail = extractTail(lastWord, 2);
-      const vSig = extractVowels(lastWord).slice(-2);
-      document.getElementById("rhymeTargetInfo").textContent = lastWord ? `Soňky söz: "${lastWord}" · Soňky bogun/aýak: "${tail}"` : "Soňky söz: --";
-
-      const pool = getAllLexiconWords();
-      const exact = pool.filter(w => w.toLowerCase() !== lastWord.toLowerCase() && tail && w.toLowerCase().endsWith(tail)).slice(0, 8);
-      const vowel = pool.filter(w => !exact.includes(w) && vSig && extractVowels(w).endsWith(vSig)).slice(0, 8);
-
-      document.getElementById("exactRhymesBox").innerHTML = exact.length
-        ? exact.map(w => `<span class="rhyme-tag" data-w="${w}">Aýak: ${w}</span>`).join("")
-        : `<span style="font-size:11px; color:var(--muted);">Aýak kafiya: täze söz ýazyň ýa-da sözlüge goşuň.</span>`;
-
-      document.getElementById("vowelRhymesBox").innerHTML = vowel.length
-        ? vowel.map(w => `<span class="rhyme-tag vowel" data-w="${w}">Ses: ${w}</span>`).join("")
-        : "";
-
-      document.querySelectorAll(".rhyme-tag").forEach(tag => {
-        tag.addEventListener("click", () => {
-          const ed = document.getElementById("verseEditor");
-          ed.value = (ed.value ? ed.value.trimEnd() + " " : "") + tag.dataset.w;
-          analyzeStudio();
-          saveStudioState();
+    function useWowHint() {
+      if ((progress.coins ?? 100) < 25) {
+        document.getElementById("wowStatus").textContent = "Harp açmak üçin 25 teňňe gerek.";
+        return;
+      }
+      const pack = getWowLevelData();
+      const candidates = [];
+      pack.targets.forEach((word, wIdx) => {
+        if (wowState.found.includes(word)) return;
+        Array.from(word).forEach((_, cIdx) => {
+          const k = `${wIdx}:${cIdx}`;
+          if (!wowState.hints.includes(k)) candidates.push(k);
         });
       });
-
-      const scheme = document.getElementById("schemeSelect").value;
-      const ends = lines.map(l => extractTail((l.split(/\s+/).pop() || ""), 2));
-      let schemeOk = false;
-      if (lines.length >= 2) {
-        if (scheme === "AAAA") schemeOk = new Set(ends).size === 1;
-        else if (scheme === "AABB" && lines.length >= 4) schemeOk = ends[0] === ends[1] && ends[2] === ends[3];
-        else if (scheme === "ABAB" && lines.length >= 4) schemeOk = ends[0] === ends[2] && ends[1] === ends[3];
-        else schemeOk = ends[ends.length - 1] === ends[ends.length - 2];
-      }
-      document.getElementById("schemeCheck").textContent = `Shema (${scheme}): ${schemeOk ? "✓ Gabat gelýär" : "Gözlenýär"}`;
-
-      const ch = CHALLENGES[(studioStage - 1) % CHALLENGES.length];
-      document.getElementById("studioStagePill").textContent = `Tapgyr #${studioStage}`;
-      document.getElementById("studioScorePill").textContent = `Bal: ${studioScore}`;
-      document.getElementById("challengeBox").innerHTML = `<strong>${ch.title}</strong><br>${ch.cue}`;
-      syncOrbHUD();
-    }
-
-    function toggleMetronome() {
-      const btn = document.getElementById("metroToggleBtn");
-      if (metroTimer) {
-        clearInterval(metroTimer); metroTimer = null;
-        btn.textContent = "♩ Metronom: Öçük";
-        return;
-      }
-      const bpm = Number(document.getElementById("bpmSelect").value || 94);
-      const ms = Math.round(60000 / bpm);
-      metroBeat = 0;
-      btn.textContent = `♩ Metronom: ${bpm} BPM`;
-      metroTimer = setInterval(() => {
-        metroBeat = (metroBeat + 1) % 4;
-        playTone(metroBeat === 0 ? 880 : 580, 0.045, "square");
-      }, ms);
-    }
-
-    function submitStudioChallenge() {
-      const text = document.getElementById("verseEditor").value.trim();
-      const words = text ? text.split(/\s+/) : [];
-      const st = document.getElementById("studioStatus");
-      if (words.length < 4) {
-        st.textContent = "Tapgyry tamamlamak üçin azyndan 4 söz ýazyň.";
-        return;
-      }
-      const gained = 35 + Math.min(45, studioStage * 3);
-      studioScore += gained;
-      studioStage += 1;
-      syncStreakAndXP(gained);
-      saveStudioState();
-      analyzeStudio();
-      playTone(760, 0.14, "triangle");
-      st.textContent = `Tapgyr tamamlandy! +${gained} bal & +${gained} XP · Indiki tapgyr #${studioStage}`;
+      if (!candidates.length) return;
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      wowState.hints.push(pick);
+      syncStreakAndXP(0, -25);
+      saveWowState();
+      renderWowBoard();
+      document.getElementById("wowStatus").textContent = "1 harp açyldy (-25 teňňe).";
     }
 
     function runGlobalSearch() {
@@ -621,51 +592,21 @@
       const favs = JSON.parse(localStorage.getItem("shop_favs_v1") || "[]");
       const cart = JSON.parse(localStorage.getItem("shop_cart_v1") || "{}");
       const cnt = Object.values(cart).reduce((a, b) => a + (Number(b.qty) || 0), 0);
-      document.getElementById("profileStatsBox").textContent = `Halan: ${favs.length} • Sebet: ${cnt} • Studio Tapgyr: #${studioStage} • Sözlük: ${customWords.length}`;
+      document.getElementById("profileStatsBox").textContent = `Halan: ${favs.length} • Sebet: ${cnt} • Dereje: ${wowState.level} • Bonus: ${wowState.extras.length}`;
     }
     function setActivePanel(panelId, navName) {
       ["gamePanel", "searchPanel", "addSuggestPanel", "profilePanel"].forEach(id => document.getElementById(id).classList.toggle("show", id === panelId));
       document.querySelectorAll(".nav-item").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-nav") === navName));
     }
 
-    document.getElementById("tabStudioBtn").addEventListener("click", () => {
-      document.getElementById("tabStudioBtn").classList.add("active"); document.getElementById("tabOrbBtn").classList.remove("active");
-      document.getElementById("studioModeBox").style.display = "block"; document.getElementById("orbModeBox").style.display = "none";
-    });
-    document.getElementById("tabOrbBtn").addEventListener("click", () => {
-      document.getElementById("tabOrbBtn").classList.add("active"); document.getElementById("tabStudioBtn").classList.remove("active");
-      document.getElementById("orbModeBox").style.display = "block"; document.getElementById("studioModeBox").style.display = "none";
-    });
-
-    document.getElementById("verseEditor").addEventListener("input", () => { analyzeStudio(); saveStudioState(); });
-    document.getElementById("schemeSelect").addEventListener("change", analyzeStudio);
-    document.getElementById("vocabCategorySelect").addEventListener("change", analyzeStudio);
-    document.getElementById("metroToggleBtn").addEventListener("click", toggleMetronome);
-    document.getElementById("bpmSelect").addEventListener("change", () => { if (metroTimer) { toggleMetronome(); toggleMetronome(); } });
-    document.getElementById("insertRhymeBtn").addEventListener("click", () => {
-      const pool = getAllLexiconWords();
-      const ed = document.getElementById("verseEditor");
-      const lastW = (ed.value.trim().split(/\s+/).pop() || "").toLowerCase();
-      const tail = extractTail(lastW, 2);
-      const match = pool.find(w => w !== lastW && tail && w.toLowerCase().endsWith(tail)) || pool[0] || "ritm";
-      ed.value = (ed.value ? ed.value.trimEnd() + "\n" : "") + `Her demde ýaňlanýar ${match}`;
-      analyzeStudio(); saveStudioState();
-    });
-    document.getElementById("copyVerseBtn").addEventListener("click", () => {
-      const t = document.getElementById("verseEditor").value;
-      if (t && navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {});
-      document.getElementById("studioStatus").textContent = "Kuplet göçürildi.";
-    });
-    document.getElementById("addCustomWordBtn").addEventListener("click", () => {
-      const inp = document.getElementById("customWordInput");
-      const w = inp.value.trim().toLowerCase();
-      if (!w) return;
-      if (!customWords.includes(w)) customWords.unshift(w);
-      inp.value = "";
-      saveStudioState(); analyzeStudio();
-      document.getElementById("studioStatus").textContent = `"${w}" sözlüge goşuldy.`;
-    });
-    document.getElementById("submitChallengeBtn").addEventListener("click", submitStudioChallenge);
+    document.addEventListener("pointerup", () => { if (wowDragging) { wowDragging = false; if (wowPicked.length >= 2) submitWowWord(); } });
+    document.getElementById("tabWowBtn").addEventListener("click", () => { document.getElementById("tabWowBtn").classList.add("active"); document.getElementById("tabOrbBtn").classList.remove("active"); document.getElementById("wowModeBox").style.display = "block"; document.getElementById("orbModeBox").style.display = "none"; });
+    document.getElementById("tabOrbBtn").addEventListener("click", () => { document.getElementById("tabOrbBtn").classList.add("active"); document.getElementById("tabWowBtn").classList.remove("active"); document.getElementById("orbModeBox").style.display = "block"; document.getElementById("wowModeBox").style.display = "none"; });
+    document.getElementById("wowLangSelect").addEventListener("change", () => { wowState.lang = document.getElementById("wowLangSelect").value; loadWowLevel(true); });
+    document.getElementById("wowSubmitBtn").addEventListener("click", submitWowWord);
+    document.getElementById("wowClearBtn").addEventListener("click", () => { wowPicked = []; renderWowDial(); });
+    document.getElementById("wowShuffleBtn").addEventListener("click", () => { wowDialLetters.sort(() => Math.random() - 0.5); wowPicked = []; renderWowDial(); });
+    document.getElementById("wowHintBtn").addEventListener("click", useWowHint);
 
     document.getElementById("orbWrap").addEventListener("pointerdown", hitOrb);
     document.getElementById("orbRestartBtn").addEventListener("click", resetOrbGame);
@@ -673,21 +614,21 @@
 
     document.getElementById("citySelect").addEventListener("change", () => { profile.city = document.getElementById("citySelect").value; safeSaveToLocalStorage("master_profile_v1", profile); loadWeather(); });
     document.getElementById("globalSearchInput").addEventListener("input", runGlobalSearch);
-    document.getElementById("prepareAdminMsgBtn").addEventListener("click", () => { const out = document.getElementById("adminSuggestionOutput"); out.style.display = "block"; out.textContent = `Admine teklib (Master):\nAdy: ${document.getElementById("suggestTitle").value.trim() || "-"}\nSsylka: ${document.getElementById("suggestUrl").value.trim() || "-"}\nBellik: ${document.getElementById("suggestNote").value.trim() || "-"}`; syncStreakAndXP(15); });
+    document.getElementById("prepareAdminMsgBtn").addEventListener("click", () => { const out = document.getElementById("adminSuggestionOutput"); out.style.display = "block"; out.textContent = `Admine teklib (Master):\nAdy: ${document.getElementById("suggestTitle").value.trim() || "-"}\nSsylka: ${document.getElementById("suggestUrl").value.trim() || "-"}\nBellik: ${document.getElementById("suggestNote").value.trim() || "-"}`; syncStreakAndXP(15, 5); });
     document.getElementById("copyAdminMsgBtn").addEventListener("click", () => { const t = document.getElementById("adminSuggestionOutput").textContent; if (t && navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {}); });
     document.getElementById("saveProfileBtn").addEventListener("click", () => { profile = { name: document.getElementById("profileNameInput").value.trim() || "Ulanyjy", city: document.getElementById("profileCitySelect").value || "Mary", bio: document.getElementById("profileBioInput").value.trim() }; safeSaveToLocalStorage("master_profile_v1", profile); document.getElementById("citySelect").value = profile.city; loadWeather(); renderProfileForm(); document.getElementById("profileSavedStatus").textContent = "Profil ýatda saklandy."; });
     document.getElementById("navHomeBtn").addEventListener("click", () => { setActivePanel(null, "home"); window.scrollTo({ top: 0, behavior: "smooth" }); });
     document.getElementById("navSearchBtn").addEventListener("click", () => { setActivePanel("searchPanel", "search"); document.getElementById("globalSearchInput").focus(); });
     document.getElementById("navAddBtn").addEventListener("click", () => setActivePanel("addSuggestPanel", "add"));
-    document.getElementById("navGameBtn").addEventListener("click", () => { setActivePanel("gamePanel", "game"); analyzeStudio(); if (!orbRaf) drawOrbLoop(); });
+    document.getElementById("navGameBtn").addEventListener("click", () => { setActivePanel("gamePanel", "game"); loadWowLevel(false); if (!orbRaf) drawOrbLoop(); });
     document.getElementById("navRefreshBtn").addEventListener("click", async () => { await Promise.all([loadWeather(), loadVideos(), loadChannels(), loadProductsQuietly()]); setActivePanel(null, "home"); });
     document.getElementById("navProfileBtn").addEventListener("click", () => { renderProfileForm(); setActivePanel("profilePanel", "profile"); });
 
     document.getElementById("citySelect").value = profile.city || "Mary";
-    if (studioState.verse) document.getElementById("verseEditor").value = studioState.verse;
-    syncStreakAndXP(0);
+    document.getElementById("wowLangSelect").value = wowState.lang || "tk";
+    syncStreakAndXP(0, 0);
     resetOrbGame();
-    analyzeStudio();
+    loadWowLevel(false);
     drawOrbLoop();
     renderChips();
     Promise.all([loadWeather(), loadVideos(), loadChannels(), loadProductsQuietly()]);
