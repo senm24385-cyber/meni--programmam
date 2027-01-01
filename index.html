@@ -367,7 +367,7 @@
         });
         const d = await r.json();
         if (d.answer || d.text) return d.answer || d.text;
-      } catch (_) {
+      } catch (_) {}
       const hit = AI_BANK.find(x => q.toLowerCase().includes(x.w.toLowerCase()));
       return hit ? `${hit.w}: ${hit.d}` : `«${q}» boýunça gysga jogap: sanawda gabat gelmedik bolsa, Profil bölümine API/Worker salgysyny ýa-da açary giriziň.`;
     }
