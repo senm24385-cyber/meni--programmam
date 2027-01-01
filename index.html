@@ -358,17 +358,16 @@
       const q = prompt.trim(); if (!q) return "";
       if (/^[0-9+\-*/().\s]+$/.test(q)) {
         try { return `Hasaplama: ${Function('"use strict";return (' + q + ')')()}`; } catch (_) {}
-      }
-      if (profile.endpoint) {
-        try {
-          const r = await fetch(profile.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt: q }) });
-          const d = await r.json(); if (d.answer || d.text) return d.answer || d.text;
-        } catch (_) {}
-      }
-          const d = await r.json(); const t = d?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (t) return t;
-        } catch (_) {}
-      }
+      }      const workerUrl = (profile.endpoint || "https://orange-feather-7ce9.senm24385.workers.dev").trim();
+      try {
+        const r = await fetch(workerUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: q })
+        });
+        const d = await r.json();
+        if (d.answer || d.text) return d.answer || d.text;
+      } catch (_) {
       const hit = AI_BANK.find(x => q.toLowerCase().includes(x.w.toLowerCase()));
       return hit ? `${hit.w}: ${hit.d}` : `«${q}» boýunça gysga jogap: sanawda gabat gelmedik bolsa, Profil bölümine API/Worker salgysyny ýa-da açary giriziň.`;
     }
