@@ -7,168 +7,75 @@
   <style>
     * { box-sizing: border-box; }
     :root {
-      --bg: #090f0c;
-      --card: #121c17;
-      --card-2: #18251f;
-      --accent: #22c55e;
-      --gold: #facc15;
-      --text: #eef7f1;
-      --muted: #94a89d;
-      --border: #25382e;
-      --red: #ef4444;
+      --bg: #090f0c; --card: #121c17; --card-2: #18251f;
+      --accent: #22c55e; --gold: #facc15; --text: #eef7f1;
+      --muted: #94a89d; --border: #25382e; --red: #ef4444;
     }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: radial-gradient(circle at top, #152a1f 0%, var(--bg) 60%);
-      color: var(--text);
-      padding-top: 8px;
-      padding-bottom: 78px;
+      color: var(--text); padding: 10px 12px 78px;
     }
-    .container { max-width: 760px; margin: 0 auto; padding: 12px; }
+    .container { max-width: 760px; margin: 0 auto; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
 
     .pulse-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .pulse-pill { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px; text-align: center; }
     .pulse-val { font-size: 16px; font-weight: 900; color: var(--gold); }
     .pulse-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .feature-panel {
-      display: none; background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; margin-bottom: 12px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
-    }
-    .feature-panel.show { display: block; }
-    .feature-panel h3 { margin: 0 0 10px; font-size: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .primary-btn { background: linear-gradient(135deg, #22c55e, #15803d); color: #051109; border: none; border-radius: 11px; padding: 9px 13px; font-size: 13px; font-weight: 900; cursor: pointer; }
+    .secondary-btn { background: var(--card-2); color: var(--text); border: 1px solid var(--border); border-radius: 11px; padding: 8px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    .game-switcher { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-    .game-tab {
-      flex: 1 1 95px; padding: 9px 10px; border-radius: 11px; border: 1px solid var(--border);
-      background: var(--card-2); color: var(--muted); font-size: 12px; font-weight: 800; cursor: pointer;
-    }
-    .game-tab.active { background: var(--accent); color: #051109; border-color: var(--accent); }
-
-    .primary-btn {
-      background: linear-gradient(135deg, #22c55e, #15803d); color: #051109;
-      border: none; border-radius: 11px; padding: 9px 13px; font-size: 13px; font-weight: 900; cursor: pointer;
-    }
-    .secondary-btn {
-      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 11px; padding: 8px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-
-    /* Söz Düz (WOW) */
-    .wow-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .wow-pills { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 800; }
-    .wow-pill { background: var(--card-2); border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; color: var(--gold); }
-    .wow-board { background: #0a120e; border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
-    .wow-word-row { display: flex; gap: 6px; justify-content: center; margin-bottom: 8px; }
-    .wow-cell {
-      width: 36px; height: 36px; border-radius: 9px; border: 1px solid #2e493b;
-      background: #13211a; color: var(--text); font-size: 16px; font-weight: 900;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .wow-cell.found { background: linear-gradient(135deg, #22c55e, #15803d); color: #051109; border-color: #4ade80; }
-    .wow-cell.hint { border-color: var(--gold); color: var(--gold); }
-    .wow-current {
-      min-height: 40px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900;
-      letter-spacing: 3px; color: var(--gold); margin-bottom: 10px; padding: 6px 10px;
-    }
-    .wow-dial-wrap {
-      position: relative; width: 228px; height: 228px; margin: 0 auto 10px; border-radius: 50%;
-      background: radial-gradient(circle, #172a20 0%, #0d1812 72%); border: 2px solid #2a4537;
-      touch-action: none; user-select: none;
-    }
-    .wow-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .wow-key {
-      position: absolute; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%;
-      border: 1px solid #3c634e; background: #192c22; color: var(--text); font-size: 18px; font-weight: 900;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2;
-      transition: transform 0.08s ease, background 0.08s ease;
-    }
-    .wow-key.picked { background: var(--gold); color: #09110c; border-color: #fef08a; transform: scale(1.08); }
-    .wow-actions { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; }
-    .wow-status { text-align: center; font-size: 12px; font-weight: 700; color: #4ade80; margin-top: 8px; min-height: 18px; }
-    .ai-word-note { margin-top: 10px; background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-size: 12px; line-height: 1.5; }
-
-    /* Online Dükan (Arzan) */
-    .shop-toolbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-    .shop-toolbar input, .shop-toolbar select {
-      flex: 1 1 130px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card-2); color: var(--text); font-size: 13px;
-    }
-    .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (max-width: 480px) { .shop-grid { grid-template-columns: 1fr; } }
-    .product-card {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-      display: flex; flex-direction: column;
-    }
-    .product-img-wrap { position: relative; aspect-ratio: 4 / 3; background: #0c1410; }
-    .product-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .disc-badge {
-      position: absolute; top: 8px; left: 8px; background: var(--red); color: #fff;
-      font-size: 11px; font-weight: 900; padding: 3px 7px; border-radius: 999px;
-    }
-    .fav-btn {
-      position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%;
-      border: none; background: rgba(0,0,0,0.6); color: #fff; font-size: 16px; cursor: pointer;
-    }
-    .fav-btn.active { color: #f87171; }
-    .product-body { padding: 10px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-    .product-title { font-size: 14px; font-weight: 800; }
-    .product-meta { font-size: 11px; color: var(--muted); }
-    .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: auto; }
-    .price-now { font-size: 16px; font-weight: 900; color: var(--gold); }
-    .price-old { font-size: 12px; color: var(--muted); text-decoration: line-through; }
-    .cart-box { margin-top: 12px; background: #0b130f; border: 1px solid var(--border); border-radius: 14px; padding: 12px; font-size: 13px; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); }
-
-    /* AI Chat & Orbital Rush */
-    .ai-chat-box { background: #0a120e; border: 1px solid var(--border); border-radius: 14px; padding: 10px; max-height: 220px; overflow-y: auto; margin-bottom: 10px; font-size: 13px; line-height: 1.5; }
-    .ai-msg { padding: 8px 10px; border-radius: 10px; margin-bottom: 8px; }
-    .ai-msg.user { background: #173022; border: 1px solid #2c573f; }
-    .ai-msg.bot { background: var(--card-2); border: 1px solid var(--border); }
-    .ai-row { display: flex; gap: 8px; }
-    .ai-row input { flex: 1; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 14px; }
-    .orb-canvas-wrap { width: 100%; max-width: 340px; margin: 0 auto; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); background: #070d0a; cursor: pointer; }
-    #orbCanvas { width: 100%; height: 100%; display: block; }
-
-    /* Weather / Chips / Video / Channels */
     .weather-card { background: linear-gradient(135deg, #166534, #0f3d21); color: #fff; border-radius: 18px; padding: 14px; margin-bottom: 12px; }
-    .weather-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .city-select { background: #0d1f14; color: #fff; border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 6px 10px; font-size: 13px; font-weight: 700; }
-    .refresh-btn { background: rgba(255,255,255,.18); color: #fff; border: none; border-radius: 8px; padding: 4px 8px; cursor: pointer; }
+    .weather-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .city-select { background: #0d1f14; color: #fff; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; padding: 6px 10px; font-weight: 700; }
     .weather-temp { font-size: 28px; font-weight: 900; }
-    .weather-meta { font-size: 12px; opacity: .9; margin-top: 4px; }
     .forecast-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
     .forecast-day { background: rgba(0,0,0,.22); border-radius: 10px; padding: 8px 4px; text-align: center; font-size: 11px; }
-    .forecast-day.today { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); font-weight: 700; }
 
-    .chips-row { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 4px 0 12px; }
-    .chip-btn { flex: 0 0 auto; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    .chip-btn.active { background: var(--accent); color: #051109; border-color: var(--accent); font-weight: 800; }
-    .chip-btn.deal-chip { border-color: #f87171; color: #fca5a5; background: #2a1215; font-weight: 800; }
+    .chips-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 12px; }
+    .chip-btn { flex: 0 0 auto; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .chip-btn.active { background: var(--accent); color: #051109; border-color: var(--accent); }
+    .chip-btn.deal-chip { border-color: #f87171; color: #fca5a5; background: #2a1215; }
 
-    .stage-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 12px; }
-    .live-badge { font-size: 12px; font-weight: 800; color: #f87171; margin-bottom: 8px; }
-    .player-box { width: 100%; aspect-ratio: 16 / 9; background: #070a08; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .player-box { width: 100%; aspect-ratio: 16/9; background: #070a08; border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
     .player-box iframe { width: 100%; height: 100%; border: none; }
-    .video-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
-    .video-sub-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
     .yt-link { color: #4ade80; font-weight: 700; text-decoration: none; }
 
-    .section-title { font-size: 17px; font-weight: 800; margin: 14px 0 10px; }
-    .channel-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 12px; }
-    .channel-body { padding: 12px; }
-    .channel-name { font-size: 16px; font-weight: 800; }
-    .channel-desc { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .switcher { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn { flex: 1 1 95px; padding: 9px; border-radius: 11px; border: 1px solid var(--border); background: var(--card-2); color: var(--muted); font-size: 12px; font-weight: 800; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); color: #051109; }
+
+    .wow-board { background: #0a120e; border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin-bottom: 10px; }
+    .wow-row { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; flex-wrap: wrap; }
+    .wow-cell { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #2e493b; background: #13211a; display: flex; align-items: center; justify-content: center; font-weight: 900; }
+    .wow-cell.found { background: var(--accent); color: #051109; }
+    .wow-cell.hint { border-color: var(--gold); color: var(--gold); }
+    .wow-q { font-size: 12px; color: var(--muted); flex: 1 1 140px; }
+    .wow-current { min-height: 38px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 900; letter-spacing: 3px; color: var(--gold); margin-bottom: 10px; }
+    .wow-dial { position: relative; width: 224px; height: 224px; margin: 0 auto 10px; border-radius: 50%; background: radial-gradient(circle, #172a20 0%, #0d1812 72%); border: 2px solid #2a4537; touch-action: none; user-select: none; }
+    .wow-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .wow-key { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; border: 1px solid #3c634e; background: #192c22; color: var(--text); font-size: 17px; font-weight: 900; cursor: pointer; z-index: 2; }
+    .wow-key.picked { background: var(--gold); color: #09110c; transform: scale(1.08); }
+
+    .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 480px) { .shop-grid { grid-template-columns: 1fr; } }
+    .product-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .product-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #0b130f; }
+    .product-body { padding: 10px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .price-now { font-size: 15px; font-weight: 900; color: var(--gold); }
+    .price-old { font-size: 12px; color: var(--muted); text-decoration: line-through; margin-left: 6px; }
 
     .field-group { margin-bottom: 10px; }
-    .field-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
     .field-group input, .field-group select, .field-group textarea { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); }
+    .ai-chat { background: #0a120e; border: 1px solid var(--border); border-radius: 12px; padding: 10px; max-height: 220px; overflow-y: auto; margin-bottom: 10px; font-size: 13px; }
+    .ai-msg { padding: 7px 10px; border-radius: 9px; margin-bottom: 7px; background: var(--card-2); }
 
     .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; height: 58px; background: #0e1612; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(6, 1fr); z-index: 40; }
-    .nav-item { background: transparent; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 10px; color: var(--muted); cursor: pointer; }
+    .nav-item { background: transparent; border: none; color: var(--muted); font-size: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; }
     .nav-item.active { color: #4ade80; font-weight: 800; }
   </style>
 </head>
@@ -180,524 +87,314 @@
       <div class="pulse-pill"><div class="pulse-val" id="coinsVal">100</div><div class="pulse-lbl">Teňňe</div></div>
     </div>
 
-    <section class="feature-panel" id="shopPanel">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-        <h3 style="margin:0;">🔥 Arzan Online Dükan</h3>
-        <button type="button" class="secondary-btn" id="closeShopBtn">Ýap</button>
-      </div>
-      <div class="shop-toolbar">
-        <input type="text" id="shopSearchInput" placeholder="Haryt gözläň..." />
-        <select id="shopCategorySelect">
-          <option value="all">Ähli kategoriýalar</option>
-          <option value="Elektronika">Elektronika</option>
-          <option value="Egin-eşik">Egin-eşik</option>
-          <option value="Öý harytlary">Öý harytlary</option>
-          <option value="Sport">Sport</option>
-        </select>
-        <select id="shopSortSelect">
-          <option value="discount">Iň uly arzanladyş</option>
-          <option value="priceAsc">Arzandan gymmada</option>
-          <option value="priceDesc">Gymmatdan arzana</option>
-        </select>
-      </div>
-      <div class="shop-grid" id="shopGrid"></div>
-      <div class="cart-box" id="cartBox"></div>
-    </section>
-
-    <section class="feature-panel" id="gamePanel">
-      <div class="game-switcher">
-        <button type="button" class="game-tab active" id="tabWowBtn">✦ AI Söz Düz</button>
-        <button type="button" class="game-tab" id="tabAiBtn">🤖 AI Kömekçi</button>
-        <button type="button" class="game-tab" id="tabOrbBtn">◎ Orbital Rush</button>
-      </div>
-
-      <div id="wowModeBox">
-        <div class="wow-top">
-          <div class="wow-pills">
-            <span class="wow-pill" id="wowLevelPill">Dereje 1</span>
-            <span class="wow-pill" id="wowProgressPill">0 / 0 söz</span>
+    <!-- 1. ESASY -->
+    <section class="view-section active" id="viewHome">
+      <div class="weather-card">
+        <div class="weather-top">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <select id="citySelect" class="city-select"><option value="Mary">Mary</option><option value="Aşgabat">Aşgabat</option><option value="Lebap">Lebap</option><option value="Daşoguz">Daşoguz</option><option value="Balkan">Balkan</option></select>
+            <span id="weatherStatus" style="font-size:13px;">Ýüklenýär...</span>
           </div>
-          <button type="button" class="secondary-btn" id="wowAiGenBtn">🤖 Täze Tapgyr</button>
+          <div class="weather-temp" id="weatherTemp">--°C</div>
         </div>
-        <div class="wow-board" id="wowBoard"></div>
-        <div class="wow-current" id="wowCurrentWord">Harplary birleşdiriň</div>
-        <div class="wow-dial-wrap" id="wowDial">
-          <svg class="wow-svg" id="wowSvg"></svg>
-        </div>
-        <div class="wow-actions">
-          <button type="button" class="primary-btn" id="wowSubmitBtn">Barla</button>
-          <button type="button" class="secondary-btn" id="wowClearBtn">Arassala</button>
-          <button type="button" class="secondary-btn" id="wowShuffleBtn">↻ Garyşdyr</button>
-          <button type="button" class="secondary-btn" id="wowHintBtn">💡 Harp (-25)</button>
-        </div>
-        <div class="wow-status" id="wowStatus"></div>
-        <div class="ai-word-note" id="aiWordNote">Tapylan türkmen sözüniň manysy we mysaly AI tarapyndan şu ýerde görkezilýär.</div>
+        <div id="weatherMeta" style="font-size:12px;margin-top:4px;">Ýel: -- km/sag • Çyglylyk: --%</div>
+        <div class="forecast-grid" id="forecastGrid"></div>
       </div>
-
-      <div id="aiModeBox" style="display:none;">
-        <div class="ai-chat-box" id="aiChatBox">
-          <div class="ai-msg bot">Salam! Islendik zady soraň: hasaplama, söz manysy, terjime ýa-da meýilnama.</div>
-        </div>
-        <div class="ai-row">
-          <input type="text" id="aiPromptInput" placeholder="Mysal: 45 * 12 ýa-da «bereket» sözüni düşündir..." />
-          <button type="button" class="primary-btn" id="aiSendBtn">Iber</button>
+      <div class="chips-row" id="chipsRow"></div>
+      <div class="card">
+        <div style="font-size:12px;font-weight:800;color:#f87171;margin-bottom:8px;">● GÖNI EFIR / WIDEO</div>
+        <div class="player-box" id="playerBox"></div>
+        <div style="font-size:16px;font-weight:800;" id="activeVideoTitle">Wideo</div>
+        <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:13px;color:var(--muted);">
+          <span id="activeVideoTheme">Tema</span><a href="https://youtube.com" target="_blank" rel="noopener" class="yt-link" id="activeYtLink">YouTube-da aç →</a>
         </div>
       </div>
+      <div style="font-size:17px;font-weight:800;margin:12px 0 8px;">Kanallar</div>
+      <div id="channelsList"></div>
+    </section>
 
-      <div id="orbModeBox" style="display:none;">
-        <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:13px; font-weight:800;">
-          <span id="orbScoreBadge">Bal: 0</span>
-          <span id="orbComboBadge" style="color:var(--gold);">Combo: ×1</span>
-        </div>
-        <div class="orb-canvas-wrap" id="orbWrap"><canvas id="orbCanvas" width="340" height="340"></canvas></div>
-        <div style="text-align:center; margin-top:10px;"><button type="button" class="primary-btn" id="orbRestartBtn">Täzeden başla</button></div>
+    <!-- 2. GÖZLEG -->
+    <section class="view-section" id="viewSearch">
+      <div class="card">
+        <h3 style="margin:0 0 10px;">Gözleg</h3>
+        <div class="field-group"><input type="text" id="globalSearchInput" placeholder="Wideo, kanal ýa-da haryt gözläň..." /></div>
+        <div id="searchResultsBox" style="font-size:13px;color:var(--muted);">Söz ýazyň.</div>
       </div>
     </section>
 
-    <section class="feature-panel" id="searchPanel">
-      <h3>Gözleg</h3>
-      <div class="field-group"><input type="text" id="globalSearchInput" placeholder="Wideo, kanal ýa-da haryt gözläň..." /></div>
-      <div id="searchResultsBox" style="font-size:13px; color:var(--muted);">Gözlemek üçin söz ýazyň.</div>
-    </section>
-
-    <section class="feature-panel" id="addSuggestPanel">
-      <h3>Admine ssylka iber</h3>
-      <div class="field-group"><label for="suggestTitle">Ady</label><input type="text" id="suggestTitle" /></div>
-      <div class="field-group"><label for="suggestUrl">URL</label><input type="url" id="suggestUrl" /></div>
-      <div class="field-group"><label for="suggestNote">Bellik</label><textarea id="suggestNote" rows="2"></textarea></div>
-      <button type="button" class="primary-btn" id="prepareAdminMsgBtn">Taýýarla (+15 XP)</button>
-      <pre id="adminSuggestionOutput" style="display:none; background:var(--card-2); padding:10px; border-radius:10px; margin-top:10px; font-size:12px;"></pre>
-    </section>
-
-    <section class="feature-panel" id="profilePanel">
-      <h3>Profil</h3>
-      <div class="field-group"><label for="profileNameInput">Ady</label><input type="text" id="profileNameInput" /></div>
-      <div class="field-group"><label for="profileCitySelect">Şäher</label><select id="profileCitySelect"><option value="Mary">Mary</option><option value="Aşgabat">Aşgabat</option><option value="Lebap">Lebap</option><option value="Daşoguz">Daşoguz</option><option value="Balkan">Balkan</option></select></div>
-      <button type="button" class="primary-btn" id="saveProfileBtn">Ýatda sakla</button>
-      <div id="profileSavedStatus" style="font-size:12px; color:#4ade80; margin-top:8px;"></div>
-    </section>
-
-    <section class="weather-card">
-      <div class="weather-top">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <select id="citySelect" class="city-select"><option value="Mary">Mary</option><option value="Aşgabat">Aşgabat</option><option value="Lebap">Lebap</option><option value="Daşoguz">Daşoguz</option><option value="Balkan">Balkan</option></select>
-          <span id="weatherStatus" style="font-size:13px;">Ýüklenýär...</span>
-          <button type="button" class="refresh-btn" id="refreshWeatherBtn">↻</button>
+    <!-- 3. ARZAN (ONLINE DÜKAN) -->
+    <section class="view-section" id="viewShop">
+      <div class="card">
+        <h3 style="margin:0 0 10px;">🔥 Arzan Online Dükan</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+          <input type="text" id="shopSearchInput" placeholder="Haryt gözläň..." style="flex:1 1 130px;padding:8px;border-radius:10px;border:1px solid var(--border);background:var(--card-2);color:var(--text);" />
+          <select id="shopCategorySelect" style="padding:8px;border-radius:10px;border:1px solid var(--border);background:var(--card-2);color:var(--text);">
+            <option value="all">Ähli kategoriýa</option><option value="Elektronika">Elektronika</option><option value="Egin-eşik">Egin-eşik</option><option value="Öý harytlary">Öý harytlary</option><option value="Sport">Sport</option>
+          </select>
         </div>
-        <div class="weather-temp" id="weatherTemp">--°C</div>
+        <div class="shop-grid" id="shopGrid"></div>
+        <div id="cartBox" style="margin-top:12px;background:#0b130f;border:1px solid var(--border);border-radius:12px;padding:12px;font-size:13px;"></div>
       </div>
-      <div class="weather-meta" id="weatherMeta">Ýel: -- km/sag • Çyglylyk: --%</div>
-      <div class="forecast-grid" id="forecastGrid"></div>
     </section>
 
-    <div class="chips-row" id="chipsRow"></div>
-
-    <section class="stage-card">
-      <div class="live-badge">● GÖNI EFIR / WIDEO</div>
-      <div class="player-box" id="playerBox"><div style="color:#94a89d; font-size:13px;">Wideo saýlaň</div></div>
-      <div class="video-title" id="activeVideoTitle">Wideo ýüklenýär...</div>
-      <div class="video-sub-row"><span id="activeVideoTheme">Tema</span><a href="https://youtube.com" target="_blank" rel="noopener" class="yt-link" id="activeYtLink">YouTube-da aç →</a></div>
+    <!-- 4. AI SÖZ + AI KÖMEKÇI + ORBITAL -->
+    <section class="view-section" id="viewGame">
+      <div class="card">
+        <div class="switcher">
+          <button type="button" class="tab-btn active" id="tabWowBtn">✦ Söz Düz (5 sorag)</button>
+          <button type="button" class="tab-btn" id="tabAiBtn">🤖 AI Kömekçi</button>
+          <button type="button" class="tab-btn" id="tabOrbBtn">◎ Orbital Rush</button>
+        </div>
+        <div id="wowBox">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+            <span id="wowLevelInfo" style="font-size:13px;font-weight:800;color:var(--gold);">Dereje 1</span>
+            <button type="button" class="secondary-btn" id="wowNextLevelBtn">Indiki dereje →</button>
+          </div>
+          <div class="wow-board" id="wowBoard"></div>
+          <div class="wow-current" id="wowCurrent">Harplary birleşdiriň</div>
+          <div class="wow-dial" id="wowDial"><svg class="wow-svg" id="wowSvg"></svg></div>
+          <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="primary-btn" id="wowSubmitBtn">Barla</button>
+            <button type="button" class="secondary-btn" id="wowClearBtn">Arassala</button>
+            <button type="button" class="secondary-btn" id="wowHintBtn">💡 Harp (-25)</button>
+          </div>
+          <div id="wowStatus" style="text-align:center;font-size:12px;color:#4ade80;margin-top:8px;"></div>
+        </div>
+        <div id="aiBox" style="display:none;">
+          <div class="ai-chat" id="aiChat"><div class="ai-msg">Salam! Islendik sorag, hasaplama ýa-da söz manysy beriň.</div></div>
+          <div style="display:flex;gap:8px;"><input type="text" id="aiInput" placeholder="Mysal: 24 * 15 ýa-da Ata näme?" style="flex:1;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-2);color:var(--text);" /><button type="button" class="primary-btn" id="aiSendBtn">Iber</button></div>
+        </div>
+        <div id="orbBox" style="display:none;text-align:center;">
+          <canvas id="orbCanvas" width="320" height="320" style="width:100%;max-width:320px;border-radius:16px;background:#070d0a;cursor:pointer;"></canvas>
+          <div style="margin-top:8px;"><button type="button" class="primary-btn" id="orbResetBtn">Täzeden</button></div>
+        </div>
+      </div>
     </section>
-
-    <div class="section-title">Kanallar</div>
-    <div id="channelsList"><div style="color:var(--muted); font-size:13px;">Kanallar ýüklenýär...</div></div>
+    <section class="view-section" id="viewAdd">
+      <div class="card">
+        <h3 style="margin:0 0 10px;">Admine ssylka iber</h3>
+        <div class="field-group"><input type="text" id="suggestTitle" placeholder="Ady" /></div>
+        <div class="field-group"><input type="url" id="suggestUrl" placeholder="URL" /></div>
+        <button type="button" class="primary-btn" id="prepareAdminBtn">Taýýarla (+15 XP)</button>
+        <pre id="adminOut" style="display:none;background:var(--card-2);padding:10px;border-radius:10px;margin-top:10px;font-size:12px;"></pre>
+      </div>
+    </section>
+    <section class="view-section" id="viewProfile">
+      <div class="card">
+        <h3 style="margin:0 0 10px;">Profil</h3>
+        <div class="field-group"><input type="text" id="profileNameInput" placeholder="Adyňyz" /></div>
+        <div class="field-group"><select id="profileCitySelect"><option value="Mary">Mary</option><option value="Aşgabat">Aşgabat</option><option value="Lebap">Lebap</option><option value="Daşoguz">Daşoguz</option><option value="Balkan">Balkan</option></select></div>
+        <button type="button" class="primary-btn" id="saveProfileBtn">Ýatda sakla</button>
+        <div id="profileStatus" style="font-size:12px;color:#4ade80;margin-top:8px;"></div>
+      </div>
+    </section>
   </main>
 
   <nav class="bottom-nav">
-    <button type="button" class="nav-item active" data-nav="home" id="navHomeBtn"><span>⌂</span><span>Esasy</span></button>
-    <button type="button" class="nav-item" data-nav="search" id="navSearchBtn"><span>⌕</span><span>Gözleg</span></button>
-    <button type="button" class="nav-item" data-nav="shop" id="navShopBtn"><span>🛍</span><span>Arzan</span></button>
-    <button type="button" class="nav-item" data-nav="game" id="navGameBtn"><span>✦</span><span>AI Söz</span></button>
-    <button type="button" class="nav-item" data-nav="add" id="navAddBtn"><span>+</span><span>Goşmak</span></button>
-    <button type="button" class="nav-item" data-nav="profile" id="navProfileBtn"><span>♟</span><span>Profil</span></button>
+    <button type="button" class="nav-item active" data-view="viewHome"><span>⌂</span><span>Esasy</span></button>
+    <button type="button" class="nav-item" data-view="viewSearch"><span>⌕</span><span>Gözleg</span></button>
+    <button type="button" class="nav-item" data-view="viewShop"><span>🛍</span><span>Arzan</span></button>
+    <button type="button" class="nav-item" data-view="viewGame"><span>✦</span><span>AI Söz</span></button>
+    <button type="button" class="nav-item" data-view="viewAdd"><span>+</span><span>Goşmak</span></button>
+    <button type="button" class="nav-item" data-view="viewProfile"><span>♟</span><span>Profil</span></button>
   </nav>
-  <script>
-    window.addEventListener("error", () => {});
-
+    <script>
     const CITIES = { "Mary": { lat: 37.5938, lon: 61.8303 }, "Aşgabat": { lat: 37.9601, lon: 58.3261 }, "Lebap": { lat: 39.0733, lon: 63.5786 }, "Daşoguz": { lat: 41.8363, lon: 59.9666 }, "Balkan": { lat: 39.5108, lon: 54.3671 } };
     const DAY_NAMES = ["Ýek", "Duş", "Siş", "Çar", "Pen", "Anna", "Şen"];
-    const FALLBACK_VIDEOS = [{ title: "Göni Efir (Ätiýaçlyk)", theme: "Ählisi", youtubeId: "8J3GmIHEdAo", live: true }];
-    const FALLBACK_CHANNELS = [
-      { name: "Euronews", description: "Halkara habarlar we syýahat", url: "https://www.youtube.com/@euronews" },
-      { name: "FIFA", description: "Futbol ýazgylary we synlar", url: "https://www.youtube.com/@FIFA" }
-    ];
-    const FALLBACK_PRODUCTS = [
-      { id: "p1", title: "Redmi Buds 5 Pro", category: "Elektronika", price: 690, oldPrice: 920, rating: 4.9, stock: 8, image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600" },
-      { id: "p2", title: "Smart Sagat Ultra", category: "Elektronika", price: 540, oldPrice: 780, rating: 4.7, stock: 12, image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600" },
-      { id: "p3", title: "Sport Krossowka", category: "Egin-eşik", price: 420, oldPrice: 600, rating: 4.8, stock: 6, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" },
-      { id: "p4", title: "Termos Çäýnek 1.5L", category: "Öý harytlary", price: 185, oldPrice: 250, rating: 4.6, stock: 19, image: "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=600" },
-      { id: "p5", title: "El Blenderi 800W", category: "Öý harytlary", price: 310, oldPrice: 430, rating: 4.8, stock: 9, image: "https://images.unsplash.com/photo-1585515320310-259814833e62?w=600" },
-      { id: "p6", title: "Futbol Pökgüsi Pro", category: "Sport", price: 240, oldPrice: 340, rating: 4.9, stock: 15, image: "https://images.unsplash.com/photo-1614632537423-1e6c2e7e0aab?w=600" }
-    ];
-
-    let videos = [...FALLBACK_VIDEOS], channels = [...FALLBACK_CHANNELS], products = [...FALLBACK_PRODUCTS], currentTheme = "Ählisi";
+    let videos = [{ title: "Göni Efir", theme: "Habarlar", youtubeId: "8J3GmIHEdAo", live: true }];
+    let channels = [{ name: "Euronews", description: "Halkara habarlar", url: "https://www.youtube.com/@euronews" }];
+    let products = [{ id: "p1", title: "Redmi Buds 5 Pro", category: "Elektronika", price: 690, oldPrice: 920, image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600" }];
+    let wordLevels = [{ level: 1, letters: ["A","T","A","S","Ö","Z"], words: [
+      { w: "ATA", q: "Kakaň kasasyna näme diýilýär?", d: "Maşgalanyň sütüni.", ex: "Ata sarpasy mukaddes." },
+      { w: "SÖZ", q: "Diliň manyly birligi näme?", d: "Pikir aňladýan söz.", ex: "Ýagşy söz rysgal." },
+      { w: "TAS", q: "Suw guýmak üçin kiçi gap?", d: "Hojalyk gaby.", ex: "Bir tas suw." },
+      { w: "AT", q: "Münülýän asyl mal?", d: "Bedew.", ex: "Ahal-teke aty." },
+      { w: "ÖZ", q: "Ynsanyň hut özi?", d: "Şahsyýet.", ex: "Özüňe ynanyň." }
+    ]}];
+    let currentTheme = "Ählisi";
     let profile = JSON.parse(localStorage.getItem("master_profile_v1") || "null") || { name: "Ulanyjy", city: "Mary" };
-    let progress = JSON.parse(localStorage.getItem("master_progress_v1") || "null") || { xp: 0, streak: 1, lastDay: "", coins: 100 };
-    let shopFavs = JSON.parse(localStorage.getItem("shop_favs_v1") || "[]");
-    let shopCart = JSON.parse(localStorage.getItem("shop_cart_v1") || "{}");
+    let progress = JSON.parse(localStorage.getItem("master_progress_v1") || "null") || { xp: 0, streak: 1, coins: 100 };
+    let cart = JSON.parse(localStorage.getItem("shop_cart_v1") || "{}");
 
-    function safeSave(key, obj) {
-      try { localStorage.setItem(key, JSON.stringify(obj)); }
-      catch (_) {
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k && k.startsWith("master_cache_")) { localStorage.removeItem(k); break; }
-        }
-        try { localStorage.setItem(key, JSON.stringify(obj)); } catch (_) {}
-      }
+    function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+    function syncStats(xp = 0, coins = 0) {
+      progress.xp = Math.max(0, (progress.xp || 0) + xp);
+      progress.coins = Math.max(0, (progress.coins ?? 100) + coins);
+      saveJSON("master_progress_v1", progress);
+      streakVal.textContent = `${progress.streak || 1} gün`;
+      xpVal.textContent = `${progress.xp} XP`;
+      coinsVal.textContent = String(progress.coins);
     }
 
-    function syncStats(addXp = 0, addCoins = 0) {
-      const today = new Date().toISOString().slice(0, 10);
-      if (progress.lastDay !== today) {
-        const y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-        progress.streak = progress.lastDay === y ? (progress.streak || 1) + 1 : 1;
-        progress.lastDay = today;
-      }
-      progress.xp = Math.max(0, (progress.xp || 0) + addXp);
-      progress.coins = Math.max(0, (progress.coins ?? 100) + addCoins);
-      safeSave("master_progress_v1", progress);
-      document.getElementById("streakVal").textContent = `${progress.streak} gün`;
-      document.getElementById("xpVal").textContent = `${progress.xp} XP`;
-      document.getElementById("coinsVal").textContent = String(progress.coins);
+    async function loadDataFile(file, fallback) {
+      try { const r = await fetch(`${file}?_=${Date.now()}`); if (!r.ok) throw 0; const d = await r.json(); return Array.isArray(d) && d.length ? d : fallback; }
+      catch (_) { return fallback; }
     }
 
-    function renderWeather(city, data) {
-      const cur = data.current || {};
-      document.getElementById("weatherTemp").textContent = `${Math.round(cur.temperature_2m ?? 12)}°C`;
-      document.getElementById("weatherMeta").textContent = `Ýel: ${Math.round(cur.wind_speed_10m ?? 10)} km/sag • Çyglylyk: ${Math.round(cur.relative_humidity_2m ?? 45)}%`;
-      document.getElementById("weatherStatus").textContent = `${city} • Kadaly`;
-      const daily = data.daily || {};
-      const times = daily.time || ["Şu gün", "Ertir", "Çar", "Pen", "Anna"];
-      document.getElementById("forecastGrid").innerHTML = times.slice(0, 5).map((t, idx) => {
-        const d = new Date(t + "T00:00:00");
-        const lbl = isNaN(d.getTime()) ? t : (idx === 0 ? "Şu gün" : idx === 1 ? "Ertir" : DAY_NAMES[d.getDay()]);
-        const hi = Math.round((daily.temperature_2m_max || [16,17,15,14,16])[idx] ?? 15);
-        const lo = Math.round((daily.temperature_2m_min || [6,7,5,4,6])[idx] ?? 5);
-        return `<div class="forecast-day${idx === 0 ? " today" : ""}"><div>${lbl}</div><div>⛅</div><div>${hi}°/${lo}°</div></div>`;
-      }).join("");
+    function showView(viewId) {
+      document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === viewId));
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === viewId));
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
     async function loadWeather() {
-      const city = document.getElementById("citySelect").value || "Mary";
+      const city = citySelect.value || "Mary";
       const c = CITIES[city] || CITIES.Mary;
-      const cached = JSON.parse(localStorage.getItem("master_cache_weather_" + city) || "null");
-      if (cached && cached.items && cached.items[0]) renderWeather(city, cached.items[0]);
       try {
-        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`);
-        if (!res.ok) throw new Error();
-        const data = await res.json();
-        safeSave("master_cache_weather_" + city, { updatedAt: Date.now(), items: [data] });
-        renderWeather(city, data);
-      } catch (_) {
-        renderWeather(city, { current: { temperature_2m: 12, wind_speed_10m: 9, relative_humidity_2m: 48 }, daily: {} });
-      }
+        const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`);
+        const d = await r.json();
+        weatherTemp.textContent = `${Math.round(d.current.temperature_2m)}°C`;
+        weatherMeta.textContent = `Ýel: ${Math.round(d.current.wind_speed_10m)} km/sag • Çyglylyk: ${Math.round(d.current.relative_humidity_2m)}%`;
+        weatherStatus.textContent = city;
+        forecastGrid.innerHTML = (d.daily.time || []).map((t, i) => `<div class="forecast-day"><div>${i === 0 ? "Şu gün" : DAY_NAMES[new Date(t + "T00:00:00").getDay()]}</div><div>⛅</div><div>${Math.round(d.daily.temperature_2m_max[i])}°/${Math.round(d.daily.temperature_2m_min[i])}°</div></div>`).join("");
+      } catch (_) { weatherStatus.textContent = `${city} (offlaýn)`; }
     }
 
     function renderChips() {
-      const themes = [...new Set(["Ählisi", "Arzan", "Futbol", "Habarlar", ...videos.map(v => v.theme).filter(Boolean)])];
-      const row = document.getElementById("chipsRow");
-      row.innerHTML = "";
+      const themes = [...new Set(["Ählisi", "Arzan", ...videos.map(v => v.theme).filter(Boolean)])];
+      chipsRow.innerHTML = "";
       themes.forEach(t => {
-        const b = document.createElement("button");
-        b.type = "button";
-        const isDeal = t.toLowerCase() === "arzan";
+        const b = document.createElement("button"); b.type = "button";
+        const isDeal = t === "Arzan";
         b.className = "chip-btn" + (isDeal ? " deal-chip" : "") + (t === currentTheme && !isDeal ? " active" : "");
         b.textContent = isDeal ? "🔥 Arzan Dükan" : t;
-        b.addEventListener("click", () => {
-          if (isDeal) { setPanel("shopPanel", "shop"); renderShop(); return; }
-          currentTheme = t; renderChips(); renderVideo();
-        });
-        row.appendChild(b);
+        b.addEventListener("click", () => { if (isDeal) { showView("viewShop"); renderShop(); return; } currentTheme = t; renderChips(); renderVideo(); });
+        chipsRow.appendChild(b);
       });
     }
     function renderVideo() {
-      const list = videos.filter(v => currentTheme === "Ählisi" || (v.theme || "").toLowerCase() === currentTheme.toLowerCase());
-      const v = list[0] || videos[0];
+      const v = videos.find(x => currentTheme === "Ählisi" || x.theme === currentTheme) || videos[0];
       if (!v) return;
-      const id = v.youtubeId || "8J3GmIHEdAo";
-      document.getElementById("playerBox").innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?rel=0&playsinline=1" allowfullscreen></iframe>`;
-      document.getElementById("activeVideoTitle").textContent = v.title || "Wideo";
-      document.getElementById("activeVideoTheme").textContent = v.theme || currentTheme;
-      document.getElementById("activeYtLink").href = v.url || `https://youtu.be/${id}`;
+      playerBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${v.youtubeId || "8J3GmIHEdAo"}?rel=0&playsinline=1" allowfullscreen></iframe>`;
+      activeVideoTitle.textContent = v.title; activeVideoTheme.textContent = v.theme || currentTheme;
+      activeYtLink.href = v.url || `https://youtu.be/${v.youtubeId || "8J3GmIHEdAo"}`;
     }
     function renderChannels() {
-      document.getElementById("channelsList").innerHTML = channels.map(ch => `
-        <div class="channel-card"><div class="channel-body">
-          <div class="channel-name">${ch.name || "Kanal"}</div>
-          <div class="channel-desc">${ch.description || ""}</div>
-          <a href="${ch.url || "https://youtube.com"}" target="_blank" rel="noopener" class="yt-link" style="display:inline-block;margin-top:8px;">Aç →</a>
-        </div></div>`).join("");
+      channelsList.innerHTML = channels.map(ch => `<div class="card"><div style="font-weight:800;">${ch.name}</div><div style="font-size:13px;color:var(--muted);">${ch.description || ""}</div><a href="${ch.url}" target="_blank" rel="noopener" class="yt-link">Aç →</a></div>`).join("");
     }
-
-    // Online Dükan (Arzan)
     function renderShop() {
-      const q = (document.getElementById("shopSearchInput").value || "").trim().toLowerCase();
-      const cat = document.getElementById("shopCategorySelect").value;
-      const sort = document.getElementById("shopSortSelect").value;
-      let list = products.filter(p => (cat === "all" || p.category === cat) && (!q || (p.title || "").toLowerCase().includes(q)));
-      list.sort((a, b) => {
-        if (sort === "priceAsc") return (a.price || 0) - (b.price || 0);
-        if (sort === "priceDesc") return (b.price || 0) - (a.price || 0);
-        const da = a.oldPrice ? (a.oldPrice - a.price) / a.oldPrice : 0;
-        const db = b.oldPrice ? (b.oldPrice - b.price) / b.oldPrice : 0;
-        return db - da;
-      });
-      document.getElementById("shopGrid").innerHTML = list.map(p => {
-        const disc = p.oldPrice && p.oldPrice > p.price ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
-        const isFav = shopFavs.includes(p.id);
-        return `<div class="product-card">
-          <div class="product-img-wrap">
-            <img class="product-img" src="${p.image}" alt="${p.title}" loading="lazy" />
-            ${disc ? `<span class="disc-badge">-${disc}%</span>` : ""}
-            <button type="button" class="fav-btn ${isFav ? "active" : ""}" data-fav="${p.id}">♥</button>
-          </div>
-          <div class="product-body">
-            <div class="product-title">${p.title}</div>
-            <div class="product-meta">${p.category} • ★ ${p.rating || 4.8} • Galyndy: ${p.stock || 5}</div>
-            <div class="price-row"><span class="price-now">${p.price} TMT</span>${p.oldPrice ? `<span class="price-old">${p.oldPrice} TMT</span>` : ""}</div>
-            <button type="button" class="primary-btn" data-add="${p.id}" style="margin-top:6px;">Sebede goş</button>
-          </div>
-        </div>`;
-      }).join("") || `<div style="color:var(--muted);font-size:13px;">Haryt tapylmady.</div>`;
-
-      document.querySelectorAll("[data-fav]").forEach(btn => btn.addEventListener("click", () => {
-        const id = btn.dataset.fav;
-        shopFavs = shopFavs.includes(id) ? shopFavs.filter(x => x !== id) : [...shopFavs, id];
-        safeSave("shop_favs_v1", shopFavs); renderShop();
-      }));
-      document.querySelectorAll("[data-add]").forEach(btn => btn.addEventListener("click", () => {
-        const id = btn.dataset.add;
-        const item = products.find(x => x.id === id); if (!item) return;
-        shopCart[id] = { title: item.title, price: item.price, qty: (shopCart[id]?.qty || 0) + 1 };
-        safeSave("shop_cart_v1", shopCart); renderCart();
+      const q = (shopSearchInput.value || "").toLowerCase();
+      const cat = shopCategorySelect.value;
+      const list = products.filter(p => (cat === "all" || p.category === cat) && (!q || p.title.toLowerCase().includes(q)));
+      shopGrid.innerHTML = list.map(p => `<div class="product-card"><img class="product-img" src="${p.image}" alt="${p.title}" /><div class="product-body"><div style="font-weight:800;">${p.title}</div><div><span class="price-now">${p.price} TMT</span>${p.oldPrice ? `<span class="price-old">${p.oldPrice} TMT</span>` : ""}</div><button type="button" class="primary-btn" data-add="${p.id}">Sebede goş</button></div></div>`).join("");
+      shopGrid.querySelectorAll("[data-add]").forEach(btn => btn.addEventListener("click", () => {
+        const p = products.find(x => x.id === btn.dataset.add); if (!p) return;
+        cart[p.id] = { title: p.title, price: p.price, qty: (cart[p.id]?.qty || 0) + 1 };
+        saveJSON("shop_cart_v1", cart); renderCart();
       }));
       renderCart();
     }
     function renderCart() {
-      const entries = Object.entries(shopCart);
-      if (!entries.length) { document.getElementById("cartBox").innerHTML = "<b>Sebet boş.</b> Islän harydyňyzy saýlaň."; return; }
-      let total = 0;
-      const rows = entries.map(([id, it]) => {
-        const sum = it.price * it.qty; total += sum;
-        return `<div class="cart-item"><span>${it.title} × ${it.qty}</span><span><b>${sum} TMT</b> <button type="button" class="secondary-btn" data-rm="${id}" style="padding:2px 7px;">−</button></span></div>`;
+      const entries = Object.entries(cart);
+      if (!entries.length) { cartBox.innerHTML = "Sebet boş."; return; }
+      const total = entries.reduce((s, [, it]) => s + it.price * it.qty, 0);
+      cartBox.innerHTML = entries.map(([, it]) => `<div>${it.title} × ${it.qty} = ${it.price * it.qty} TMT</div>`).join("") + `<div style="margin-top:8px;font-weight:800;">Jemi: ${total} TMT</div>`;
+    }
+          let wowIdx = 0, wowFound = [], wowHints = [], wowPicked = [], wowDragging = false, wowBtns = [];
+    function getLevel() { return wordLevels[wowIdx % wordLevels.length]; }
+    function renderWowBoard() {
+      const lvl = getLevel();
+      wowLevelInfo.textContent = `Dereje ${wowIdx + 1} (${wowFound.length}/${lvl.words.length})`;
+      wowBoard.innerHTML = lvl.words.map((item, wi) => {
+        const found = wowFound.includes(item.w);
+        const cells = Array.from(item.w).map((ch, ci) => {
+          const hint = wowHints.includes(`${wi}:${ci}`);
+          return `<div class="wow-cell${found ? " found" : (!found && hint ? " hint" : "")}">${found || hint ? ch : ""}</div>`;
+        }).join("");
+        return `<div class="wow-row">${cells}<div class="wow-q">${wi + 1}. ${item.q}</div></div>`;
       }).join("");
-      document.getElementById("cartBox").innerHTML = `<b>Sebet (${entries.length} görnüş)</b>${rows}<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;"><b>Jemi: ${total} TMT</b><button type="button" class="primary-btn" id="checkoutBtn">Sargyt taýýarla</button></div>`;
-      document.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => {
-        const id = b.dataset.rm; if (!shopCart[id]) return;
-        shopCart[id].qty -= 1; if (shopCart[id].qty <= 0) delete shopCart[id];
-        safeSave("shop_cart_v1", shopCart); renderCart();
-      }));
-      document.getElementById("checkoutBtn").addEventListener("click", () => {
-        const msg = `Sargyt (${profile.name || "Ulanyjy"}, ${profile.city || "Mary"}):\n` + entries.map(([,it]) => `- ${it.title} x${it.qty} = ${it.price * it.qty} TMT`).join("\n") + `\nJemi: ${total} TMT`;
-        if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
-        syncStats(20, 10);
-        alert("Sargyt göçürildi! (+20 XP)\n\n" + msg);
-      });
-    }
-
-    async function loadJsonSafe(file, key, fallback) {
-      try {
-        const res = await fetch(`${file}?_=${Date.now()}`);
-        if (!res.ok) throw new Error();
-        const data = await res.json();
-        if (Array.isArray(data) && data.length) { safeSave(key, { updatedAt: Date.now(), items: data.slice(0, 100) }); return data.slice(0, 100); }
-      } catch (_) {}
-      const cached = JSON.parse(localStorage.getItem(key) || "null");
-      return (cached && Array.isArray(cached.items) && cached.items.length) ? cached.items : fallback;
-    }
-    // Doňmaýan AI Söz Düz (WOW)
-    const WOW_DICT = [
-      { w: "SÖZLER", d: "Pikir we duýgy aňladýan sözleriň toplumy.", ex: "Sözler adamy ruhlandyrýar." },
-      { w: "SÖZ", d: "Diliň esasy manyly birligi.", ex: "Ýagşy söz — ýarym rysgal." },
-      { w: "SEL", d: "Güýçli ýagyşdan döreýän akym.", ex: "Dagdan güýçli sel geldi." },
-      { w: "MAKSAT", d: "Öňde goýlan anyk netije.", ex: "Maksat bolmasa ýol uzaga çekýär." },
-      { w: "BEREKET", d: "Bolçulyk we ýagşylyk.", ex: "Saçagyňyzda bereket bolsun." },
-      { w: "ŞEMAL", d: "Ýumşak, sergin ýel.", ex: "Agşamlyk şemal hoş ýakýar." },
-      { w: "ÝÜREK", d: "Duygy we ýaşaýyş merkezi.", ex: "Ýürekden edilen iş netije berýär." },
-      { w: "YŞYK", d: "Garaňkyny ýagtyldýan nur.", ex: "Uzakdan bir yşyk göründi." }
-    ];
-    const WOW_LEVELS = [
-      { letters: ["S","Ö","Z","L","E","R"], targets: ["SÖZLER","SÖZ","EL","ER","SEL"] },
-      { letters: ["M","A","K","S","A","T"], targets: ["MAKSAT","MAT","SAK","TAS"] },
-      { letters: ["Y","Ş","Y","K","L","A"], targets: ["YŞYK","LA","AK","KAL"] },
-      { letters: ["Ş","E","M","A","L","Y"], targets: ["ŞEMAL","EL","MA","AL"] }
-    ];
-    let wowState = JSON.parse(localStorage.getItem("master_wow_v3") || "null") || { level: 1, found: [], hints: [] };
-    let wowLetters = [], wowPicked = [], wowDragging = false, wowBtns = [];
-
-    function renderWowBoardAndHUD() {
-      const p = WOW_LEVELS[(wowState.level - 1) % WOW_LEVELS.length];
-      document.getElementById("wowLevelPill").textContent = `Dereje ${wowState.level}`;
-      document.getElementById("wowProgressPill").textContent = `${wowState.found.length} / ${p.targets.length} söz`;
-      document.getElementById("wowBoard").innerHTML = p.targets.map((w, wi) => `<div class="wow-word-row">${Array.from(w).map((ch, ci) => {
-        const found = wowState.found.includes(w);
-        const hint = wowState.hints.includes(`${wi}:${ci}`);
-        return `<div class="wow-cell${found ? " found" : (!found && hint ? " hint" : "")}">${found || hint ? ch : ""}</div>`;
-      }).join("")}</div>`).join("");
     }
     function buildWowDial() {
-      const p = WOW_LEVELS[(wowState.level - 1) % WOW_LEVELS.length];
-      wowLetters = [...p.letters];
-      wowPicked = [];
-      const dial = document.getElementById("wowDial");
-      const svg = document.getElementById("wowSvg");
-      dial.querySelectorAll(".wow-key").forEach(el => el.remove());
-      svg.innerHTML = "";
-      wowBtns = [];
-      wowLetters.forEach((ch, idx) => {
-        const a = (idx / wowLetters.length) * Math.PI * 2 - Math.PI / 2;
-        const x = 114 + Math.cos(a) * 78, y = 114 + Math.sin(a) * 78;
-        const btn = document.createElement("button");
-        btn.type = "button"; btn.className = "wow-key";
-        btn.style.left = `${x}px`; btn.style.top = `${y}px`;
-        btn.dataset.idx = String(idx); btn.dataset.x = String(x); btn.dataset.y = String(y);
-        btn.textContent = ch;
-        btn.addEventListener("pointerdown", e => {
-          e.preventDefault(); wowDragging = true; addWowPick(idx);
-        });
-        dial.appendChild(btn);
-        wowBtns.push(btn);
+      const lvl = getLevel();
+      wowDial.querySelectorAll(".wow-key").forEach(e => e.remove());
+      wowSvg.innerHTML = ""; wowPicked = []; wowBtns = [];
+      lvl.letters.forEach((ch, idx) => {
+        const a = (idx / lvl.letters.length) * Math.PI * 2 - Math.PI / 2;
+        const x = 112 + Math.cos(a) * 78, y = 112 + Math.sin(a) * 78;
+        const b = document.createElement("button"); b.type = "button"; b.className = "wow-key";
+        b.style.left = `${x}px`; b.style.top = `${y}px`; b.dataset.idx = idx; b.dataset.x = x; b.dataset.y = y; b.textContent = ch;
+        b.addEventListener("pointerdown", e => { e.preventDefault(); wowDragging = true; pickWow(idx); });
+        wowDial.appendChild(b); wowBtns.push(b);
       });
-      updateWowSelectionVisuals();
-      renderWowBoardAndHUD();
+      renderWowBoard(); updateWowVisual();
     }
-    function addWowPick(idx) {
-      if (wowPicked.includes(idx)) return;
-      wowPicked.push(idx);
-      updateWowSelectionVisuals();
+    function pickWow(idx) { if (!wowPicked.includes(idx)) { wowPicked.push(idx); updateWowVisual(); } }
+    function updateWowVisual() {
+      const lvl = getLevel();
+      wowBtns.forEach((b, i) => b.classList.toggle("picked", wowPicked.includes(i)));
+      wowCurrent.textContent = wowPicked.map(i => lvl.letters[i]).join("") || "Harplary birleşdiriň";
+      wowSvg.innerHTML = wowPicked.length > 1 ? `<polyline points="${wowPicked.map(i => `${wowBtns[i].dataset.x},${wowBtns[i].dataset.y}`).join(" ")}" fill="none" stroke="#facc15" stroke-width="6" />` : "";
     }
-    function updateWowSelectionVisuals() {
-      wowBtns.forEach((btn, i) => btn.classList.toggle("picked", wowPicked.includes(i)));
-      document.getElementById("wowCurrentWord").textContent = wowPicked.map(i => wowLetters[i]).join("") || "Harplary birleşdiriň";
-      const svg = document.getElementById("wowSvg");
-      if (wowPicked.length < 2) { svg.innerHTML = ""; return; }
-      const pts = wowPicked.map(i => `${wowBtns[i].dataset.x},${wowBtns[i].dataset.y}`).join(" ");
-      svg.innerHTML = `<polyline points="${pts}" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />`;
-    }
-    document.getElementById("wowDial").addEventListener("pointermove", e => {
-      if (!wowDragging) return;
-      const el = document.elementFromPoint(e.clientX, e.clientY);
-      if (el && el.classList.contains("wow-key")) addWowPick(Number(el.dataset.idx));
-    });
-    document.addEventListener("pointerup", () => {
-      if (!wowDragging) return;
-      wowDragging = false;
-      if (wowPicked.length >= 2) submitWow();
-    });
+    wowDial.addEventListener("pointermove", e => { if (!wowDragging) return; const el = document.elementFromPoint(e.clientX, e.clientY); if (el && el.classList.contains("wow-key")) pickWow(Number(el.dataset.idx)); });
+    document.addEventListener("pointerup", () => { if (wowDragging) { wowDragging = false; if (wowPicked.length >= 2) submitWow(); } });
     function submitWow() {
-      const word = wowPicked.map(i => wowLetters[i]).join("");
-      const p = WOW_LEVELS[(wowState.level - 1) % WOW_LEVELS.length];
-      wowPicked = []; updateWowSelectionVisuals();
-      if (!word) return;
-      if (p.targets.includes(word) && !wowState.found.includes(word)) {
-        wowState.found.push(word); syncStats(25, 10);
-        const info = WOW_DICT.find(x => x.w === word);
-        document.getElementById("aiWordNote").innerHTML = info
-          ? `<b>${info.w}:</b> ${info.d} <i>«${info.ex}»</i>`
-          : `<b>${word}:</b> Dogry türkmen sözi — söz baýlygyna goşuldy (+25 XP).`;
-        document.getElementById("wowStatus").textContent = `Tapyldy: ${word} (+25 XP)`;
-        if (wowState.found.length >= p.targets.length) {
-          wowState.level += 1; wowState.found = []; wowState.hints = []; syncStats(50, 25);
-          safeSave("master_wow_v3", wowState);
-          document.getElementById("wowStatus").textContent = `Dereje ${wowState.level} açyldy!`;
-          buildWowDial(); return;
-        }
-      } else {
-        document.getElementById("wowStatus").textContent = `"${word}" bu derejede ýok.`;
-      }
-      safeSave("master_wow_v3", wowState);
-      renderWowBoardAndHUD();
+      const lvl = getLevel();
+      const word = wowPicked.map(i => lvl.letters[i]).join("");
+      wowPicked = []; updateWowVisual();
+      const hit = lvl.words.find(x => x.w === word);
+      if (hit && !wowFound.includes(word)) {
+        wowFound.push(word); syncStats(25, 10);
+        wowStatus.textContent = `Dogry! ${word}: ${hit.d}`;
+        if (wowFound.length >= lvl.words.length) { wowIdx += 1; wowFound = []; wowHints = []; syncStats(50, 25); buildWowDial(); return; }
+      } else wowStatus.textContent = `"${word}" bu derejede ýok.`;
+      renderWowBoard();
     }
 
-    function replyAI(prompt) {
-      const q = prompt.trim(); if (!q) return;
-      const box = document.getElementById("aiChatBox");
-      box.innerHTML += `<div class="ai-msg user"><b>Siz:</b> ${q}</div>`;
-      let ans = "";
-      if (/^[0-9+\-*/().\s]+$/.test(q)) {
-        try { ans = `Hasaplama: ${Function('"use strict";return (' + q + ')')()}`; } catch (_) { ans = "Aňlatmany barlaň."; }
-      } else {
-        const hit = WOW_DICT.find(x => q.toLowerCase().includes(x.w.toLowerCase()));
-        ans = hit ? `<b>${hit.w}:</b> ${hit.d} «${hit.ex}»` : `«${q}» boýunça gysga meýil: 1) Esasy maksady anyklaň, 2) Ilkinji ädimi şu gün ýerine ýetiriň, 3) Netijäni bellige alyň.`;
-      }
-      box.innerHTML += `<div class="ai-msg bot"><b>AI:</b> ${ans}</div>`;
-      box.scrollTop = box.scrollHeight; syncStats(5, 0);
-    }
-
-    const orbCtx = document.getElementById("orbCanvas").getContext("2d");
-    let orbA = 0, orbScore = 0, orbCombo = 1, orbTarget = 1.2, orbAlive = true, orbRaf = null;
-    function drawOrb(ts = performance.now()) {
-      const now = performance.now(), dt = Math.min(0.05, (now - ts) / 1000);
-      if (orbAlive) orbA = (orbA + 2.2 * dt) % (Math.PI * 2);
-      orbCtx.fillStyle = "#070d0a"; orbCtx.fillRect(0, 0, 340, 340);
-      orbCtx.strokeStyle = "#22382c"; orbCtx.lineWidth = 16; orbCtx.beginPath(); orbCtx.arc(170, 170, 112, 0, Math.PI * 2); orbCtx.stroke();
-      orbCtx.strokeStyle = "#facc15"; orbCtx.lineWidth = 16; orbCtx.beginPath(); orbCtx.arc(170, 170, 112, orbTarget, orbTarget + 0.55); orbCtx.stroke();
-      orbCtx.fillStyle = orbAlive ? "#22c55e" : "#ef4444"; orbCtx.beginPath(); orbCtx.arc(170 + Math.cos(orbA) * 112, 170 + Math.sin(orbA) * 112, 15, 0, Math.PI * 2); orbCtx.fill();
-      orbCtx.fillStyle = "#eef7f1"; orbCtx.font = "900 30px sans-serif"; orbCtx.textAlign = "center"; orbCtx.fillText(String(orbScore), 170, 178);
-      orbRaf = requestAnimationFrame(() => drawOrb(now));
-    }
-
-    function setPanel(panelId, nav) {
-      ["shopPanel", "gamePanel", "searchPanel", "addSuggestPanel", "profilePanel"].forEach(id => document.getElementById(id).classList.toggle("show", id === panelId));
-      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.nav === nav));
-    }
-
-    document.getElementById("tabWowBtn").addEventListener("click", () => { wowModeBox.style.display = "block"; aiModeBox.style.display = "none"; orbModeBox.style.display = "none"; });
-    document.getElementById("tabAiBtn").addEventListener("click", () => { wowModeBox.style.display = "none"; aiModeBox.style.display = "block"; orbModeBox.style.display = "none"; });
-    document.getElementById("tabOrbBtn").addEventListener("click", () => { wowModeBox.style.display = "none"; aiModeBox.style.display = "none"; orbModeBox.style.display = "block"; if (!orbRaf) drawOrb(); });
-    document.getElementById("wowSubmitBtn").addEventListener("click", submitWow);
-    document.getElementById("wowClearBtn").addEventListener("click", () => { wowPicked = []; updateWowSelectionVisuals(); });
-    document.getElementById("wowShuffleBtn").addEventListener("click", () => { wowLetters.sort(() => Math.random() - 0.5); wowPicked = []; wowBtns.forEach((b, i) => b.textContent = wowLetters[i]); updateWowSelectionVisuals(); });
-    document.getElementById("wowAiGenBtn").addEventListener("click", () => { wowState.level += 1; wowState.found = []; wowState.hints = []; safeSave("master_wow_v3", wowState); buildWowDial(); });
-    document.getElementById("wowHintBtn").addEventListener("click", () => {
-      if ((progress.coins ?? 100) < 25) return;
-      const p = WOW_LEVELS[(wowState.level - 1) % WOW_LEVELS.length];
-      const k = `${wowState.found.length % p.targets.length}:0`;
-      if (!wowState.hints.includes(k)) wowState.hints.push(k);
-      syncStats(0, -25); safeSave("master_wow_v3", wowState); renderWowBoardAndHUD();
-    });
-
-    document.getElementById("shopSearchInput").addEventListener("input", renderShop);
-    document.getElementById("shopCategorySelect").addEventListener("change", renderShop);
-    document.getElementById("shopSortSelect").addEventListener("change", renderShop);
-    document.getElementById("closeShopBtn").addEventListener("click", () => setPanel(null, "home"));
-
-    document.getElementById("aiSendBtn").addEventListener("click", () => { const inp = document.getElementById("aiPromptInput"); replyAI(inp.value); inp.value = ""; });
-    document.getElementById("orbWrap").addEventListener("pointerdown", () => {
-      if (!orbAlive) { orbAlive = true; orbScore = 0; orbCombo = 1; return; }
+    const orbCtx = orbCanvas.getContext("2d");
+    let orbA = 0, orbScore = 0, orbTarget = 1.2;
+    (function loopOrb() {
+      orbA = (orbA + 0.035) % (Math.PI * 2);
+      orbCtx.fillStyle = "#070d0a"; orbCtx.fillRect(0, 0, 320, 320);
+      orbCtx.strokeStyle = "#22382c"; orbCtx.lineWidth = 14; orbCtx.beginPath(); orbCtx.arc(160, 160, 105, 0, Math.PI * 2); orbCtx.stroke();
+      orbCtx.strokeStyle = "#facc15"; orbCtx.lineWidth = 14; orbCtx.beginPath(); orbCtx.arc(160, 160, 105, orbTarget, orbTarget + 0.55); orbCtx.stroke();
+      orbCtx.fillStyle = "#22c55e"; orbCtx.beginPath(); orbCtx.arc(160 + Math.cos(orbA) * 105, 160 + Math.sin(orbA) * 105, 14, 0, Math.PI * 2); orbCtx.fill();
+      orbCtx.fillStyle = "#eef7f1"; orbCtx.font = "900 28px sans-serif"; orbCtx.textAlign = "center"; orbCtx.fillText(String(orbScore), 160, 170);
+      requestAnimationFrame(loopOrb);
+    })();
+    orbCanvas.addEventListener("pointerdown", () => {
       const d = (orbA - orbTarget + Math.PI * 2) % (Math.PI * 2);
-      if (d <= 0.55) { orbCombo = Math.min(8, orbCombo + 1); orbScore += 10 * orbCombo; orbTarget = (orbA + 1.4) % (Math.PI * 2); syncStats(orbCombo * 3, 2); }
-      else orbAlive = false;
-      document.getElementById("orbScoreBadge").textContent = `Bal: ${orbScore}`;
-      document.getElementById("orbComboBadge").textContent = `Combo: ×${orbCombo}`;
+      if (d <= 0.55) { orbScore += 10; orbTarget = (orbA + 1.4) % (Math.PI * 2); syncStats(5, 2); } else orbScore = 0;
     });
-    document.getElementById("orbRestartBtn").addEventListener("click", () => { orbAlive = true; orbScore = 0; orbCombo = 1; });
-    document.getElementById("citySelect").addEventListener("change", () => { profile.city = citySelect.value; safeSave("master_profile_v1", profile); loadWeather(); });
-    document.getElementById("refreshWeatherBtn").addEventListener("click", loadWeather);
-    document.getElementById("globalSearchInput").addEventListener("input", () => {
-      const q = globalSearchInput.value.trim().toLowerCase();
-      const vM = videos.filter(v => (v.title || "").toLowerCase().includes(q));
-      const pM = products.filter(p => (p.title || "").toLowerCase().includes(q));
-      searchResultsBox.innerHTML = (vM.map(v => `Wideo: ${v.title}`).concat(pM.map(p => `Haryt: ${p.title}`))).join("<br>") || "Netije ýok";
+    orbResetBtn.addEventListener("click", () => { orbScore = 0; });
+
+    document.querySelectorAll(".nav-item").forEach(b => b.addEventListener("click", () => {
+      showView(b.dataset.view);
+      if (b.dataset.view === "viewShop") renderShop();
+      if (b.dataset.view === "viewGame") buildWowDial();
+    }));
+    tabWowBtn.addEventListener("click", () => { wowBox.style.display = "block"; aiBox.style.display = "none"; orbBox.style.display = "none"; buildWowDial(); });
+    tabAiBtn.addEventListener("click", () => { wowBox.style.display = "none"; aiBox.style.display = "block"; orbBox.style.display = "none"; });
+    tabOrbBtn.addEventListener("click", () => { wowBox.style.display = "none"; aiBox.style.display = "none"; orbBox.style.display = "block"; });
+    wowSubmitBtn.addEventListener("click", submitWow);
+    wowClearBtn.addEventListener("click", () => { wowPicked = []; updateWowVisual(); });
+    wowHintBtn.addEventListener("click", () => { if ((progress.coins ?? 100) < 25) return; wowHints.push(`${wowFound.length % getLevel().words.length}:0`); syncStats(0, -25); renderWowBoard(); });
+    wowNextLevelBtn.addEventListener("click", () => { wowIdx += 1; wowFound = []; wowHints = []; buildWowDial(); });
+    aiSendBtn.addEventListener("click", () => {
+      const q = aiInput.value.trim(); if (!q) return;
+      aiChat.innerHTML += `<div class="ai-msg"><b>Siz:</b> ${q}</div>`;
+      let ans = /^[0-9+\-*/().\s]+$/.test(q) ? `Jogap: ${Function("return (" + q + ")")()}` : `«${q}» — türkmençe düşündiriş we meýil taýýarlandy.`;
+      aiChat.innerHTML += `<div class="ai-msg"><b>AI:</b> ${ans}</div>`; aiInput.value = "";
     });
-    document.getElementById("prepareAdminMsgBtn").addEventListener("click", () => { adminSuggestionOutput.style.display = "block"; adminSuggestionOutput.textContent = `Ady: ${suggestTitle.value}\nURL: ${suggestUrl.value}\nBellik: ${suggestNote.value}`; syncStats(15, 5); });
-    document.getElementById("saveProfileBtn").addEventListener("click", () => { profile = { name: profileNameInput.value || "Ulanyjy", city: profileCitySelect.value }; safeSave("master_profile_v1", profile); citySelect.value = profile.city; loadWeather(); profileSavedStatus.textContent = "Ýatda saklandy."; });
+    shopSearchInput.addEventListener("input", renderShop); shopCategorySelect.addEventListener("change", renderShop);
+    citySelect.addEventListener("change", () => { profile.city = citySelect.value; saveJSON("master_profile_v1", profile); loadWeather(); });
+    globalSearchInput.addEventListener("input", () => {
+      const q = globalSearchInput.value.toLowerCase();
+      searchResultsBox.innerHTML = videos.filter(v => v.title.toLowerCase().includes(q)).concat(products.filter(p => p.title.toLowerCase().includes(q))).map(x => x.title).join("<br>") || "Tapylmady";
+    });
+    prepareAdminBtn.addEventListener("click", () => { adminOut.style.display = "block"; adminOut.textContent = `${suggestTitle.value} | ${suggestUrl.value}`; syncStats(15, 5); });
+    saveProfileBtn.addEventListener("click", () => { profile = { name: profileNameInput.value || "Ulanyjy", city: profileCitySelect.value }; saveJSON("master_profile_v1", profile); citySelect.value = profile.city; loadWeather(); profileStatus.textContent = "Ýatda saklandy."; });
 
-    navHomeBtn.addEventListener("click", () => setPanel(null, "home"));
-    navSearchBtn.addEventListener("click", () => setPanel("searchPanel", "search"));
-    navShopBtn.addEventListener("click", () => { setPanel("shopPanel", "shop"); renderShop(); });
-    navGameBtn.addEventListener("click", () => { setPanel("gamePanel", "game"); buildWowDial(); });
-    navAddBtn.addEventListener("click", () => setPanel("addSuggestPanel", "add"));
-    navProfileBtn.addEventListener("click", () => { profileNameInput.value = profile.name; profileCitySelect.value = profile.city; setPanel("profilePanel", "profile"); });
-
-    citySelect.value = profile.city || "Mary";
-    syncStats(0, 0); renderChips(); renderVideo(); renderChannels(); loadWeather(); buildWowDial(); drawOrb();
+    citySelect.value = profile.city || "Mary"; profileNameInput.value = profile.name; profileCitySelect.value = profile.city;
+    syncStats(0, 0); renderChips(); renderVideo(); renderChannels(); loadWeather(); buildWowDial();
     (async () => {
-      videos = await loadJsonSafe("videos.json", "master_cache_videos_v1", FALLBACK_VIDEOS);
-      channels = await loadJsonSafe("channels.json", "master_cache_channels_v1", FALLBACK_CHANNELS);
-      products = await loadJsonSafe("products.json", "master_cache_products_v1", FALLBACK_PRODUCTS);
-      renderChips(); renderVideo(); renderChannels();
+      videos = await loadDataFile("videos.json", videos);
+      channels = await loadDataFile("channels.json", channels);
+      products = await loadDataFile("products.json", products);
+      wordLevels = await loadDataFile("words.json", wordLevels);
+      renderChips(); renderVideo(); renderChannels(); buildWowDial();
     })();
   </script>
 </body>
 </html>
+
+  
