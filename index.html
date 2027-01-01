@@ -53,7 +53,7 @@
     .wow-row { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; flex-wrap: wrap; }
     .wow-cell { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #2e493b; background: #13211a; display: flex; align-items: center; justify-content: center; font-weight: 900; }
     .wow-cell.found { background: var(--accent); color: #051109; }
-    .wow-cell.hint { border-color: var(--gold); color: var(--gold); }
+    .wow-cell.hint { border-color: var(--gold); color: var(--gold); background: #24200c; }
     .wow-q { font-size: 12px; color: var(--muted); flex: 1 1 140px; }
     .wow-current { min-height: 38px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 900; letter-spacing: 3px; color: var(--gold); margin-bottom: 10px; }
     .wow-dial { position: relative; width: 224px; height: 224px; margin: 0 auto 10px; border-radius: 50%; background: radial-gradient(circle, #172a20 0%, #0d1812 72%); border: 2px solid #2a4537; touch-action: none; user-select: none; }
@@ -87,7 +87,6 @@
       <div class="pulse-pill"><div class="pulse-val" id="coinsVal">100</div><div class="pulse-lbl">Teňňe</div></div>
     </div>
 
-    <!-- 1. ESASY -->
     <section class="view-section active" id="viewHome">
       <div class="weather-card">
         <div class="weather-top">
@@ -113,7 +112,6 @@
       <div id="channelsList"></div>
     </section>
 
-    <!-- 2. GÖZLEG -->
     <section class="view-section" id="viewSearch">
       <div class="card">
         <h3 style="margin:0 0 10px;">Gözleg</h3>
@@ -122,7 +120,6 @@
       </div>
     </section>
 
-    <!-- 3. ARZAN (ONLINE DÜKAN) -->
     <section class="view-section" id="viewShop">
       <div class="card">
         <h3 style="margin:0 0 10px;">🔥 Arzan Online Dükan</h3>
@@ -137,18 +134,17 @@
       </div>
     </section>
 
-    <!-- 4. AI SÖZ + AI KÖMEKÇI + ORBITAL -->
     <section class="view-section" id="viewGame">
       <div class="card">
         <div class="switcher">
-          <button type="button" class="tab-btn active" id="tabWowBtn">✦ Söz Düz (5 sorag)</button>
+          <button type="button" class="tab-btn active" id="tabWowBtn">✦ Söz Düz (Gemini)</button>
           <button type="button" class="tab-btn" id="tabAiBtn">🤖 AI Kömekçi</button>
           <button type="button" class="tab-btn" id="tabOrbBtn">◎ Orbital Rush</button>
         </div>
         <div id="wowBox">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
             <span id="wowLevelInfo" style="font-size:13px;font-weight:800;color:var(--gold);">Dereje 1</span>
-            <button type="button" class="secondary-btn" id="wowNextLevelBtn">Indiki dereje →</button>
+            <button type="button" class="secondary-btn" id="wowNextLevelBtn">Gemini Täze Tapgyr ↻</button>
           </div>
           <div class="wow-board" id="wowBoard"></div>
           <div class="wow-current" id="wowCurrent">Harplary birleşdiriň</div>
@@ -165,11 +161,15 @@
           <div style="display:flex;gap:8px;"><input type="text" id="aiInput" placeholder="Mysal: 24 * 15 ýa-da Ata näme?" style="flex:1;padding:9px;border-radius:10px;border:1px solid var(--border);background:var(--card-2);color:var(--text);" /><button type="button" class="primary-btn" id="aiSendBtn">Iber</button></div>
         </div>
         <div id="orbBox" style="display:none;text-align:center;">
+          <div id="orbHud" style="display:flex;justify-content:space-around;font-size:13px;font-weight:800;margin-bottom:8px;">
+            <span id="orbScoreTxt">Bal: 0</span><span id="orbComboTxt" style="color:var(--gold);">Combo: ×1</span><span id="orbStateTxt">Oýunda</span>
+          </div>
           <canvas id="orbCanvas" width="320" height="320" style="width:100%;max-width:320px;border-radius:16px;background:#070d0a;cursor:pointer;"></canvas>
-          <div style="margin-top:8px;"><button type="button" class="primary-btn" id="orbResetBtn">Täzeden</button></div>
+          <div style="margin-top:8px;"><button type="button" class="primary-btn" id="orbResetBtn">Täzeden başla</button></div>
         </div>
       </div>
     </section>
+
     <section class="view-section" id="viewAdd">
       <div class="card">
         <h3 style="margin:0 0 10px;">Admine ssylka iber</h3>
@@ -179,11 +179,13 @@
         <pre id="adminOut" style="display:none;background:var(--card-2);padding:10px;border-radius:10px;margin-top:10px;font-size:12px;"></pre>
       </div>
     </section>
+
     <section class="view-section" id="viewProfile">
       <div class="card">
-        <h3 style="margin:0 0 10px;">Profil</h3>
+        <h3 style="margin:0 0 10px;">Profil we Gemini AI</h3>
         <div class="field-group"><input type="text" id="profileNameInput" placeholder="Adyňyz" /></div>
         <div class="field-group"><select id="profileCitySelect"><option value="Mary">Mary</option><option value="Aşgabat">Aşgabat</option><option value="Lebap">Lebap</option><option value="Daşoguz">Daşoguz</option><option value="Balkan">Balkan</option></select></div>
+        <div class="field-group"><input type="password" id="geminiKeyInput" placeholder="Gemini API Key (islege görä)" /></div>
         <button type="button" class="primary-btn" id="saveProfileBtn">Ýatda sakla</button>
         <div id="profileStatus" style="font-size:12px;color:#4ade80;margin-top:8px;"></div>
       </div>
@@ -196,23 +198,29 @@
     <button type="button" class="nav-item" data-view="viewShop"><span>🛍</span><span>Arzan</span></button>
     <button type="button" class="nav-item" data-view="viewGame"><span>✦</span><span>AI Söz</span></button>
     <button type="button" class="nav-item" data-view="viewAdd"><span>+</span><span>Goşmak</span></button>
-    <button type="button" class="nav-item" data-view="viewProfile"><span>♟</span><span>Profil</span></button>
+    <button type="button" class="nav-item" id="navClearBtn"><span>🧹</span><span>Arassala</span></button>
   </nav>
-    <script>
+  <script>
     const CITIES = { "Mary": { lat: 37.5938, lon: 61.8303 }, "Aşgabat": { lat: 37.9601, lon: 58.3261 }, "Lebap": { lat: 39.0733, lon: 63.5786 }, "Daşoguz": { lat: 41.8363, lon: 59.9666 }, "Balkan": { lat: 39.5108, lon: 54.3671 } };
     const DAY_NAMES = ["Ýek", "Duş", "Siş", "Çar", "Pen", "Anna", "Şen"];
+    const AI_BANK = [
+      { w: "ATA", q: "Kakaň kasasyna näme diýilýär?", d: "Maşgalanyň sütüni." },
+      { w: "SÖZ", q: "Diliň manyly birligi näme?", d: "Pikir aňladýan söz." },
+      { w: "TAS", q: "Suw guýmak üçin kiçi gap?", d: "Hojalyk gaby." },
+      { w: "AT", q: "Münülýän asyl mal?", d: "Bedew." },
+      { w: "ÖZ", q: "Ynsanyň hut özi?", d: "Şahsyýet." },
+      { w: "ÇYNAR", q: "Uly, berk we uzak ýaşaýan agaç?", d: "Saýaly agaç." },
+      { w: "NAR", q: "Gyrmyzy däneli miwe?", d: "Şireli miwe." },
+      { w: "ŞEMAL", q: "Ýumşak, sergin ýel?", d: "Hoş ýakýan ýel." },
+      { w: "YŞYK", q: "Garaňkyny ýagtyldýan nur?", d: "Ýagtylyk." },
+      { w: "MENZIL", q: "Barmaly esasy nokat?", d: "Maksat ýeri." }
+    ];
     let videos = [{ title: "Göni Efir", theme: "Habarlar", youtubeId: "8J3GmIHEdAo", live: true }];
     let channels = [{ name: "Euronews", description: "Halkara habarlar", url: "https://www.youtube.com/@euronews" }];
     let products = [{ id: "p1", title: "Redmi Buds 5 Pro", category: "Elektronika", price: 690, oldPrice: 920, image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600" }];
-    let wordLevels = [{ level: 1, letters: ["A","T","A","S","Ö","Z"], words: [
-      { w: "ATA", q: "Kakaň kasasyna näme diýilýär?", d: "Maşgalanyň sütüni.", ex: "Ata sarpasy mukaddes." },
-      { w: "SÖZ", q: "Diliň manyly birligi näme?", d: "Pikir aňladýan söz.", ex: "Ýagşy söz rysgal." },
-      { w: "TAS", q: "Suw guýmak üçin kiçi gap?", d: "Hojalyk gaby.", ex: "Bir tas suw." },
-      { w: "AT", q: "Münülýän asyl mal?", d: "Bedew.", ex: "Ahal-teke aty." },
-      { w: "ÖZ", q: "Ynsanyň hut özi?", d: "Şahsyýet.", ex: "Özüňe ynanyň." }
-    ]}];
+    let wordLevels = [{ level: 1, letters: ["A","T","A","S","Ö","Z"], words: AI_BANK.slice(0, 5) }];
     let currentTheme = "Ählisi";
-    let profile = JSON.parse(localStorage.getItem("master_profile_v1") || "null") || { name: "Ulanyjy", city: "Mary" };
+    let profile = JSON.parse(localStorage.getItem("master_profile_v1") || "null") || { name: "Ulanyjy", city: "Mary", geminiKey: "" };
     let progress = JSON.parse(localStorage.getItem("master_progress_v1") || "null") || { xp: 0, streak: 1, coins: 100 };
     let cart = JSON.parse(localStorage.getItem("shop_cart_v1") || "{}");
 
@@ -221,25 +229,19 @@
       progress.xp = Math.max(0, (progress.xp || 0) + xp);
       progress.coins = Math.max(0, (progress.coins ?? 100) + coins);
       saveJSON("master_progress_v1", progress);
-      streakVal.textContent = `${progress.streak || 1} gün`;
-      xpVal.textContent = `${progress.xp} XP`;
-      coinsVal.textContent = String(progress.coins);
+      streakVal.textContent = `${progress.streak || 1} gün`; xpVal.textContent = `${progress.xp} XP`; coinsVal.textContent = String(progress.coins);
     }
-
     async function loadDataFile(file, fallback) {
       try { const r = await fetch(`${file}?_=${Date.now()}`); if (!r.ok) throw 0; const d = await r.json(); return Array.isArray(d) && d.length ? d : fallback; }
       catch (_) { return fallback; }
     }
-
     function showView(viewId) {
       document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === viewId));
-      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === viewId));
+      document.querySelectorAll(".nav-item[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === viewId));
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
     async function loadWeather() {
-      const city = citySelect.value || "Mary";
-      const c = CITIES[city] || CITIES.Mary;
+      const city = citySelect.value || "Mary"; const c = CITIES[city] || CITIES.Mary;
       try {
         const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`);
         const d = await r.json();
@@ -249,7 +251,6 @@
         forecastGrid.innerHTML = (d.daily.time || []).map((t, i) => `<div class="forecast-day"><div>${i === 0 ? "Şu gün" : DAY_NAMES[new Date(t + "T00:00:00").getDay()]}</div><div>⛅</div><div>${Math.round(d.daily.temperature_2m_max[i])}°/${Math.round(d.daily.temperature_2m_min[i])}°</div></div>`).join("");
       } catch (_) { weatherStatus.textContent = `${city} (offlaýn)`; }
     }
-
     function renderChips() {
       const themes = [...new Set(["Ählisi", "Arzan", ...videos.map(v => v.theme).filter(Boolean)])];
       chipsRow.innerHTML = "";
@@ -273,8 +274,7 @@
       channelsList.innerHTML = channels.map(ch => `<div class="card"><div style="font-weight:800;">${ch.name}</div><div style="font-size:13px;color:var(--muted);">${ch.description || ""}</div><a href="${ch.url}" target="_blank" rel="noopener" class="yt-link">Aç →</a></div>`).join("");
     }
     function renderShop() {
-      const q = (shopSearchInput.value || "").toLowerCase();
-      const cat = shopCategorySelect.value;
+      const q = (shopSearchInput.value || "").toLowerCase(); const cat = shopCategorySelect.value;
       const list = products.filter(p => (cat === "all" || p.category === cat) && (!q || p.title.toLowerCase().includes(q)));
       shopGrid.innerHTML = list.map(p => `<div class="product-card"><img class="product-img" src="${p.image}" alt="${p.title}" /><div class="product-body"><div style="font-weight:800;">${p.title}</div><div><span class="price-now">${p.price} TMT</span>${p.oldPrice ? `<span class="price-old">${p.oldPrice} TMT</span>` : ""}</div><button type="button" class="primary-btn" data-add="${p.id}">Sebede goş</button></div></div>`).join("");
       shopGrid.querySelectorAll("[data-add]").forEach(btn => btn.addEventListener("click", () => {
@@ -290,7 +290,25 @@
       const total = entries.reduce((s, [, it]) => s + it.price * it.qty, 0);
       cartBox.innerHTML = entries.map(([, it]) => `<div>${it.title} × ${it.qty} = ${it.price * it.qty} TMT</div>`).join("") + `<div style="margin-top:8px;font-weight:800;">Jemi: ${total} TMT</div>`;
     }
-          let wowIdx = 0, wowFound = [], wowHints = [], wowPicked = [], wowDragging = false, wowBtns = [];
+    async function generateGeminiLevel(lvlNum) {
+      if (profile.geminiKey) {
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(profile.geminiKey)}`, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: `Türkmen dilinde söz düzmek oýuny üçin ${lvlNum}-nji dereje JSON ber: {"letters":["..."],"words":[{"w":"...","q":"...","d":"..."}]}. 5 söz bolsun.` }] }] })
+          });
+          const data = await res.json();
+          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          const m = txt.match(/\{[\s\S]*\}/);
+          if (m) { const parsed = JSON.parse(m[0]); if (parsed.letters && Array.isArray(parsed.words) && parsed.words.length) return { level: lvlNum, ...parsed }; }
+        } catch (_) {}
+      }
+      const rot = [];
+      for (let i = 0; i < 5; i++) rot.push(AI_BANK[(lvlNum + i) % AI_BANK.length]);
+      const letters = [...new Set(rot.flatMap(x => Array.from(x.w)))].slice(0, 7);
+      return { level: lvlNum, letters, words: rot };
+    }
+        let wowIdx = 0, wowFound = [], wowHints = [], wowPicked = [], wowDragging = false, wowBtns = [];
     function getLevel() { return wordLevels[wowIdx % wordLevels.length]; }
     function renderWowBoard() {
       const lvl = getLevel();
@@ -327,7 +345,14 @@
     }
     wowDial.addEventListener("pointermove", e => { if (!wowDragging) return; const el = document.elementFromPoint(e.clientX, e.clientY); if (el && el.classList.contains("wow-key")) pickWow(Number(el.dataset.idx)); });
     document.addEventListener("pointerup", () => { if (wowDragging) { wowDragging = false; if (wowPicked.length >= 2) submitWow(); } });
-    function submitWow() {
+    async function advanceWowLevel() {
+      wowIdx += 1; wowFound = []; wowHints = [];
+      const nextLvl = await generateGeminiLevel(wowIdx + 1);
+      wordLevels.push(nextLvl);
+      buildWowDial();
+      wowStatus.textContent = `Gemini Dereje ${wowIdx + 1} taýýarlandy!`;
+    }
+    async function submitWow() {
       const lvl = getLevel();
       const word = wowPicked.map(i => lvl.letters[i]).join("");
       wowPicked = []; updateWowVisual();
@@ -335,40 +360,74 @@
       if (hit && !wowFound.includes(word)) {
         wowFound.push(word); syncStats(25, 10);
         wowStatus.textContent = `Dogry! ${word}: ${hit.d}`;
-        if (wowFound.length >= lvl.words.length) { wowIdx += 1; wowFound = []; wowHints = []; syncStats(50, 25); buildWowDial(); return; }
+        if (wowFound.length >= lvl.words.length) { syncStats(50, 25); await advanceWowLevel(); return; }
       } else wowStatus.textContent = `"${word}" bu derejede ýok.`;
       renderWowBoard();
     }
+    function revealWowHint() {
+      if ((progress.coins ?? 100) < 25) { wowStatus.textContent = "Harp açmak üçin 25 teňňe gerek."; return; }
+      const lvl = getLevel();
+      const pool = [];
+      lvl.words.forEach((item, wi) => {
+        if (wowFound.includes(item.w)) return;
+        Array.from(item.w).forEach((_, ci) => { const k = `${wi}:${ci}`; if (!wowHints.includes(k)) pool.push(k); });
+      });
+      if (!pool.length) { wowStatus.textContent = "Ähli harp açyk."; return; }
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      wowHints.push(pick);
+      syncStats(0, -25);
+      renderWowBoard();
+      wowStatus.textContent = "1 harp açyldy (-25 teňňe).";
+    }
 
+    // Orbital Rush (düzedilen)
     const orbCtx = orbCanvas.getContext("2d");
-    let orbA = 0, orbScore = 0, orbTarget = 1.2;
+    let orbA = 0, orbScore = 0, orbCombo = 1, orbTarget = 1.2, orbSpan = 0.62, orbAlive = true;
+    function syncOrbHud() {
+      orbScoreTxt.textContent = `Bal: ${orbScore}`;
+      orbComboTxt.textContent = `Combo: ×${orbCombo}`;
+      orbStateTxt.textContent = orbAlive ? "Oýunda" : "Üzüldi";
+    }
     (function loopOrb() {
-      orbA = (orbA + 0.035) % (Math.PI * 2);
+      if (orbAlive) orbA = (orbA + Math.min(0.09, 0.032 + orbScore * 0.0004)) % (Math.PI * 2);
       orbCtx.fillStyle = "#070d0a"; orbCtx.fillRect(0, 0, 320, 320);
       orbCtx.strokeStyle = "#22382c"; orbCtx.lineWidth = 14; orbCtx.beginPath(); orbCtx.arc(160, 160, 105, 0, Math.PI * 2); orbCtx.stroke();
-      orbCtx.strokeStyle = "#facc15"; orbCtx.lineWidth = 14; orbCtx.beginPath(); orbCtx.arc(160, 160, 105, orbTarget, orbTarget + 0.55); orbCtx.stroke();
-      orbCtx.fillStyle = "#22c55e"; orbCtx.beginPath(); orbCtx.arc(160 + Math.cos(orbA) * 105, 160 + Math.sin(orbA) * 105, 14, 0, Math.PI * 2); orbCtx.fill();
+      orbCtx.strokeStyle = "#facc15"; orbCtx.lineWidth = 14; orbCtx.beginPath(); orbCtx.arc(160, 160, 105, orbTarget, orbTarget + orbSpan); orbCtx.stroke();
+      orbCtx.fillStyle = orbAlive ? "#22c55e" : "#ef4444"; orbCtx.beginPath(); orbCtx.arc(160 + Math.cos(orbA) * 105, 160 + Math.sin(orbA) * 105, 14, 0, Math.PI * 2); orbCtx.fill();
       orbCtx.fillStyle = "#eef7f1"; orbCtx.font = "900 28px sans-serif"; orbCtx.textAlign = "center"; orbCtx.fillText(String(orbScore), 160, 170);
       requestAnimationFrame(loopOrb);
     })();
     orbCanvas.addEventListener("pointerdown", () => {
+      if (!orbAlive) { orbAlive = true; orbScore = 0; orbCombo = 1; syncOrbHud(); return; }
       const d = (orbA - orbTarget + Math.PI * 2) % (Math.PI * 2);
-      if (d <= 0.55) { orbScore += 10; orbTarget = (orbA + 1.4) % (Math.PI * 2); syncStats(5, 2); } else orbScore = 0;
+      if (d <= orbSpan) {
+        orbCombo = Math.min(8, orbCombo + 1); orbScore += 10 * orbCombo;
+        orbSpan = Math.max(0.34, 0.62 - orbScore * 0.003);
+        orbTarget = (orbA + 1.3 + Math.random() * 2.2) % (Math.PI * 2);
+        syncStats(orbCombo * 3, 2);
+      } else { orbAlive = false; }
+      syncOrbHud();
     });
-    orbResetBtn.addEventListener("click", () => { orbScore = 0; });
+    orbResetBtn.addEventListener("click", () => { orbAlive = true; orbScore = 0; orbCombo = 1; orbSpan = 0.62; syncOrbHud(); });
 
-    document.querySelectorAll(".nav-item").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".nav-item[data-view]").forEach(b => b.addEventListener("click", () => {
       showView(b.dataset.view);
       if (b.dataset.view === "viewShop") renderShop();
       if (b.dataset.view === "viewGame") buildWowDial();
     }));
+    navClearBtn.addEventListener("click", () => {
+      localStorage.clear();
+      cart = {}; wowFound = []; wowHints = []; wowIdx = 0; orbScore = 0; orbCombo = 1; orbAlive = true;
+      progress = { xp: 0, streak: 1, coins: 100 };
+      syncStats(0, 0); syncOrbHud(); renderCart(); buildWowDial(); showView("viewHome");
+    });
     tabWowBtn.addEventListener("click", () => { wowBox.style.display = "block"; aiBox.style.display = "none"; orbBox.style.display = "none"; buildWowDial(); });
     tabAiBtn.addEventListener("click", () => { wowBox.style.display = "none"; aiBox.style.display = "block"; orbBox.style.display = "none"; });
-    tabOrbBtn.addEventListener("click", () => { wowBox.style.display = "none"; aiBox.style.display = "none"; orbBox.style.display = "block"; });
+    tabOrbBtn.addEventListener("click", () => { wowBox.style.display = "none"; aiBox.style.display = "none"; orbBox.style.display = "block"; syncOrbHud(); });
     wowSubmitBtn.addEventListener("click", submitWow);
     wowClearBtn.addEventListener("click", () => { wowPicked = []; updateWowVisual(); });
-    wowHintBtn.addEventListener("click", () => { if ((progress.coins ?? 100) < 25) return; wowHints.push(`${wowFound.length % getLevel().words.length}:0`); syncStats(0, -25); renderWowBoard(); });
-    wowNextLevelBtn.addEventListener("click", () => { wowIdx += 1; wowFound = []; wowHints = []; buildWowDial(); });
+    wowHintBtn.addEventListener("click", revealWowHint);
+    wowNextLevelBtn.addEventListener("click", advanceWowLevel);
     aiSendBtn.addEventListener("click", () => {
       const q = aiInput.value.trim(); if (!q) return;
       aiChat.innerHTML += `<div class="ai-msg"><b>Siz:</b> ${q}</div>`;
@@ -382,10 +441,10 @@
       searchResultsBox.innerHTML = videos.filter(v => v.title.toLowerCase().includes(q)).concat(products.filter(p => p.title.toLowerCase().includes(q))).map(x => x.title).join("<br>") || "Tapylmady";
     });
     prepareAdminBtn.addEventListener("click", () => { adminOut.style.display = "block"; adminOut.textContent = `${suggestTitle.value} | ${suggestUrl.value}`; syncStats(15, 5); });
-    saveProfileBtn.addEventListener("click", () => { profile = { name: profileNameInput.value || "Ulanyjy", city: profileCitySelect.value }; saveJSON("master_profile_v1", profile); citySelect.value = profile.city; loadWeather(); profileStatus.textContent = "Ýatda saklandy."; });
+    saveProfileBtn.addEventListener("click", () => { profile = { name: profileNameInput.value || "Ulanyjy", city: profileCitySelect.value, geminiKey: geminiKeyInput.value.trim() }; saveJSON("master_profile_v1", profile); citySelect.value = profile.city; loadWeather(); profileStatus.textContent = "Ýatda saklandy."; });
 
-    citySelect.value = profile.city || "Mary"; profileNameInput.value = profile.name; profileCitySelect.value = profile.city;
-    syncStats(0, 0); renderChips(); renderVideo(); renderChannels(); loadWeather(); buildWowDial();
+    citySelect.value = profile.city || "Mary"; profileNameInput.value = profile.name || ""; profileCitySelect.value = profile.city || "Mary"; geminiKeyInput.value = profile.geminiKey || "";
+    syncStats(0, 0); syncOrbHud(); renderChips(); renderVideo(); renderChannels(); loadWeather(); buildWowDial();
     (async () => {
       videos = await loadDataFile("videos.json", videos);
       channels = await loadDataFile("channels.json", channels);
@@ -396,5 +455,3 @@
   </script>
 </body>
 </html>
-
-  
